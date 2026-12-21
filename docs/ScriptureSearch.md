@@ -48,8 +48,18 @@ script](evidence/VMware/ScriptureSearch/READ.DD) and [follow-up
 script](evidence/VMware/ScriptureSearch/CONTEXT.DD) matched all 50
 quotations. Mixed and related replies matched the previous build
 apart from the live CPU estimate. The guide, comparison and HolyC
-runtime controls passed again. The W541 still needs this build's
-hardware run. The [one-command check](Escape.md#run-the-checks-with-one-command) includes the new suite.
+runtime controls passed again.
+
+## Physical ThinkPad W541
+
+The [one-command check](Escape.md#thinkpad-one-command-results) replayed
+the same 25 turns. The [model-only](evidence/W541/ScriptureSearch/SPANRAW.DD)
+and [assisted](evidence/W541/ScriptureSearch/SPAN.DD) replies matched
+VMware byte for byte, scoring 0/25 and 25/25. The installed Bible
+archive matched the reference archive by SHA-256. Using the expanded
+text and its verified verse index, the host checked 23 printed verses
+from the scored transcript and 10 from the
+[context transcript](evidence/W541/ScriptureSearch/SPANCTX.DD).
 
 ## Repeat the check
 

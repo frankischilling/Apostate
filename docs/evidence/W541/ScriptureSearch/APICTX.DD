@@ -1,0 +1,53 @@
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$Show a DCNew example.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Draw into a private bitmap with DCNew and GrPlot. Read it with GrPeek and release it with DCDel.
+I64 DrawPixel()
+{
+  CDC *dc=DCNew(8,8);
+  I64 color=-1;
+  if (dc) {
+    dc->color=4;
+    GrPlot(dc,2,3);
+    color=GrPeek(dc,2,3);
+    DCDel(dc);
+  }
+  return color;
+}
+$LK,"RuntimeHeaders.UCPP line 1597",A="FL:::/Compiler/RuntimeHeaders.UCPP,1597"$
+$FG,2$You>$FG$ $PT$Does that paint the desktop?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ DCNew gives this example its own bitmap. GrPlot writes to that bitmap. It is still off-screen.
+$LK,"RuntimeHeaders.UCPP line 1597",A="FL:::/Compiler/RuntimeHeaders.UCPP,1597"$
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Does that paint the desktop?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which drawing context or HolyC call do you mean?
+$FG,2$You>$FG$ $PT$Show a DCNew example.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Draw into a private bitmap with DCNew and GrPlot. Read it with GrPeek and release it with DCDel.
+I64 DrawPixel()
+{
+  CDC *dc=DCNew(8,8);
+  I64 color=-1;
+  if (dc) {
+    dc->color=4;
+    GrPlot(dc,2,3);
+    color=GrPeek(dc,2,3);
+    DCDel(dc);
+  }
+  return color;
+}
+$LK,"RuntimeHeaders.UCPP line 1597",A="FL:::/Compiler/RuntimeHeaders.UCPP,1597"$
+$FG,2$You>$FG$ $PT$My scarf is blue.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your scarf is blue.
+$FG,2$You>$FG$ $PT$Does that paint the desktop?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which drawing context or HolyC call do you mean?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+
