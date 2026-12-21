@@ -15,6 +15,11 @@ bytes and dollar signs. At `1f6606eadd0d4e76fbbe47deff7d326b9f2f75b6`,
 `BindModel` prepared all three files in HolyC. They matched the host
 copies byte for byte. The W541 has yet to run this revision.
 
+[The size check](Sizes.md) at `9da8ea29df3fa6736135b36c22b5d63855d2a781`
+matched the original trainer's F64 allocation requests. The two larger
+designs exceed the current Terry workspace. Neither has been trained.
+Check workspace sizing before attempting either one.
+
 The [tokenization test](TokenCost.md) at
 `1351f4d5adf343ae42aa2cbff4480a064ba0b2fd` found that 1,352 of 1,359
 function names split. A 399-token HolyC example round-tripped exactly

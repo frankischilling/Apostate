@@ -30,7 +30,8 @@ and produced identical files. To try the result inside UnholyOS, load
 folder. Then run `ExeFile("OPEN.HC");` to start a new chat.
 [Full training](docs/Recipe.md) is in
 progress. We have yet to choose a replacement checkpoint. Apostate
-remains a standalone experiment.
+remains a standalone experiment. The [7M and 15M designs](docs/Sizes.md)
+are memory estimates. Neither has trained yet.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
 * [VMware and ThinkPad measurements](docs/Workers.md)

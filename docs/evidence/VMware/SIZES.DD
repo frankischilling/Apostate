@@ -1,0 +1,22 @@
+Seq 128, model requested 12110336, heap 14914200. Worker activations requested 22087680, heap 25728744.
+Seq 2048, model requested 12601856, heap 15406744. Worker activations requested 353402880, heap 410140904.
+Estimates follow. Only the original model was allocated.
+7 layers x 128, 1509696 params, 12077624 checkpoint bytes, 2293760 Q8 KV bytes at 2048.
+Seq 128, workers 15, model copies 217986048, activations 331315200, core arrays 616410112 bytes.
+Terry needs 638976 F64 slots per layer. Current limit 1048576. Fits 1.
+7 layers x 128, 1509696 params, 12077624 checkpoint bytes, 2293760 Q8 KV bytes at 2048.
+Seq 2048, workers 6, model copies 113416704, activations 2120417280, core arrays 2300942848 bytes.
+Terry needs 638976 F64 slots per layer. Current limit 1048576. Fits 1.
+9 layers x 256, 7345472 params, 58763832 checkpoint bytes, 5898240 Q8 KV bytes at 2048.
+Seq 128, workers 15, model copies 1058337792, activations 768768000, core arrays 1925409792 bytes.
+Terry needs 1228800 F64 slots per layer. Current limit 1048576. Fits 0.
+9 layers x 256, 7345472 params, 58763832 checkpoint bytes, 5898240 Q8 KV bytes at 2048.
+Seq 2048, workers 6, model copies 533592576, activations 4920115200, core arrays 5552011776 bytes.
+Terry needs 1228800 F64 slots per layer. Current limit 1048576. Fits 0.
+12 layers x 320, 15082048 params, 120656440 checkpoint bytes, 9830400 Q8 KV bytes at 2048.
+Seq 128, workers 15, model copies 2172404736, activations 1211136000, core arrays 3557342208 bytes.
+Terry needs 1671168 F64 slots per layer. Current limit 1048576. Fits 0.
+12 layers x 320, 15082048 params, 120656440 checkpoint bytes, 9830400 Q8 KV bytes at 2048.
+Seq 2048, workers 6, model copies 1090626048, activations 7751270400, core arrays 9015697920 bytes.
+Terry needs 1671168 F64 slots per layer. Current limit 1048576. Fits 0.
+
