@@ -147,5 +147,6 @@ U0 ApClearHelp(ApLibrary *a)
 {
   a->cpu=0;
   a->launcher=a->photo=FALSE;
+  a->recent=NULL;
 }
 #endif

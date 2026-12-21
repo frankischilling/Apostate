@@ -10,8 +10,9 @@
 
 class ApSource
 {
-  U8 *path,*name,*words;
-  I64 kind;
+  U8 *path,*name,*words,*title;
+  I64 kind,size;
+  U64 fingerprint;
 };
 
 class ApSymbol
@@ -25,8 +26,8 @@ class ApLibrary
 {
   U64 kernel;
   I64 files,symbols,bytes,skipped;
-  ApSource *src,*camera,*machine;
-  I64 cpu;
+  ApSource *src,*camera,*machine,*recent;
+  I64 cpu,recent_line;
   Bool launcher;
   ApSymbol *fn;
   Bool tried,photo;
@@ -39,6 +40,7 @@ U0 ApLibFree(ApLibrary *a)
   for (i=0;i<a->files;i++) {
     Free(a->src[i].path);
     Free(a->src[i].words);
+    Free(a->src[i].title);
   }
   Free(a->src);
   Free(a->fn);
@@ -103,6 +105,26 @@ Bool ApSafePath(U8 *p)
   return TRUE;
 }
 
+U8 *ApDocTitle(U8 *text)
+{
+  U8 first[161],words[83],*p,*q;
+  I64 n=0;
+  while (n<160 && text[n] && text[n]!='\n') {
+    first[n]=text[n];
+    n++;
+  }
+  first[n]=0;
+  p=StrMatch("\dTX+CX,\"",first);
+  if (!p) return NULL;
+  p+=8;
+  q=StrFirstOcc(p,"\"");
+  if (!q || q-p<1 || q-p>=80 || q[1]!='\d') return NULL;
+  *q=0;
+  ApWords(words,p);
+  if (StrLen(words)<5) return NULL;
+  return StrNew(words);
+}
+
 Bool ApAddSource(ApLibrary *a,U8 *path,I64 kind)
 {
   U8 *text,*q;
@@ -117,14 +139,17 @@ Bool ApAddSource(ApLibrary *a,U8 *path,I64 kind)
   }
   s=&a->src[a->files++];
   s->kind=kind;
+  s->size=size;
+  s->fingerprint=ApBytes(text,size);
   s->path=StrNew(path);
   s->name=StrLastOcc(s->path,"/")+1;
   if (kind==AP_HEADER) ApHeader(a,s,text);
   else {
-    if (!StrICmp(s->name,"WebCam.DD") && ApBytes(text,size)==0xDE433647B28FEB65)
+    if (!StrICmp(s->name,"WebCam.DD") && s->fingerprint==0xDE433647B28FEB65)
       a->camera=s;
-    if (!StrICmp(s->name,"ThinkPad.DD") && ApBytes(text,size)==0x1783026CE93023C8)
+    if (!StrICmp(s->name,"ThinkPad.DD") && s->fingerprint==0x1783026CE93023C8)
       a->machine=s;
+    if (kind==AP_MANUAL) s->title=ApDocTitle(text);
     s->words=MAlloc(size+3);
     q=ApWords(s->words,text);
     a->bytes+=q-s->words+1;
@@ -197,6 +222,7 @@ Bool ApNear(U8 *x,U8 *y)
   return !StrICmp(x,y+1);
 }
 
+#include "GUIDE.HC"
 #include "LIVE.HC"
 
 Bool ApFilename(U8 *line,U8 *name)
@@ -273,12 +299,14 @@ Bool ApSkipTerm(U8 *term)
 Bool ApSourceQuery(ApLibrary *a,U8 *line,U8 *w,Bool explicit)
 {
   U8 terms[12][72],copy[256],word[72],*p,*q,*t,*name=NULL;
-  I64 n=0,i,j,len,best=0,score,ln=0,weight;
+  I64 n=0,i,j,len,best=0,score,ln=0,weight,title;
   ApSource *s,*hit=NULL;
   ApSymbol *fn;
   Bool near=StrMatch(" find ",w) || StrMatch(" symbol ",w) ||
     StrMatch(" command ",w) || StrMatch(" declaration ",w);
   Bool tied=FALSE,example=StrMatch(" example ",w) || StrMatch(" examples ",w);
+  Bool guide=StrMatch(" manual ",w) || StrMatch(" read ",w) ||
+    StrMatch(" guide ",w) || StrMatch(" docs ",w);
   if (StrMatch(" function ",w) && (StrMatch(" write ",w) ||
       StrMatch(" create ",w) || StrMatch(" give ",w) || StrMatch(" show ",w))) {
     " I have no verified listing for that request. I can check a declaration or show a supported array operation.\n";
@@ -337,6 +365,10 @@ Bool ApSourceQuery(ApLibrary *a,U8 *line,U8 *w,Bool explicit)
         }
         score+=weight;
       }
+      if (s->title && (guide || StrFirstOcc(s->title+1," ")[1])) {
+        title=ApTitleScore(s->title,w,explicit);
+        if (title>score) score=title;
+      }
       if (score && example && s->kind==AP_EXAMPLE) score+=5;
       if (score && score==best && score<100) tied=TRUE;
       if (score>best) {
@@ -352,7 +384,7 @@ Bool ApSourceQuery(ApLibrary *a,U8 *line,U8 *w,Bool explicit)
     if (explicit) " Which command or filename do you mean?\n";
     return explicit;
   }
-  if ((ln && !ApExport(name)) || !FileFind(hit->path)) {
+  if ((ln && !ApExport(name)) || !ApUseSource(a,hit,ln)) {
     " That source changed. Reopen chat to rebuild the index.\n";
     return TRUE;
   }
@@ -369,6 +401,9 @@ Bool ApHelpQuery(ApLibrary *a,U8 *line)
 {
   U8 words[260],*p=line;
   Bool ask,mixed=FALSE;
+  ApSource *recent=a->recent;
+  I64 recent_line=a->recent_line;
+  a->recent=NULL;
   if (StrLen(line)>255) return FALSE;
   ApWords(words,line);
   if (ApLimits(words)) {
@@ -391,6 +426,7 @@ Bool ApHelpQuery(ApLibrary *a,U8 *line)
   }
   if (ApCamera(a,line,words)) return TRUE;
   a->photo=FALSE;
+  if (ApGuideFollow(a,recent,recent_line,words)) return TRUE;
   while (p[0] && p[1]) {
     if (*p>='a' && *p<='z' && p[1]>='A' && p[1]<='Z') mixed=TRUE;
     p++;
@@ -398,8 +434,10 @@ Bool ApHelpQuery(ApLibrary *a,U8 *line)
   ask=StrMatch(" unholyos ",words) || StrMatch(" holyc ",words) ||
       StrMatch(" command ",words) || StrMatch(" symbol ",words) ||
       StrMatch(" docs ",words) || StrMatch(" manual ",words) ||
-      StrMatch(" example ",words) || StrMatch(" help ",words) ||
+      StrMatch(" guide ",words) || StrMatch(" example ",words) || StrMatch(" help ",words) ||
       StrMatch(" hc ",words) || StrMatch(" dd ",words);
+  if (!ask && StrMatch(" where ",words)==words &&
+      (StrMatch(" read ",words) || StrMatch(" source ",words) || StrMatch(" demo ",words))) ask=TRUE;
   if (StrMatch(" find ",words)==words) ask=TRUE;
   if (!ask && !mixed && StrMatch(" how do ",words)!=words)
     return FALSE;
