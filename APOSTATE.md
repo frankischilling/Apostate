@@ -106,9 +106,12 @@ and jobs of different lengths need more detail.
 
 ## Read the KJV
 
-Try `Jn. 11:35`, `Show Psalm 23`, or `Find KJV "Jesus wept"`. For a range,
-enter `Exodus 1:2-4`. Ask for the previous verse or the next two verses.
-Long passages come eight verses at a time. Type `next` to continue.
+Try `Jn. 11:35`, `Show Psalm 23`, or `Find KJV "Jesus wept"`. Quote
+a phrase that spans verses, or read a range such as `John 3:36-4:2`.
+If more than one passage matches, say `first`, `second` or `more matches`.
+Ask for the previous verse or the next two verses. Long passages
+come eight verses at a time. Type `next` to continue a range. See
+[the search examples](docs/ScriptureSearch.md).
 Use `Read it again` to repeat the selection. If you remember only
 part of a verse, try `Find the words iron sharpeneth iron`. Apostate
 warns you when it finds only the end of your phrase. For an exact
@@ -231,7 +234,8 @@ ExeFile("RUN.HC");
    asking another question, reset, quit and relaunch. Record what
    happens to typing, music and the webcam during generation. The
    [one-command check](docs/Escape.md#run-the-checks-with-one-command)
-   also runs the guide, comparison and runtime tests, then asks for one Enter.
+   also runs the guide, comparison, runtime and Scripture tests,
+   then asks for one Enter.
 
 For the upstream chat control, use `ExeFile("ELTEST.HC");` in a separate
 fresh terminal in the same directory. It checks the SIMD ceiling and runs

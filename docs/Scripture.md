@@ -1,6 +1,8 @@
 # Scripture in standalone chat
 
-For follow-ups and partial phrase matches, see [the later test](Passages.md).
+For follow-ups and partial phrase matches, see [the earlier test](Passages.md).
+The [current search](ScriptureSearch.md) can follow an exact phrase across
+verse breaks and keep a short list of matching passages.
 
 On 21 December 2026, VMware ran Apostate at
 `6d77abc3a98d53db78c7bea3b568e7af66c61d3c`. The guest read the installed
@@ -94,6 +96,6 @@ works without them.
 
 The notes are original commentary for this project. No Bible file is
 bundled. An unknown edition needs a fresh comparison before its byte
-fingerprint can be accepted. Phrase search stays within one verse.
-The reader handles a limited set of abbreviations and follow-ups. It
-cannot infer every Biblical allusion or explain passages outside the notes.
+fingerprint can be accepted. The [current search](ScriptureSearch.md)
+can span up to eight verses. The reader handles a limited set of
+abbreviations and follow-ups. Interpretation comes from the study notes.
