@@ -26,8 +26,9 @@ static std::string read(const fs::path &path)
 int main(int argc,char **argv)
 try {
   const bool guides=argc==4 && std::string_view(argv[1])=="--guides";
-  if (guides) { ++argv; --argc; }
-  check(argc==3,"Usage: sources [--guides] report.DD directory-of-installed-files");
+  const bool runtime=argc==4 && std::string_view(argv[1])=="--runtime";
+  if (guides || runtime) { ++argv; --argc; }
+  check(argc==3,"Usage: sources [--guides | --runtime] report.DD directory-of-installed-files");
   const auto log=read(argv[1]);
   const fs::path dir=argv[2];
   auto count=[&](std::string_view s,int expected) {
@@ -35,6 +36,28 @@ try {
     for (size_t p=0;(p=log.find(s,p))!=log.npos;p+=s.size()) ++n;
     check(n==expected,"Unexpected count for "+std::string(s));
   };
+  auto verify_line=[&](std::string_view path,std::string_view needle,int times) {
+    const auto source=read(dir/fs::path(path).filename());
+    const auto pos=source.find(needle);
+    check(pos!=source.npos,"Missing installed line in "+std::string(path));
+    const auto line=1+std::count(source.cbegin(),source.cbegin()+pos,'\n');
+    count(std::string(path)+","+std::to_string(line)+"\"$",times);
+  };
+  if (runtime) {
+    count("Apostate>$FG$",25);
+    count("Apostate closed.",16);
+    count("A=\"FI:",0);
+    count("A=\"FL:",25);
+    verify_line("/Compiler/RuntimeHeaders.UCPP","\"FileRead\"",6);
+    verify_line("/Compiler/RuntimeHeaders.UCPP","\"DCNew\"",5);
+    verify_line("/Compiler/RuntimeHeaders.UCPP","\"Sleep\"",3);
+    verify_line("/Compiler/RuntimeHeaders.UCPP","\"Snd\"",3);
+    verify_line("/Compiler/RuntimeHeaders.UCPP","\"DocPrint\"",2);
+    verify_line("/Compiler/RuntimeMemory.inc","\"CAlloc\"",5);
+    verify_line("/Compiler/RuntimeUtils.inc","\"StrLen\"",1);
+    std::cout<<"Checked 25 declaration links against the installed files\n";
+    return 0;
+  }
   if (guides) {
     count("Apostate>$FG$",15);
     count("Title, exact excerpt, duplicate phrase and changed-file checks passed.",1);
@@ -49,13 +72,6 @@ try {
     check(log.find("/Demo/Carry.HC\");\n")!=log.npos && !read(dir/"Carry.HC").empty(),
           "Missing editor command or installed example");
 
-    auto verify_line=[&](std::string_view path,std::string_view needle,int times) {
-      const auto source=read(dir/fs::path(path).filename());
-      const auto pos=source.find(needle);
-      check(pos!=source.npos,"Missing installed line in "+std::string(path));
-      const auto line=1+std::count(source.cbegin(),source.cbegin()+pos,'\n');
-      count(std::string(path)+","+std::to_string(line)+"\"$",times);
-    };
     verify_line("/Doc/FileMgr.DD","$ID,2$Edit Plain Text File.",2);
     verify_line("/Doc/FileMgr.DD","$ID,2$Mount ISO.C file.",2);
     count("From the installed guide\nEdit Plain Text File.\n",1);

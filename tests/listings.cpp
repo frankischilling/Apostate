@@ -7,6 +7,7 @@
 #include <iterator>
 #include <stdexcept>
 #include <string>
+#include <string_view>
 
 namespace fs=std::filesystem;
 
@@ -45,12 +46,87 @@ static std::string harness(const Exercise &e,const std::string &id,const std::st
          "  else \"FAIL "+id+" "+name+"\\n\";\n}\n"+runner+";\n";
 }
 
+static int runtimeListings(const std::string &text,const fs::path &dir)
+{
+  constexpr std::string_view cases[]={
+R"(I64 ReadFirst(U8 *path)
+{
+  I64 bytes=0,value=-1;
+  U8 *data=FileRead(path,&bytes);
+  if (data) {
+    if (bytes>0) value=data[0];
+    Free(data);
+  }
+  return value;
+}
+)",
+R"(I64 ZeroedByte()
+{
+  U8 *buf=CAlloc(16);
+  I64 value=-1;
+  if (buf) {
+    value=buf[15];
+    Free(buf);
+  }
+  return value;
+}
+)",
+R"(I64 DrawPixel()
+{
+  CDC *dc=DCNew(8,8);
+  I64 color=-1;
+  if (dc) {
+    dc->color=4;
+    GrPlot(dc,2,3);
+    color=GrPeek(dc,2,3);
+    DCDel(dc);
+  }
+  return color;
+}
+)",
+R"(U0 BriefTone()
+{
+  Snd(50);
+  Sleep(100);
+  Snd(0);
+}
+)",
+R"(U0 PrintDollar()
+{
+  DocPrint(NULL,"%c%c",36,36);
+}
+)"
+  };
+  std::string checked;
+  for (auto expected:cases) {
+    const auto heading=expected.substr(0,expected.find('\n')+1);
+    size_t start=text.find(heading);
+    if (start==text.npos) throw std::runtime_error("Missing runtime listing "+std::string(heading));
+    checked+=text.substr(start,expected.size())+"\n";
+    while (start!=text.npos) {
+      if (text.compare(start,expected.size(),expected))
+        throw std::runtime_error("Unexpected code in "+std::string(heading));
+      start=text.find(heading,start+expected.size());
+    }
+  }
+  if (!fs::create_directory(dir)) throw std::runtime_error("Choose a new folder");
+  std::ofstream file(dir/"APICODE.HC",std::ios::binary);
+  file<<checked;
+  file.close();
+  if (!file) throw std::runtime_error("Failed to save verified runtime listings");
+  std::cout<<"Checked and copied five runtime listings. Guest tests still required.\n";
+  return 0;
+}
+
 int main(int argc,char **argv)
 try {
-  if (argc!=3) throw std::runtime_error("Usage: listings CODE.DD new-output-directory");
-  std::ifstream input(argv[1],std::ios::binary);
+  const bool runtime=argc==4 && std::string_view(argv[1])=="--runtime";
+  if (argc!=3 && !runtime)
+    throw std::runtime_error("Usage: listings [--runtime] transcript.DD new-output-directory");
+  std::ifstream input(argv[runtime?2:1],std::ios::binary);
   if (!input) throw std::runtime_error("Cannot read transcript");
   const std::string text(std::istreambuf_iterator<char>(input),{});
+  if (runtime) return runtimeListings(text,argv[3]);
   const std::string marker="Put this function in your .HC file.\n";
   std::array<std::string,std::size(cases)> checked;
   size_t pos=0;

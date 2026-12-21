@@ -30,6 +30,7 @@ Bool ApEscape()
 
 #include "SCRIPT.HC"
 #include "SOURCE.HC"
+#include "RUNTIME.HC"
 #include "LESSON.HC"
 #include "TIME.HC"
 #include "FACTS.HC"
@@ -186,7 +187,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
-  I64 start=GetTSC,n,limit=ApCpuLimit,last=0;
+  I64 start=GetTSC,n,limit=ApCpuLimit,last=0,runtime_topic=0;
   U64 id=ApWeightId(weights);
   if (!id || id!=expected || !ApBpe(bpe)) {
     "Check the model and tokenizer. This pair does not match.\n";
@@ -252,6 +253,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     } else if (!StrCmp(line,"/reset")) {
       ApReset(&s);
       ApClearHelp(&library);
+      runtime_topic=0;
       MemSet(&lesson,0,sizeof(ApLesson));
       MemSet(&plan,0,sizeof(ApPlan));
       MemSet(&facts,0,sizeof(ApFacts));
@@ -270,7 +272,14 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "Unknown command. Try /help.\n";
     } else if (*line) {
       "$PURPLE$Apostate>$FG$";
-      if (lookup && ApOrderChat(&order,line)) {
+      if (lookup && ApRuntimeTalk(&library,&runtime_topic,line)) {
+        facts.recent=FALSE;
+        MemSet(&lesson,0,sizeof(ApLesson));
+        MemSet(&plan,0,sizeof(ApPlan));
+        MemSet(&order,0,sizeof(ApOrder));
+        bible.last=bible.through=-1;
+        ApClearHelp(&library);
+      } else if (lookup && ApOrderChat(&order,line)) {
         facts.recent=FALSE;
         MemSet(&lesson,0,sizeof(ApLesson));
         MemSet(&plan,0,sizeof(ApPlan));
