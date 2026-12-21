@@ -31,6 +31,8 @@ docs/evidence/VMware/Wide/Rel02/GUIDED.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Wide/Rel04/HELP.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Wide/Rel04/RAW.DD whitespace=-blank-at-eol
 docs/evidence/W541/Wide/HELP.DD whitespace=-blank-at-eol
+# Keep spaces printed immediately before Escape stopped a reply.
+docs/evidence/VMware/Escape/*.DD whitespace=-blank-at-eol
 docs/evidence/W541/Wide/RAW.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Wide/TRAIN.LOG whitespace=cr-at-eol
 docs/evidence/*/Recipe/POOL.DD whitespace=-blank-at-eol

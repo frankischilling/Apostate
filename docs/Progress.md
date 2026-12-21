@@ -6,11 +6,17 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [Escape check](Escape.md) at `e98cc5a965601d08c682bb98eabf494b0b6e3f39`
+passed on VMware with the original pair. It caught the first prompt
+batch, kept the partial reply and stopped the workers. The four sets
+of replies matched the earlier build except for load times and live
+CPU readings. Repeat on the W541 with the same pair, then try typing,
+playing music and viewing the camera while the app answers.
+
 The [W541 comparison](Breadth.md#physical-thinkpad-w541) is complete.
-Leave `C:/APWIDE` and the earlier test folders intact. The W541
-returned to Linux. Ask before each physical reboot. Next, measure
-how long chat takes to stop during a prompt and a reply. Include
-the newer conversation checks in the next hardware run.
+Leave `C:/APWIDE` and the earlier test folders intact. Ask before
+each physical reboot. Include the newer conversation checks in the
+next hardware run.
 
 The [conversation check](Conversation.md) at
 `86e2cef8e5d2e94375805000a4c10db3ac88a516` used the original Elijah
