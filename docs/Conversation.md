@@ -85,3 +85,50 @@ the [Elijah pair](Models.md) with the original format. Use
 questions](Wide.md#repeat-the-comparisons) with this revision of the
 standalone files. Run `QUEST.HC` and `RELATED.HC`. Keep the four
 model-only logs separate from the four local logs.
+
+## Count items across follow-ups
+
+State the number of groups and how many items are in each one. Then
+tell Apostate what was added or removed. It shows the arithmetic and
+keeps the running total in the current chat.
+
+```text
+Four bags hold six marbles each. I give away five. How many remain?
+One of those comes back. Now how many?
+```
+
+The first answer gives 19. The second uses that total and gives 20.
+You can say `I use 2 marbles` or `We add 3 marbles` and ask again.
+If you try to remove more than you have, it asks for the amount and
+keeps the previous total. A new topic or `/reset` clears the count.
+Use one item type, whole numbers up to 9,999 per quantity and explicit
+wording such as “of” or “each” for equal groups. Digits or the words
+zero through twelve work. The language model receives questions
+outside the calculator's grammar.
+
+### VMware check
+
+On 21 December 2026 we used the same UnholyOS image and shipped Elijah
+pair as the [earlier chat runs](ScriptureSearch.md#vmware-results).
+Both chats used four vCPUs, 4 GiB of RAM, SSE2, Q8 KV, temperature zero
+and an 80-token limit. The control was Apostate
+`13fbcac4e8807339b00da60962bfc86ae043bd8c`. The [native boundary check](evidence/VMware/Count/COUNT.DD)
+passed 144 three-turn counts and ten additional cases. It checked a
+zero count, an overdraft, an unrelated topic and reset. An early guest
+run faulted on a short clause. The parser now checks the word count
+before reading optional words.
+
+Across the three earlier mixed sets and the related set, all 100
+model-only replies matched the control. The two assisted arithmetic
+replies changed to 37 and 39. After allowing for live CPU load
+percentages, the other 98 assisted replies matched. This brings the
+mixed score to 37/75, up from 35/75. The related score stayed 5/25.
+These are two gains on questions we already knew. The calculator
+supplies the answers while the model weights stay the same.
+
+Put `tests/COUNTCHK.HC` in a fresh
+[standalone folder](../APOSTATE.md#prepare-a-standalone-copy). Run
+`ExeFile("COUNTCHK.HC");` and save `COUNT.DD`. The
+[comparison instructions](#repeat-the-test) replay the frozen sets.
+The [first set](evidence/VMware/Count/LOCAL.DD) records the two changed
+turns. These results are from VMware.

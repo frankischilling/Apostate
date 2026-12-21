@@ -69,3 +69,4 @@ docs/evidence/VMware/ScriptureSearch/*.LOG whitespace=cr-at-eol
 docs/evidence/VMware/TrainingSpeed/*.DD whitespace=-blank-at-eol
 docs/evidence/VMware/TrainingSpeed/*.LOG whitespace=cr-at-eol
 docs/evidence/W541/ScriptureSearch/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/Count/*.DD whitespace=-blank-at-eol
