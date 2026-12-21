@@ -31,9 +31,8 @@ this entire pair before the first update. The longest of the original
 One synthetic answer contained a literal `<|end|>` and lines beginning
 with `User:` and `System:`. The original `ParseQA` counted two samples.
 `ElijahStopPrefix` recognized all three pieces of text as delimiters.
-A longer context alone cannot protect the code in an answer. Test a
-format that keeps message boundaries separate from the bytes of the
-message before training on longer listings.
+A longer context alone cannot protect the code in an answer. The [longer training test](LongSamples.md) kept these strings intact
+by using separate role IDs.
 
 The first version of the exercise used a U8 temporary. The guest warned
 that it was using a 64-bit register. With an I64 temporary the warning

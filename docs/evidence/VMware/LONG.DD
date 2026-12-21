@@ -1,0 +1,15 @@
+Fine-tune 337 samples, longest 108 tokens, batch 2 on 2 CPUs.
+Step 0/1, loss 7.0068, 152 targets, 1.01s, task heap high 191785296.
+Saved MATCH.BIN, FNV64 500B64375E7B15F0.
+Original one-step checkpoint matched.
+Fine-tune 2 samples, longest 377 tokens, batch 4 on 4 CPUs.
+Step 0/1, loss 6.9640, 1202 targets, 3.75s, task heap high 584068576.
+Saved FRAME.BIN, FNV64 7842AFA6AD24031B.
+Check the BPE and use a new output path.
+Long sample and overwrite checks passed.
+Verified MODEL.AP v2. Checkpoint 7842AFA6AD24031B, tokenizer 438C6D9DA6454555.
+Check MODEL.AP, MODEL.BIN and MODEL.BPE. I cannot use this pair.
+Check MODEL.AP, MODEL.BIN and MODEL.BPE. I cannot use this pair.
+Check MODEL.AP, MODEL.BIN and MODEL.BPE. I cannot use this pair.
+Rejected a changed checksum, a short manifest and the wrong weights.
+
