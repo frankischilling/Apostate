@@ -2,9 +2,9 @@
 
 Apostate is an offline HolyC chat application for UnholyOS. It runs in
 its own task on the CPU. The current build uses veriepicc's Elijah 1.5M
-and adds a reader for the installed KJV and manuals, a few HolyC array
-exercises, a calculator for time budgets, short notes and comparisons
-from facts you give it.
+and adds a reader for the installed KJV and manuals, HolyC runtime
+examples and array exercises, a calculator for time budgets, short
+notes and comparisons from facts you give it.
 
 [Prepare a standalone folder](APOSTATE.md#prepare-a-standalone-copy).
 If you put it in `C:/Apostate`, start it from the Home prompt with
@@ -20,10 +20,11 @@ for follow-ups, editing and tests.
 
 ## What works so far
 
-On VMware the [current chat](docs/Ordering.md) passed **31/75** mixed
-questions and **25/25** turns about stated comparisons with local
-features. Elijah alone scored **0/75** and **0/25**. The mixed questions
-guided development. The comparison questions cover a single feature.
+On VMware the [current chat](docs/RuntimeLessons.md) passed **35/75**
+mixed questions and **25/25** HolyC runtime turns with local features.
+The [comparison check](docs/Ordering.md) also passed **25/25**. Elijah
+alone scored **0/75** on the mixed questions and **0/25** on each of
+the two focused sets. The mixed questions guided development.
 
 [Wide](docs/Breadth.md) passed **24/75 on both VMware and the ThinkPad
 W541** with local help. This run predates conversation notes. It

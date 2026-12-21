@@ -6,6 +6,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [runtime lesson check](RuntimeLessons.md) passed 25/25 turns with
+local features and 0/25 with the shipped weights alone on VMware.
+The mixed score rose from 31/75 to 35/75. All five printed functions
+compiled and ran in a disposable guest. The [one-command test](Escape.md#run-the-checks-with-one-command)
+now includes the runtime suite. The rehearsed kit waits for one Enter.
+The W541 still needs the hardware run.
+
 The [compact Terry workspace](Workspace.md) reduced sampled heap by
 50 MiB and matched all three 1.5M checkpoints, momentum and restart
 record byte for byte. A short 7M run fit in the 4 GiB VMware guest.

@@ -107,24 +107,25 @@ chat transcript during the media check.
 
 Use a fresh standalone folder with the original Elijah files and a
 [bound copy of the same pair](Models.md). Add `CHECKPC.HC`, `PCTEST.HC`,
-`DESKTOP.HC`, `ORDERCHK.HC`, `COMPARE.HC` and `GUIDETEST.HC` from
-`tests/`. Copy `tests/ordering.tsv` as `ORDERING.TSV`. With the files
+`DESKTOP.HC`, `ORDERCHK.HC`, `COMPARE.HC`, `GUIDETEST.HC` and
+`APICHECK.HC` from `tests/`. Copy `tests/ordering.tsv` as `ORDERING.TSV`
+and `tests/runtime.tsv` as `RUNTIME.TSV`. With the files
 at `C:/APCHECK`, leave the song and viewer open and enter this at Home.
 
 ```c
 ExeFile("C:/APCHECK/CHECKPC.HC");
 ```
 
-The guide and comparison checks run first. Press Enter once when
+The guide, comparison and runtime checks run first. Press Enter once when
 prompted and watch the picture and listen to the song. The probe
 runs 48 story prompts in another chat task. It saves `DESKTOP.DD`
 after the workers stop and records your response in `PC.DD`. The
 entry interval includes your reaction time.
 
-The [four-vCPU VMware rehearsal](evidence/VMware/CheckPC/PC.LOG)
+The [four-vCPU VMware rehearsal](evidence/VMware/Runtime/PC.LOG)
 used the original Elijah pair and a synthetic Enter. The guide test
-checked 15 replies, 12 links and three excerpts. All 25 comparison
-answers matched the earlier run. The desktop probe accepted Enter
-with chat open, completed all 48 prompts, generated 20,745 tokens
-and reported that the workers stopped. The synthetic test covers
-the guest input path. The W541 keyboard and media still need this run.
+checked 15 replies, 12 links and three excerpts. The 25 comparison
+and 25 runtime answers matched their separate runs. The desktop
+probe accepted Enter with chat open, completed all 48 prompts,
+generated 21,026 tokens and reported that the workers stopped.
+The W541 keyboard and media still need this run.

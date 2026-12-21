@@ -79,6 +79,12 @@ load estimate and a two-second CPU test.
 
 ## Try a HolyC exercise
 
+Ask “How do I read the first byte of a file in HolyC?” or “Which
+allocator clears the bytes?” You can follow up about ownership,
+binary data or what an example does. Apostate checks that the calls
+are available in your session and links to the installed declarations
+when it finds them. See [the runtime examples](docs/RuntimeLessons.md).
+
 Ask for a function that sums an I64 array. Ask how to handle an empty
 array, then change the element type or ask who should free the memory.
 Try `Count odd values instead.` Follow up with `{3,-5,2,0}`. The
@@ -225,7 +231,7 @@ ExeFile("RUN.HC");
    asking another question, reset, quit and relaunch. Record what
    happens to typing, music and the webcam during generation. The
    [one-command check](docs/Escape.md#run-the-checks-with-one-command)
-   also runs the guide and comparison tests, then asks for one Enter.
+   also runs the guide, comparison and runtime tests, then asks for one Enter.
 
 For the upstream chat control, use `ExeFile("ELTEST.HC");` in a separate
 fresh terminal in the same directory. It checks the SIMD ceiling and runs

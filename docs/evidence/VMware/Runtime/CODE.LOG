@@ -1,0 +1,13 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/APIEXE.HC,11"$ 'unused' in 'ApiTestWorker'
+&FileRead &ReadFirst &ApiExecutableCases &ApiTestWorker $FG,12$$BK,1$ERROR:$FG$$BK,0$ File not found: "APIMISS.BIN".
+ReadFirst byte 255, zero 0, empty -1, missing -1, binary count 3.
+ZeroedByte 0, DrawPixel 4.
+StrLen 1, byte after zero 66.
+Literal start[$$]literal end.
+BriefTone returned after 0.099s, another task ran 1.
+All runtime examples passed.
+P1 done

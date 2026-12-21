@@ -61,3 +61,5 @@ docs/evidence/VMware/Workspace/*.LOG whitespace=cr-at-eol
 docs/evidence/VMware/CheckPC/*.DD whitespace=-blank-at-eol
 docs/evidence/VMware/CheckPC/*.LOG whitespace=cr-at-eol
 tests/runtime.tsv -text
+docs/evidence/VMware/Runtime/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/Runtime/*.LOG whitespace=cr-at-eol
