@@ -1,0 +1,236 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+MIXDATA.HC compiled
+Starting from the shipped Elijah chat weights
+84 conversations, 65795 bytes, longest 166 tokens, FNV64 E6A975CE8F6A2F13.
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/DOFIT.HC,24"$ 'data' in 'WatchTrain'
+
+:/DOFIT.HC,24"$ 'data' in 'WatchTrain'
+Fine-tune 384 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 0/192, loss 7.4014, 535 targets, 2.34s, task heap high 877821240.
+
+ tokens, batch 15 on 15 CPUs.
+Step 0/192, loss 7.4014, 535 targets, 2.34s, task heap high 877821240.
+Step 5/192, loss 7.0526, 3515 targets, 13.94s, task heap high 877821536.
+
+ task heap high 877821240.
+Step 5/192, loss 7.0526, 3515 targets, 13.94s, task heap high 877821536.
+Step 10/192, loss 5.2913, 6485 targets, 26.55s, task heap high 877821840.
+
+task heap high 877821536.
+Step 10/192, loss 5.2913, 6485 targets, 26.55s, task heap high 877821840.
+Step 15/192, loss 3.6111, 9234 targets, 37.83s, task heap high 877822144.
+
+ask heap high 877821840.
+Step 15/192, loss 3.6111, 9234 targets, 37.83s, task heap high 877822144.
+Step 20/192, loss 3.3221, 12178 targets, 49.91s, task heap high 877822448.
+
+sk heap high 877822144.
+Step 20/192, loss 3.3221, 12178 targets, 49.91s, task heap high 877822448.
+Step 25/192, loss 3.4214, 15237 targets, 63.60s, task heap high 877822752.
+
+sk heap high 877822448.
+Step 25/192, loss 3.4214, 15237 targets, 63.60s, task heap high 877822752.
+Step 30/192, loss 2.0522, 18351 targets, 77.50s, task heap high 877823056.
+
+sk heap high 877822752.
+Step 30/192, loss 2.0522, 18351 targets, 77.50s, task heap high 877823056.
+Step 35/192, loss 2.5126, 21305 targets, 90.06s, task heap high 877823360.
+
+k heap high 877823056.
+Step 35/192, loss 2.5126, 21305 targets, 90.06s, task heap high 877823360.
+Step 40/192, loss 1.0115, 24328 targets, 102.18s, task heap high 877823664.
+
+ heap high 877823360.
+Step 40/192, loss 1.0115, 24328 targets, 102.18s, task heap high 877823664.
+Step 45/192, loss 1.9050, 27064 targets, 112.77s, task heap high 877823968.
+
+ heap high 877823664.
+Step 45/192, loss 1.9050, 27064 targets, 112.77s, task heap high 877823968.
+Step 50/192, loss 1.6068, 30114 targets, 125.75s, task heap high 877824272.
+
+ heap high 877823968.
+Step 50/192, loss 1.6068, 30114 targets, 125.75s, task heap high 877824272.
+Step 55/192, loss 1.1244, 33032 targets, 136.71s, task heap high 877824576.
+
+ heap high 877824272.
+Step 55/192, loss 1.1244, 33032 targets, 136.71s, task heap high 877824576.
+Step 60/192, loss 1.1139, 35820 targets, 148.13s, task heap high 877824880.
+
+ heap high 877824576.
+Step 60/192, loss 1.1139, 35820 targets, 148.13s, task heap high 877824880.
+Step 65/192, loss 0.5613, 39077 targets, 159.71s, task heap high 877825184.
+
+ heap high 877824880.
+Step 65/192, loss 0.5613, 39077 targets, 159.71s, task heap high 877825184.
+Step 70/192, loss 0.9724, 42215 targets, 173.42s, task heap high 877825488.
+
+ heap high 877825184.
+Step 70/192, loss 0.9724, 42215 targets, 173.42s, task heap high 877825488.
+Step 75/192, loss 1.1355, 45332 targets, 184.95s, task heap high 877825792.
+
+ heap high 877825488.
+Step 75/192, loss 1.1355, 45332 targets, 184.95s, task heap high 877825792.
+Step 80/192, loss 0.6221, 48224 targets, 197.77s, task heap high 877826096.
+
+ heap high 877825792.
+Step 80/192, loss 0.6221, 48224 targets, 197.77s, task heap high 877826096.
+Step 85/192, loss 0.7920, 51370 targets, 210.43s, task heap high 877826400.
+
+ heap high 877826096.
+Step 85/192, loss 0.7920, 51370 targets, 210.43s, task heap high 877826400.
+Step 90/192, loss 0.5894, 54238 targets, 221.10s, task heap high 877826704.
+
+ heap high 877826400.
+Step 90/192, loss 0.5894, 54238 targets, 221.10s, task heap high 877826704.
+Step 95/192, loss 0.7809, 57193 targets, 233.91s, task heap high 877827008.
+
+s, task heap high 877827008.
+Saved MIXMID.BIN, FNV64 E5F3D8B33A784398.
+Restored 96 updates and 57193 targets.
+Fine-tune 384 samples, longest 166 tokens, batch 15 on 15 CPUs.
+
+red 96 updates and 57193 targets.
+Fine-tune 384 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 100/192, loss 0.8003, 60612 targets, 11.74s, task heap high 877828136.
+
+ batch 15 on 15 CPUs.
+Step 100/192, loss 0.8003, 60612 targets, 11.74s, task heap high 877828136.
+Step 105/192, loss 0.7356, 63789 targets, 25.22s, task heap high 877828440.
+
+ heap high 877828136.
+Step 105/192, loss 0.7356, 63789 targets, 25.22s, task heap high 877828440.
+Step 110/192, loss 0.5655, 66835 targets, 36.73s, task heap high 877828744.
+
+ heap high 877828440.
+Step 110/192, loss 0.5655, 66835 targets, 36.73s, task heap high 877828744.
+Step 115/192, loss 0.3627, 69800 targets, 48.38s, task heap high 877829048.
+
+ heap high 877828744.
+Step 115/192, loss 0.3627, 69800 targets, 48.38s, task heap high 877829048.
+Step 120/192, loss 0.4894, 73006 targets, 60.70s, task heap high 877829352.
+
+ heap high 877829048.
+Step 120/192, loss 0.4894, 73006 targets, 60.70s, task heap high 877829352.
+Step 125/192, loss 0.4877, 76249 targets, 72.74s, task heap high 877829656.
+
+ heap high 877829352.
+Step 125/192, loss 0.4877, 76249 targets, 72.74s, task heap high 877829656.
+Step 130/192, loss 0.1989, 79170 targets, 84.14s, task heap high 877829960.
+
+ heap high 877829656.
+Step 130/192, loss 0.1989, 79170 targets, 84.14s, task heap high 877829960.
+Step 135/192, loss 0.4308, 82191 targets, 96.57s, task heap high 877830264.
+
+heap high 877829960.
+Step 135/192, loss 0.4308, 82191 targets, 96.57s, task heap high 877830264.
+Step 140/192, loss 0.5225, 85651 targets, 108.04s, task heap high 877830568.
+
+eap high 877830264.
+Step 140/192, loss 0.5225, 85651 targets, 108.04s, task heap high 877830568.
+Step 145/192, loss 0.2238, 88269 targets, 119.13s, task heap high 877830872.
+
+eap high 877830568.
+Step 145/192, loss 0.2238, 88269 targets, 119.13s, task heap high 877830872.
+Step 150/192, loss 0.2365, 91139 targets, 130.57s, task heap high 877831176.
+
+eap high 877830872.
+Step 150/192, loss 0.2365, 91139 targets, 130.57s, task heap high 877831176.
+Step 155/192, loss 0.3370, 94178 targets, 142.41s, task heap high 877831480.
+
+eap high 877831176.
+Step 155/192, loss 0.3370, 94178 targets, 142.41s, task heap high 877831480.
+Step 160/192, loss 0.5251, 97319 targets, 154.08s, task heap high 877831784.
+
+ap high 877831480.
+Step 160/192, loss 0.5251, 97319 targets, 154.08s, task heap high 877831784.
+Step 165/192, loss 0.4125, 100450 targets, 166.07s, task heap high 877832088.
+
+p high 877831784.
+Step 165/192, loss 0.4125, 100450 targets, 166.07s, task heap high 877832088.
+Step 170/192, loss 0.4518, 103720 targets, 178.79s, task heap high 877832392.
+
+p high 877832088.
+Step 170/192, loss 0.4518, 103720 targets, 178.79s, task heap high 877832392.
+Step 175/192, loss 0.2913, 106783 targets, 191.01s, task heap high 877832696.
+
+p high 877832392.
+Step 175/192, loss 0.2913, 106783 targets, 191.01s, task heap high 877832696.
+Step 180/192, loss 0.1994, 109894 targets, 204.29s, task heap high 877833000.
+
+p high 877832696.
+Step 180/192, loss 0.1994, 109894 targets, 204.29s, task heap high 877833000.
+Step 185/192, loss 0.2225, 112727 targets, 215.82s, task heap high 877833304.
+
+p high 877833000.
+Step 185/192, loss 0.2225, 112727 targets, 215.82s, task heap high 877833304.
+Step 190/192, loss 0.3017, 116085 targets, 228.28s, task heap high 877833608.
+
+p high 877833304.
+Step 190/192, loss 0.3017, 116085 targets, 228.28s, task heap high 877833608.
+Step 191/192, loss 0.3379, 116660 targets, 230.49s, task heap high 877833912.
+
+$FG,2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+MIX.TSV: 384 conversations, 65795 bytes, longest 166 tokens, FNV64 E6A975CE8F6A2F13.
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/DOFIT.HC,24"$ 'data' in 'WatchTrain'
+Fine-tune 384 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 0/192, loss 7.4014, 535 targets, 2.34s, task heap high 877821240.
+Step 5/192, loss 7.0526, 3515 targets, 13.94s, task heap high 877821536.
+Step 10/192, loss 5.2913, 6485 targets, 26.55s, task heap high 877821840.
+Step 15/192, loss 3.6111, 9234 targets, 37.83s, task heap high 877822144.
+Step 20/192, loss 3.3221, 12178 targets, 49.91s, task heap high 877822448.
+Step 25/192, loss 3.4214, 15237 targets, 63.60s, task heap high 877822752.
+Step 30/192, loss 2.0522, 18351 targets, 77.50s, task heap high 877823056.
+Step 35/192, loss 2.5126, 21305 targets, 90.06s, task heap high 877823360.
+Step 40/192, loss 1.0115, 24328 targets, 102.18s, task heap high 877823664.
+Step 45/192, loss 1.9050, 27064 targets, 112.77s, task heap high 877823968.
+Step 50/192, loss 1.6068, 30114 targets, 125.75s, task heap high 877824272.
+Step 55/192, loss 1.1244, 33032 targets, 136.71s, task heap high 877824576.
+Step 60/192, loss 1.1139, 35820 targets, 148.13s, task heap high 877824880.
+Step 65/192, loss 0.5613, 39077 targets, 159.71s, task heap high 877825184.
+Step 70/192, loss 0.9724, 42215 targets, 173.42s, task heap high 877825488.
+Step 75/192, loss 1.1355, 45332 targets, 184.95s, task heap high 877825792.
+Step 80/192, loss 0.6221, 48224 targets, 197.77s, task heap high 877826096.
+Step 85/192, loss 0.7920, 51370 targets, 210.43s, task heap high 877826400.
+Step 90/192, loss 0.5894, 54238 targets, 221.10s, task heap high 877826704.
+Step 95/192, loss 0.7809, 57193 targets, 233.91s, task heap high 877827008.
+Saved MIXMID.BIN, FNV64 E5F3D8B33A784398.
+Restored 96 updates and 57193 targets.
+Fine-tune 384 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 100/192, loss 0.8003, 60612 targets, 11.74s, task heap high 877828136.
+Step 105/192, loss 0.7356, 63789 targets, 25.22s, task heap high 877828440.
+Step 110/192, loss 0.5655, 66835 targets, 36.73s, task heap high 877828744.
+Step 115/192, loss 0.3627, 69800 targets, 48.38s, task heap high 877829048.
+Step 120/192, loss 0.4894, 73006 targets, 60.70s, task heap high 877829352.
+Step 125/192, loss 0.4877, 76249 targets, 72.74s, task heap high 877829656.
+Step 130/192, loss 0.1989, 79170 targets, 84.14s, task heap high 877829960.
+Step 135/192, loss 0.4308, 82191 targets, 96.57s, task heap high 877830264.
+Step 140/192, loss 0.5225, 85651 targets, 108.04s, task heap high 877830568.
+Step 145/192, loss 0.2238, 88269 targets, 119.13s, task heap high 877830872.
+Step 150/192, loss 0.2365, 91139 targets, 130.57s, task heap high 877831176.
+Step 155/192, loss 0.3370, 94178 targets, 142.41s, task heap high 877831480.
+Step 160/192, loss 0.5251, 97319 targets, 154.08s, task heap high 877831784.
+Step 165/192, loss 0.4125, 100450 targets, 166.07s, task heap high 877832088.
+Step 170/192, loss 0.4518, 103720 targets, 178.79s, task heap high 877832392.
+Step 175/192, loss 0.2913, 106783 targets, 191.01s, task heap high 877832696.
+Step 180/192, loss 0.1994, 109894 targets, 204.29s, task heap high 877833000.
+Step 185/192, loss 0.2225, 112727 targets, 215.82s, task heap high 877833304.
+Step 190/192, loss 0.3017, 116085 targets, 228.28s, task heap high 877833608.
+Step 191/192, loss 0.3379, 116660 targets, 230.49s, task heap high 877833912.
+Saved MIX.BIN, FNV64 E2D99A75870FA677.
+Sampled trainer task heap peak 877834472 bytes
+Mixed-lesson training returned
+P1 done
+92, loss 0.3379, 116660 targets, 230.49s, task heap high 877833912.
+Saved MIX.BIN, FNV64 E2D99A75870FA677.
+Sampled trainer task heap peak 877834472 bytes
+467.970175s
+E:/>$PT$

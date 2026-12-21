@@ -260,6 +260,8 @@ The [reply-only experiment](docs/ReplyTraining.md) uses the same
 and resume records together in a separate folder.
 The [chat-start run](docs/ChatStart.md) uses the shipped Elijah weights
 as its starting point and keeps its checkpoints in a separate folder.
+The [mixed lesson run](docs/MixedLessons.md) shows how to generate the
+384-conversation set, train it and verify both restart records.
 
 For your own conversations with multiline code, follow the [longer
 training guide](docs/LongSamples.md). It uses a separate trainer and
