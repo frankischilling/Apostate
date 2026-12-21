@@ -29,9 +29,34 @@ static void check(bool ok,const std::string &msg)
   if (!ok) throw std::runtime_error(msg);
 }
 
+static void targets(const char *path,const std::map<int,Entry> &rows)
+{
+  std::ifstream in(path,std::ios::binary);
+  std::string line;
+  check(bool(std::getline(in,line)) && line=="Encoded 337 pairs, longest 108 tokens.",
+        "Missing original SFT replay");
+  int previous=0;
+  for (const auto &[step,e]:rows) {
+    check(bool(std::getline(in,line)),"Short target replay");
+    auto prefix="After step "+std::to_string(step)+", "+std::to_string(30*(step+1))+" draws, ";
+    check(line.starts_with(prefix),"Unexpected step or draw count");
+    const int n=std::stoi(line.substr(prefix.size()));
+    check(n>previous && line==prefix+std::to_string(n)+" targets.","Invalid target count");
+    // The trainer prints whole tokens/s and tenths of a second.
+    check((e.seconds-0.05)*(e.rate-0.5)<=n && n<=(e.seconds+0.05)*(e.rate+0.5),
+          "Rate or duration disagrees with replay at step "+std::to_string(step));
+    previous=n;
+  }
+  check(previous==345532 && std::getline(in,line) &&
+        line=="Native replay matches the independent count.","Unexpected final target count");
+  std::cout<<"All "<<rows.size()<<" logged SFT rates agree with the replay ("
+           <<previous<<" targets)\n";
+}
+
 int main(int argc,char **argv)
 try {
-  check(argc==3 && recipe.contains(argv[1]),"Usage: recipe pretrain|yarn|sft serial.log");
+  check((argc==3 || (argc==4 && std::string(argv[1])=="sft")) && recipe.contains(argv[1]),
+        "Usage: recipe pretrain|yarn|sft serial.log [SFT-TARGETS.DD]");
   const auto &stage=recipe.at(argv[1]);
   std::ifstream in(argv[2],std::ios::binary);
   check(bool(in),"Cannot read guest log");
@@ -70,6 +95,7 @@ try {
     previous=e.seconds;
   }
   check(saved,"Missing final save of "+stage.output);
+  if (argc==4) targets(argv[3],rows);
   const auto &last=rows.rbegin()->second;
   std::cout<<argv[1]<<", "<<rows.size()<<" distinct progress rows, "
            <<stage.steps<<" updates, ";

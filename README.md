@@ -28,8 +28,10 @@ Both machines completed a [short native training run](docs/Baseline.md)
 and produced identical files. To try the result inside UnholyOS, load
 `BIND.HC` and run `BindModel("TUNED.BIN","TRY.BPE");` in the trial
 folder. Then run `ExeFile("OPEN.HC");` to start a new chat.
-[Full training](docs/Recipe.md) is in
-progress. We have yet to choose a replacement checkpoint. Apostate
+
+[Full training on VMware](docs/Recipe.md) reproduced Elijah's weights
+and tokenizer byte for byte. [Both copies](docs/Replay.md) gave the same
+answers. We have yet to choose a replacement checkpoint. Apostate
 remains a standalone experiment. The [7M and 15M designs](docs/Sizes.md)
 are memory estimates. Neither has trained yet.
 

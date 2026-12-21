@@ -1,0 +1,173 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+Starting Sft
+r);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,25"$ 'data' in 'WatchTrain'
+$FG,1$SFT encoded 337 samples (from 337 pairs) | cores=15 | batch=30$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/150 | loss 4.4524 | lr 0.00020 | 601 tok/s | 3.9s
+
+ SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/150 | loss 4.4524 | lr 0.00020 | 601 tok/s | 3.9s
+sft step    5/150 | loss 4.0280 | lr 0.00120 | 645 tok/s | 21.6s
+
+loss 4.4524 | lr 0.00020 | 601 tok/s | 3.9s
+sft step    5/150 | loss 4.0280 | lr 0.00120 | 645 tok/s | 21.6s
+sft step   10/150 | loss 2.9065 | lr 0.00220 | 613 tok/s | 41.5s
+
+oss 4.0280 | lr 0.00120 | 645 tok/s | 21.6s
+sft step   10/150 | loss 2.9065 | lr 0.00220 | 613 tok/s | 41.5s
+sft step   15/150 | loss 2.2883 | lr 0.00300 | 615 tok/s | 60.2s
+
+oss 2.9065 | lr 0.00220 | 613 tok/s | 41.5s
+sft step   15/150 | loss 2.2883 | lr 0.00300 | 615 tok/s | 60.2s
+sft step   20/150 | loss 1.9691 | lr 0.00299 | 607 tok/s | 79.8s
+
+oss 2.2883 | lr 0.00300 | 615 tok/s | 60.2s
+sft step   20/150 | loss 1.9691 | lr 0.00299 | 607 tok/s | 79.8s
+sft step   25/150 | loss 1.9391 | lr 0.00296 | 603 tok/s | 99.2s
+
+ss 1.9691 | lr 0.00299 | 607 tok/s | 79.8s
+sft step   25/150 | loss 1.9391 | lr 0.00296 | 603 tok/s | 99.2s
+sft step   30/150 | loss 1.7257 | lr 0.00292 | 599 tok/s | 118.9s
+
+s 1.9391 | lr 0.00296 | 603 tok/s | 99.2s
+sft step   30/150 | loss 1.7257 | lr 0.00292 | 599 tok/s | 118.9s
+sft step   35/150 | loss 1.7391 | lr 0.00286 | 583 tok/s | 142.2s
+
+ 1.7257 | lr 0.00292 | 599 tok/s | 118.9s
+sft step   35/150 | loss 1.7391 | lr 0.00286 | 583 tok/s | 142.2s
+sft step   40/150 | loss 1.5385 | lr 0.00278 | 582 tok/s | 161.6s
+
+ 1.7391 | lr 0.00286 | 583 tok/s | 142.2s
+sft step   40/150 | loss 1.5385 | lr 0.00278 | 582 tok/s | 161.6s
+sft step   45/150 | loss 1.4688 | lr 0.00268 | 578 tok/s | 182.8s
+
+ 1.5385 | lr 0.00278 | 582 tok/s | 161.6s
+sft step   45/150 | loss 1.4688 | lr 0.00268 | 578 tok/s | 182.8s
+sft step   50/150 | loss 1.3683 | lr 0.00258 | 577 tok/s | 203.4s
+
+ 1.4688 | lr 0.00268 | 578 tok/s | 182.8s
+sft step   50/150 | loss 1.3683 | lr 0.00258 | 577 tok/s | 203.4s
+sft step   55/150 | loss 1.2119 | lr 0.00246 | 581 tok/s | 221.7s
+
+ 1.3683 | lr 0.00258 | 577 tok/s | 203.4s
+sft step   55/150 | loss 1.2119 | lr 0.00246 | 581 tok/s | 221.7s
+sft step   60/150 | loss 1.2888 | lr 0.00232 | 583 tok/s | 241.6s
+
+ 1.2119 | lr 0.00246 | 581 tok/s | 221.7s
+sft step   60/150 | loss 1.2888 | lr 0.00232 | 583 tok/s | 241.6s
+sft step   65/150 | loss 1.1453 | lr 0.00218 | 582 tok/s | 261.6s
+
+ 1.2888 | lr 0.00232 | 583 tok/s | 241.6s
+sft step   65/150 | loss 1.1453 | lr 0.00218 | 582 tok/s | 261.6s
+sft step   70/150 | loss 1.0326 | lr 0.00204 | 578 tok/s | 283.1s
+
+ 1.1453 | lr 0.00218 | 582 tok/s | 261.6s
+sft step   70/150 | loss 1.0326 | lr 0.00204 | 578 tok/s | 283.1s
+sft step   75/150 | loss 1.0430 | lr 0.00188 | 582 tok/s | 301.1s
+
+ 1.0326 | lr 0.00204 | 578 tok/s | 283.1s
+sft step   75/150 | loss 1.0430 | lr 0.00188 | 582 tok/s | 301.1s
+sft step   80/150 | loss 0.9402 | lr 0.00173 | 586 tok/s | 318.6s
+
+ 1.0430 | lr 0.00188 | 582 tok/s | 301.1s
+sft step   80/150 | loss 0.9402 | lr 0.00173 | 586 tok/s | 318.6s
+sft step   85/150 | loss 0.8433 | lr 0.00157 | 587 tok/s | 337.5s
+
+ 0.9402 | lr 0.00173 | 586 tok/s | 318.6s
+sft step   85/150 | loss 0.8433 | lr 0.00157 | 587 tok/s | 337.5s
+sft step   90/150 | loss 0.8999 | lr 0.00142 | 589 tok/s | 355.6s
+
+ 0.8433 | lr 0.00157 | 587 tok/s | 337.5s
+sft step   90/150 | loss 0.8999 | lr 0.00142 | 589 tok/s | 355.6s
+sft step   95/150 | loss 0.7859 | lr 0.00126 | 592 tok/s | 373.1s
+
+ 0.8999 | lr 0.00142 | 589 tok/s | 355.6s
+sft step   95/150 | loss 0.7859 | lr 0.00126 | 592 tok/s | 373.1s
+sft step  100/150 | loss 0.8256 | lr 0.00112 | 596 tok/s | 390.4s
+
+ 0.7859 | lr 0.00126 | 592 tok/s | 373.1s
+sft step  100/150 | loss 0.8256 | lr 0.00112 | 596 tok/s | 390.4s
+sft step  105/150 | loss 0.7451 | lr 0.00097 | 598 tok/s | 408.4s
+
+ 0.8256 | lr 0.00112 | 596 tok/s | 390.4s
+sft step  105/150 | loss 0.7451 | lr 0.00097 | 598 tok/s | 408.4s
+sft step  110/150 | loss 0.6376 | lr 0.00084 | 600 tok/s | 426.3s
+
+ 0.7451 | lr 0.00097 | 598 tok/s | 408.4s
+sft step  110/150 | loss 0.6376 | lr 0.00084 | 600 tok/s | 426.3s
+sft step  115/150 | loss 0.6109 | lr 0.00072 | 602 tok/s | 443.8s
+
+ 0.6376 | lr 0.00084 | 600 tok/s | 426.3s
+sft step  115/150 | loss 0.6109 | lr 0.00072 | 602 tok/s | 443.8s
+sft step  120/150 | loss 0.5927 | lr 0.00062 | 600 tok/s | 464.4s
+
+ 0.6109 | lr 0.00072 | 602 tok/s | 443.8s
+sft step  120/150 | loss 0.5927 | lr 0.00062 | 600 tok/s | 464.4s
+sft step  125/150 | loss 0.6044 | lr 0.00052 | 593 tok/s | 489.2s
+
+ 0.5927 | lr 0.00062 | 600 tok/s | 464.4s
+sft step  125/150 | loss 0.6044 | lr 0.00052 | 593 tok/s | 489.2s
+sft step  130/150 | loss 0.6493 | lr 0.00044 | 577 tok/s | 523.0s
+
+ 0.6044 | lr 0.00052 | 593 tok/s | 489.2s
+sft step  130/150 | loss 0.6493 | lr 0.00044 | 577 tok/s | 523.0s
+sft step  135/150 | loss 0.6623 | lr 0.00038 | 573 tok/s | 546.6s
+
+ 0.6493 | lr 0.00044 | 577 tok/s | 523.0s
+sft step  135/150 | loss 0.6623 | lr 0.00038 | 573 tok/s | 546.6s
+sft step  140/150 | loss 0.5215 | lr 0.00034 | 575 tok/s | 564.9s
+
+ 0.6623 | lr 0.00038 | 573 tok/s | 546.6s
+sft step  140/150 | loss 0.5215 | lr 0.00034 | 575 tok/s | 564.9s
+sft step  145/150 | loss 0.6015 | lr 0.00031 | 578 tok/s | 582.4s
+
+ 0.5215 | lr 0.00034 | 575 tok/s | 564.9s
+sft step  145/150 | loss 0.6015 | lr 0.00031 | 578 tok/s | 582.4s
+sft step  149/150 | loss 0.5292 | lr 0.00030 | 580 tok/s | 596.2s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/150 | loss 4.4524 | lr 0.00020 | 601 tok/s | 3.9s
+sft step    5/150 | loss 4.0280 | lr 0.00120 | 645 tok/s | 21.6s
+sft step   10/150 | loss 2.9065 | lr 0.00220 | 613 tok/s | 41.5s
+sft step   15/150 | loss 2.2883 | lr 0.00300 | 615 tok/s | 60.2s
+sft step   20/150 | loss 1.9691 | lr 0.00299 | 607 tok/s | 79.8s
+sft step   25/150 | loss 1.9391 | lr 0.00296 | 603 tok/s | 99.2s
+sft step   30/150 | loss 1.7257 | lr 0.00292 | 599 tok/s | 118.9s
+sft step   35/150 | loss 1.7391 | lr 0.00286 | 583 tok/s | 142.2s
+sft step   40/150 | loss 1.5385 | lr 0.00278 | 582 tok/s | 161.6s
+sft step   45/150 | loss 1.4688 | lr 0.00268 | 578 tok/s | 182.8s
+sft step   50/150 | loss 1.3683 | lr 0.00258 | 577 tok/s | 203.4s
+sft step   55/150 | loss 1.2119 | lr 0.00246 | 581 tok/s | 221.7s
+sft step   60/150 | loss 1.2888 | lr 0.00232 | 583 tok/s | 241.6s
+sft step   65/150 | loss 1.1453 | lr 0.00218 | 582 tok/s | 261.6s
+sft step   70/150 | loss 1.0326 | lr 0.00204 | 578 tok/s | 283.1s
+sft step   75/150 | loss 1.0430 | lr 0.00188 | 582 tok/s | 301.1s
+sft step   80/150 | loss 0.9402 | lr 0.00173 | 586 tok/s | 318.6s
+sft step   85/150 | loss 0.8433 | lr 0.00157 | 587 tok/s | 337.5s
+sft step   90/150 | loss 0.8999 | lr 0.00142 | 589 tok/s | 355.6s
+sft step   95/150 | loss 0.7859 | lr 0.00126 | 592 tok/s | 373.1s
+sft step  100/150 | loss 0.8256 | lr 0.00112 | 596 tok/s | 390.4s
+sft step  105/150 | loss 0.7451 | lr 0.00097 | 598 tok/s | 408.4s
+sft step  110/150 | loss 0.6376 | lr 0.00084 | 600 tok/s | 426.3s
+sft step  115/150 | loss 0.6109 | lr 0.00072 | 602 tok/s | 443.8s
+sft step  120/150 | loss 0.5927 | lr 0.00062 | 600 tok/s | 464.4s
+sft step  125/150 | loss 0.6044 | lr 0.00052 | 593 tok/s | 489.2s
+sft step  130/150 | loss 0.6493 | lr 0.00044 | 577 tok/s | 523.0s
+sft step  135/150 | loss 0.6623 | lr 0.00038 | 573 tok/s | 546.6s
+sft step  140/150 | loss 0.5215 | lr 0.00034 | 575 tok/s | 564.9s
+sft step  145/150 | loss 0.6015 | lr 0.00031 | 578 tok/s | 582.4s
+sft step  149/150 | loss 0.5292 | lr 0.00030 | 580 tok/s | 596.2s
+$FG,2$saved elijah_sft_2048.bin (596.5s total)$FG$
+Sampled trainer task heap peak 723253584 bytes
+Sft returned
+P1 done
+149/150 | loss 0.5292 | lr 0.00030 | 580 tok/s | 596.2s
+$FG,2$saved elijah_sft_2048.bin (596.5s total)$FG$
+Sampled trainer task heap peak 723253584 bytes
+598.883711s
+E:/>$PT$

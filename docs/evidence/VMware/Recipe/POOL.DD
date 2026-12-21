@@ -1,0 +1,81 @@
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.049s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$/cpus
+$PT$$FG$$BG$CPU limit 4 of 4. Last model reply used 0.
+Workers stopped.
+$FG,2$You>$FG$ $PT$/cpus 1
+$PT$$FG$$BG$Model context cleared.
+CPU limit 1.
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ the word of eth in H
+$FG,2$You>$FG$ $PT$/cpus
+$PT$$FG$$BG$CPU limit 1 of 4. Last model reply used 1.
+Workers stopped.
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 34/2048, generated 8
+$FG,2$You>$FG$ $PT$/cpus 1
+$PT$$FG$$BG$CPU limit 1.
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 34/2048, generated 8
+$FG,2$You>$FG$ $PT$/cpus 0
+$PT$$FG$$BG$Use /cpus 1 through /cpus 4 or /cpus all.
+$FG,2$You>$FG$ $PT$/cpus 2x
+$PT$$FG$$BG$Use /cpus 1 through /cpus 4 or /cpus all.
+$FG,2$You>$FG$ $PT$/cpus -1
+$PT$$FG$$BG$Use /cpus 1 through /cpus 4 or /cpus all.
+$FG,2$You>$FG$ $PT$/cpus 999999
+$PT$$FG$$BG$Use /cpus 1 through /cpus 4 or /cpus all.
+$FG,2$You>$FG$ $PT$/cpus 
+$PT$$FG$$BG$Use /cpus 1 through /cpus 4 or /cpus all.
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 34/2048, generated 8
+$FG,2$You>$FG$ $PT$/cpus 2
+$PT$$FG$$BG$Model context cleared.
+CPU limit 2.
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 0/2048, generated 8
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ the word of eth in ti
+$FG,2$You>$FG$ $PT$/cpus
+$PT$$FG$$BG$CPU limit 2 of 4. Last model reply used 2.
+Workers stopped.
+$FG,2$You>$FG$ $PT$/cpus 4
+$PT$$FG$$BG$Model context cleared.
+CPU limit 4.
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ the word of eth in ti
+$FG,2$You>$FG$ $PT$/cpus
+$PT$$FG$$BG$CPU limit 4 of 4. Last model reply used 4.
+Workers stopped.
+$FG,2$You>$FG$ $PT$Jn 11:35
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 11:35 (KJV)
+Jesus wept.
+My reading: Jesus shares the grief of the mourners. Read this moment alongside the call that brings Lazarus out of the grave.
+See also John 11:43-44.
+$FG,2$You>$FG$ $PT$/cpus 1
+$PT$$FG$$BG$Model context cleared.
+CPU limit 1.
+$FG,2$You>$FG$ $PT$next
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 11:36 (KJV)
+Then said the Jews, Behold how he loved him!
+My reading: Jesus shares the grief of the mourners. Read this moment alongside the call that brings Lazarus out of the grave.
+See also John 11:43-44.
+$FG,2$You>$FG$ $PT$/cpus all
+$PT$$FG$$BG$Model context cleared.
+CPU limit 4.
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ the word of eth in ti
+$FG,2$You>$FG$ $PT$/cpus
+$PT$$FG$$BG$CPU limit 4 of 4. Last model reply used 4.
+Workers stopped.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Workers stopped after quit.
+
