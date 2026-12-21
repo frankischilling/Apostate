@@ -15,7 +15,7 @@ U0 ApReadTest()
            "Find KJV \"in the beginning\"\nGen 1:1\nprevious\n"
            "Show Psalm 23\nShow Rev 22:21\nnext\n"
            "Show John 3:18-16\nShow John 3:1-99\nShow John 3:16 please\n"
-           "Show John 3:16-4:1\nShow Jhnn 3:16\n"
+           "Show John 3:16,4:1\nShow Jhnn 3:16\n"
            "Show John 3:1-9\nnext\nWhat does the Bible say about mercy?\n"
            "Show the related passage\nExodus 1:2-4\n/reset\nnext\nWhat is love?\n/quit\n");
   ApChat;

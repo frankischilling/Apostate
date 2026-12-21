@@ -207,7 +207,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   MemSet(&plan,0,sizeof(ApPlan));
   MemSet(&facts,0,sizeof(ApFacts));
   MemSet(&order,0,sizeof(ApOrder));
-  bible.last=bible.through=-1;
+  ApForgetPassage(&bible);
   s.m=m;
   s.tok=tok;
   s.temp=0.55;
@@ -258,7 +258,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       MemSet(&plan,0,sizeof(ApPlan));
       MemSet(&facts,0,sizeof(ApFacts));
       MemSet(&order,0,sizeof(ApOrder));
-      bible.last=bible.through=-1;
+      ApForgetPassage(&bible);
       "Context cleared.\n";
     } else if (!StrCmp(line,"/stats")) {
       "Context %d/%d, generated %d\n",s.pos,ELIJAH_SEQ,s.total_toks;
@@ -277,22 +277,22 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
         MemSet(&lesson,0,sizeof(ApLesson));
         MemSet(&plan,0,sizeof(ApPlan));
         MemSet(&order,0,sizeof(ApOrder));
-        bible.last=bible.through=-1;
+        ApForgetPassage(&bible);
         ApClearHelp(&library);
       } else if (lookup && ApOrderChat(&order,line)) {
         facts.recent=FALSE;
         MemSet(&lesson,0,sizeof(ApLesson));
         MemSet(&plan,0,sizeof(ApPlan));
-        bible.last=bible.through=-1;
+        ApForgetPassage(&bible);
         ApClearHelp(&library);
       } else if (lookup && ApSchedule(&plan,line)) {
         facts.recent=FALSE;
         MemSet(&lesson,0,sizeof(ApLesson));
-        bible.last=bible.through=-1;
+        ApForgetPassage(&bible);
         ApClearHelp(&library);
       } else if (lookup && ApTeach(&lesson,line)) {
         facts.recent=FALSE;
-        bible.last=bible.through=-1;
+        ApForgetPassage(&bible);
         ApClearHelp(&library);
       } else {
         MemSet(&lesson,0,sizeof(ApLesson));
@@ -301,13 +301,13 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
           ApClearHelp(&library);
         } else if (lookup && ApHelpQuery(&library,line)) {
           facts.recent=FALSE;
-          bible.last=bible.through=-1;
+          ApForgetPassage(&bible);
         } else if (lookup && ApConversation(&facts,line)) {
           ApClearHelp(&library);
-          bible.last=bible.through=-1;
+          ApForgetPassage(&bible);
         }
         else {
-          bible.last=bible.through=-1;
+          ApForgetPassage(&bible);
           ApStart(limit);
           last=g_lin_ncores;
           n=ApReply(&s,line,framed);

@@ -60,7 +60,7 @@ I64 ApBookAt(U8 *line,U8 *end)
 
 U0 ApNoVerse(ApBible *b)
 {
-  b->last=b->through=-1;
+  ApForgetPassage(b);
   " I cannot find that passage in the installed KJV. Check the book, chapter and verse.\n";
 }
 
@@ -177,6 +177,7 @@ U0 ApPassage(ApBible *b,I64 first,I64 last)
     ApNoVerse(b);
     return;
   }
+  b->choices.count=0;
   b->last=first;
   b->pending=last;
   for (i=first;i<=last && i<first+8;i++) {
@@ -191,10 +192,20 @@ U0 ApPassage(ApBible *b,I64 first,I64 last)
   if (note) "My reading: %s\nSee also %s.\n",note->reading,note->reference;
 }
 
+#include "SEARCH.HC"
+
+I64 ApRangeMark(U8 *p)
+{
+  if (*p=='-') return 1;
+  if (*p==0xE2 && p[1]==0x80 && (p[2]==0x93 || p[2]==0x94)) return 3;
+  if (StrIMatch("to ",p)==p) return 3;
+  return 0;
+}
+
 Bool ApReference(ApBible *b,U8 *line)
 {
   U8 *p=line,*mark;
-  I64 book,c,n,last,finish,start;
+  I64 book,c,n,last,finish,start,end_chapter,range;
   Bool unknown=FALSE;
   while (*p) {
     if (!ApDigit(*p)) p++;
@@ -204,26 +215,34 @@ Bool ApReference(ApBible *b,U8 *line)
       book=ApBookAt(line,mark);
       if (book<0 && *p==':' && ApDigit(p[1]) && mark>line) unknown=TRUE;
       if (book>=0) {
+        ApForgetPassage(b);
         while (*p==' ') p++;
         if (*p==':' || StrIMatch("verse ",p)==p) {
           if (*p==':') p++;
           else p+=6;
           while (*p==' ') p++;
           n=last=ApNum(&p);
+          end_chapter=c;
           mark=p;
           while (*p==' ') p++;
-          if (*p=='-' || StrIMatch("to ",p)==p) {
-            if (*p=='-') p++;
-            else p+=3;
+          range=ApRangeMark(p);
+          if (range) {
+            p+=range;
             while (*p==' ') p++;
             last=ApNum(&p);
+            if (*p==':') {
+              end_chapter=last;
+              p++;
+              while (*p==' ') p++;
+              last=ApNum(&p);
+            }
           } else p=mark;
-          if (*p==':' || *p==',' || *p=='-' || ApFold(*p)>='a') {
-            " Please give one verse or a range within one chapter.\n";
+          if (*p==':' || *p==',' || ApRangeMark(p) || ApFold(*p)>='a') {
+            " Please give one verse or a continuous range within one book.\n";
             return TRUE;
           }
           start=ApFindVerse(b,book,c,n);
-          finish=ApFindVerse(b,book,c,last);
+          finish=ApFindVerse(b,book,end_chapter,last);
         } else {
           start=finish=ApFindVerse(b,book,c,1);
           if (start>=0)
@@ -261,8 +280,8 @@ I64 ApHowMany(U8 *words)
 Bool ApScripture(ApBible *b,U8 *line)
 {
   U8 words[260],copy[256],*q,*end,*quote;
-  I64 i,j,n;
-  Bool scripture,prior,after,topic;
+  I64 i,j,n,last,finish;
+  Bool scripture,prior,after,topic,spans;
   U8 *wanted=NULL;
   ApNote *note;
   if (StrLen(line)>255) return FALSE;
@@ -270,7 +289,7 @@ Bool ApScripture(ApBible *b,U8 *line)
   scripture=StrMatch(" bible ",words) || StrMatch(" kjv ",words) ||
             StrMatch(" scripture ",words) || StrMatch(" verse ",words) ||
             StrMatch(" verses ",words);
-  if (ApReference(b,line)) return TRUE;
+  if (ApReference(b,line) || ApChoosePassage(b,words)) return TRUE;
   if (b->count && b->last>=0) {
     if (StrMatch(" related ",words) || StrMatch(" see also ",words)) {
       note=ApStudy(b,b->last);
@@ -349,22 +368,20 @@ Bool ApScripture(ApBible *b,U8 *line)
   n=0;
   for (i=1;q[i];i++) if (q[i]==' ') n++;
   while (*q && (n>=3 || (end || wanted && q==wanted) && n>0)) {
-    i=ApPhrase(b,q);
+    spans=end || (wanted && q==wanted);
+    i=ApMatchWords(b,q,0,&last,spans);
     if (i>=0) {
-      j=ApPhrase(b,q,i+1);
+      j=ApMatchWords(b,q,i+1,&finish,spans);
       if (j<0) {
         if (wanted && q!=wanted)
           " The full wording differs. I found only the ending of your phrase.\n";
-        ApPassage(b,i,i);
+        ApPassage(b,i,last);
         return TRUE;
       }
       if (scripture || end || wanted) {
-        b->last=b->through=-1;
         if (wanted && q!=wanted)
           " The full wording differs. More than one verse has that ending.\n";
-        " I find those words in %s %d:%d and %s %d:%d. Which passage do you mean?\n",
-          ApBookName(b->v[i].book),b->v[i].chapter,b->v[i].number,
-          ApBookName(b->v[j].book),b->v[j].chapter,b->v[j].number;
+        ApRememberMatches(b,q,spans,i,last,j,finish);
         return TRUE;
       }
       return FALSE;
@@ -375,8 +392,8 @@ Bool ApScripture(ApBible *b,U8 *line)
     n--;
   }
   if ((end && scripture) || wanted) {
-    b->last=b->through=-1;
-    " I cannot find that wording in a single KJV verse. Try fewer words.\n";
+    ApForgetPassage(b);
+    " I cannot find that wording in the installed KJV. Try fewer words.\n";
     return TRUE;
   }
   if (scripture) " Give me a book and chapter, or put a few words of the passage in quotes.\n";
