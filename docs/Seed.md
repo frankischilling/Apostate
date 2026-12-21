@@ -1,5 +1,7 @@
 # First instruction run
 
+[The longer run](Duration.md) tests both checkpoints with the current reader.
+
 The first Apostate fine-tune scored **0/25** on its own and **4/25**
 with local features. Elijah earned the same scores. All four passes
 came from the Bible reader. Keep the shipped pair as the control.

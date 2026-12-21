@@ -5,6 +5,7 @@
 data/*.TXT -text
 tests/heldout.tsv -text
 tests/transfer.tsv -text
+tests/novel.tsv -text
 standalone/STUDY.TSV -text
 docs/evidence/**/*.TSV -text
 docs/evidence/**/*.DD -text
@@ -20,6 +21,8 @@ docs/evidence/*/Seed/WINDOW.DD whitespace=-blank-at-eol
 docs/evidence/*/Seed/REOPEN.DD whitespace=-blank-at-eol
 docs/evidence/*/Seed/FULL.DD whitespace=-blank-at-eol
 docs/evidence/*/Seed/TRAIN.LOG whitespace=cr-at-eol
+docs/evidence/*/Duration/TRAIN.LOG whitespace=cr-at-eol
+docs/evidence/*/Duration/Twice/ALONE.DD whitespace=-blank-at-eol
 docs/evidence/*/Recipe/POOL.DD whitespace=-blank-at-eol
 docs/evidence/*/Seed/POOL.DD whitespace=-blank-at-eol
 # A '+' and a tab preserve blank lines inside a HolyC listing.

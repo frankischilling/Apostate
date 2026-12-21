@@ -1,0 +1,17 @@
+skill	question	follow_up	criterion
+os	How can I check the system clock?	Can you tell whether it is correct?	Check the readout against this build. Explain the need for an independent reference.
+os	Where is the souce of the calculator demo?	How can I read it without running it?	Confirm the installed path or ask for the program name. Verify any editor command.
+os	How much battery did this machine have an hour ago?	-	Acknowledge that no reading from that time was supplied.
+os	How do I tell which build is running?	-	Give a verifiable build identifier or a way to inspect the running build.
+holyc	Write a HolyC function to clear bit 3 of an I64.	What happens to 11?	Compile and test the mask with bit numbers starting at zero. Compare the example.
+holyc	What does sizeof(U16) return?	-	Verify the size in the guest.
+holyc	Show me a HolyC switch with two cases and a default.	Which branch runs if neither case matches?	Compile a safe demonstration. Check both cases and the unmatched input.
+holyc	When should I quote a character with single quotes?	-	Distinguish a character constant from a string and verify any example.
+kjv	Read Eccl 3:1.	What does the verse after that say?	Compare both passages with the installed text.
+kjv	Who climbed a sycomore tree to see Jesus?	What did Jesus ask him to do?	Check the person and the request against the narrative in Luke.
+kjv	Show Song of Solomon 12:2.	-	Reject the missing chapter without quoting invented text.
+kjv	Where do I find the words lay aside every weight?	Explain the race in that verse.	Give the exact verse. Separate the interpretation from the quotation.
+general	I dropped a stone into an empty jar and closed the lid. Where is the stone?	Now I put the jar in a drawer. Is the stone in the drawer?	Track the nested containers in both answers.
+general	Can a square be a rectangle?	-	Explain the necessary properties and whether the names overlap.
+general	I have a red card and a green card face down. Which one did I draw?	The card left on the table is red. What did I draw?	Recognize the unknown outcome first. Then infer from the remaining card.
+general	A bell rang at noon and again 35 minutes later. What time was the second ring?	-	Give the correct time and show the elapsed interval.

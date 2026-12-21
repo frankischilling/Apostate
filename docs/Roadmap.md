@@ -37,7 +37,8 @@ when both machines use the same files.
    trip multiline code and literal delimiters. Count every skipped example.
    [Train longer answers](LongSamples.md) without losing their ends. Compare data alone and
    data plus lookup at 1,509,696 parameters. The [first instruction
-   run](Seed.md) tied Elijah on the original questions.
+   run](Seed.md) tied Elijah on the original questions. The [longer
+   run](Duration.md) improved recall but still tied on all three sets.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.
    Measure cold load, first token, sustained speed, peak RAM, disk size and
    Escape latency at short and long contexts. Vary worker counts. Check typing,
@@ -63,7 +64,8 @@ original Elijah, the new model alone and the same model with lookup. Use
 temperature zero for paired tests. Score reasoning with retrieval disabled.
 The [second set](../tests/transfer.tsv) adds 25 turns. [Live help](Live.md)
 reports both sets. Once failures guide tuning, reserve new families for
-the next blind test.
+the next blind test. The [third set](../tests/novel.tsv) adds 25 more
+turns. It first ran in the [duration comparison](Duration.md).
 
 Public checks cover opening booth.bmp and renaming it Sight.BMP, music with
 the bordered webcam viewer, an I64 array sum and an empty array, 1 Kings
