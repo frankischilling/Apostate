@@ -2,23 +2,22 @@
 #define ELIJAH_NO_AUTORUN
 #include "holyllama.HC"
 
-// Follow veriepicc's LinearInitMP for a smaller pool. Leave the system's
-// CPU count alone and keep the usual LinearStopMP cleanup.
+I64 ApCpuLimit()
+{
+  return ClampI64(mp_cnt,1,ELIJAH_MAX_CORES);
+}
+
+// Follow veriepicc's LinearInitMP. Count the caller and only those
+// workers that started, so a failed spawn cannot stall the next job.
 U0 ApStart(I64 workers=0)
 {
   I64 c;
   if (g_lin_active) return;
-  if (workers<=0 || workers>=mp_cnt) {
-    LinearInitMP;
-    if (g_lin_simd_max>ELIJAH_SSE2) {
-      g_lin_simd_max=ELIJAH_SSE2;
-      g_lin_simd=ELIJAH_SSE2;
-    }
-    return;
-  }
+  if (workers<=0) workers=ApCpuLimit;
   g_lin_active=TRUE;
   g_lin_quit=0;
-  g_lin_ncores=ClampI64(workers,1,ELIJAH_MAX_CORES);
+  g_lin_ncores=ClampI64(workers,1,ApCpuLimit);
+  g_lin_cr4=-1;
   g_lin_simd_max=ELIJAH_SCALAR;
   if (ElijahSIMDLevel>=ELIJAH_SSE2) {
     g_lin_cr4=HQSSEBegin;
