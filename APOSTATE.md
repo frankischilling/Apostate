@@ -114,6 +114,8 @@ explains why the app missed the camera launcher on that installation.
 [The four-model test](docs/Breadth.md#repeat-the-run) adds the wider
 instruction set and 25 questions on its topics. Use a fresh folder
 for this test. It creates the model pair before starting the chats.
+The [later W541 run](docs/Breadth.md#physical-thinkpad-w541) found
+the installed camera launcher on both turns.
 
 ## Prepare a standalone copy
 

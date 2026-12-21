@@ -23,10 +23,10 @@ questions with local features. It remembered a corrected location and
 kept two labels separate. The model alone scored **0/75**. The questions
 guided development. Check commands against the installed source.
 
-In the [earlier comparison](docs/Device2.md), Twice passed **24/75 on
-VMware** and **22/75 on the ThinkPad W541** with local help. Different
-line endings cost two camera answers. The [fix](docs/Live.md#two-installed-launchers)
-passed on both known files in VMware.
+[Wide](docs/Breadth.md) passed **24/75 on both VMware and the ThinkPad
+W541** with local help. This run predates conversation notes. It
+confirmed the [camera fix](docs/Live.md#two-installed-launchers) on
+the laptop. The app now recognizes both shipped copies of the launcher.
 
 Both machines completed a [short native training run](docs/Baseline.md)
 and produced identical files. To try the result inside UnholyOS, load
@@ -46,7 +46,7 @@ produced identical weights on both systems. We kept Elijah as the default.
 [Doubling the training schedule](docs/Recall.md) improved recall of
 the examples but gave no gain on the test questions.
 [Doubling the conversations](docs/Breadth.md) to 192 also left the
-scores unchanged in VMware. Wide missed every question on its own,
+VMware scores unchanged. Wide missed every question on its own,
 even on a separate set about the new lessons.
 The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
 

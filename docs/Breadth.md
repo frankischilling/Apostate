@@ -103,9 +103,49 @@ warmup and accepted all scored passes. Use the measured clock rates.
 Different models generate different tokens, and the test order was
 fixed. These measurements exclude desktop interaction.
 
+## Physical ThinkPad W541
+
+On 21 December 2026 the W541 ran the same standalone test at
+`f4388278d55182811f526fdf83f854bb45e0827e` on its i7-4710MQ with
+16 GiB and kernel FNV64 `C90195EE2EEC2DB5`. The app used four of
+eight hardware threads. All 65 inputs in `C:/APWIDE` matched before
+and after the run. We recovered all 18 outputs. The [Wide pair](evidence/W541/Wide/CAND.DD)
+matched the VMware files byte for byte, including the version 2
+header, weights `CC683F940849ABD1` and BPE `438C6D9DA6454555`.
+
+| Questions | Alone | With local features | UnholyOS | HolyC | KJV | General |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First | [0/25](evidence/W541/Wide/ALONE.DD) | [15/25](evidence/W541/Wide/LOCAL.DD) | 6/6 | 3/6 | 6/7 | 0/6 |
+| Second | [0/25](evidence/W541/Wide/RAW.DD) | [5/25](evidence/W541/Wide/HELP.DD) | 0/6 | 0/6 | 5/7 | 0/6 |
+| Third | [0/25](evidence/W541/Wide/PLAIN.DD) | [4/25](evidence/W541/Wide/EXTRA.DD) | 0/6 | 0/6 | 4/7 | 0/6 |
+| Related topics | [0/25](evidence/W541/Wide/NEAR.DD) | [4/25](evidence/W541/Wide/GUIDED.DD) | 0/6 | 0/6 | 4/7 | 0/6 |
+
+All 100 replies in each mode matched VMware apart from load times,
+drive letters, CPU counts and live load estimates. The app recognized
+the installed LF copy of `WebCam.HC` on both turns. That [launcher
+fix](Live.md#two-installed-launchers) accounts for the two extra
+passes over the [earlier hardware run](Device2.md#physical-thinkpad-w541).
+The [recall report](evidence/W541/Wide/RECALL.DD) and every recorded
+prediction matched VMware. Wide still missed every unaided question.
+
+| Model | First sample, ms | Short tokens/s | Long first sample, ms | Long tokens/s |
+| --- | ---: | ---: | ---: | ---: |
+| [Wide](evidence/W541/Wide/TIME.DD) | 0.825 | 6,749 | 382.430 | 3,583 |
+| [Elijah](evidence/W541/Wide/ORIGINAL.DD) | 0.823 | 6,695 | 383.800 | 3,554 |
+| [Seed](evidence/W541/Wide/FIRST.DD) | 0.824 | 6,752 | 382.223 | 3,569 |
+| [Twice](evidence/W541/Wide/SECOND.DD) | 0.825 | 6,728 | 383.858 | 3,567 |
+
+The same four-worker SSE2 and Q8 test produced matching short and
+long token traces for all four models across machines. Wide setup
+took 48.1 ms in the timed run. The task heap grew by 5,716,176 bytes
+for each model. This test excludes printing and measures neither
+peak RAM nor responsiveness while typing, playing music or using
+the camera. The [conversation notes](Conversation.md) came later.
+
 ## Repeat the run
 
-Create a fresh [standalone folder](../APOSTATE.md#prepare-a-standalone-copy).
+Use the test revision `f4388278d55182811f526fdf83f854bb45e0827e` for
+the scores above. Create a fresh [standalone folder](../APOSTATE.md#prepare-a-standalone-copy).
 Keep the shipped files. Add `WIDE.BIN` and `WIDE.TSV` from [the training
 run](Wide.md), `SEED.BIN` and `SEED.AP` from [Seed](Seed.md), and
 `TWICE.BIN` and `TWICE.AP` from [Twice](Recall.md). Use those names.
