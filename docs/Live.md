@@ -1,5 +1,8 @@
 # Live help on VMware
 
+[The next run](Passages.md) checks the same two sets after changes to
+Bible search and follow-ups.
+
 The [first comparison](Paired.md) showed a concrete problem. A question
 about busy processors opened the declaration for `Busy`. The reader also
 mistook an ordinary word in a programming question for a misspelled

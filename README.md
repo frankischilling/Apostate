@@ -21,11 +21,10 @@ for follow-ups, editing and tests.
 The original model scored **0/25** on the frozen questions on VMware
 and the physical ThinkPad W541. With local features on, both passed
 **4/25**, all Bible questions. [Read the answers and scores](docs/Paired.md).
-A [later VMware test](docs/Live.md) with live CPU readings and better
-source lookup passed **10/25** on those questions. The first set guided
-the changes. On a second set, both versions of the reader passed only
-**2/25**. Check commands against the installed source. The model often
-gives irrelevant advice.
+On VMware, the [latest reader](docs/Passages.md) passed **12/25**
+on that set and **5/25** on a second set. Both sets guided the
+changes. The model still gives irrelevant advice and invents commands.
+Check them against the installed source.
 
 Both machines completed a [short native training run](docs/Baseline.md)
 and produced identical files. To try the result inside UnholyOS, load
@@ -41,8 +40,8 @@ W541 without printing.
 The [first Apostate fine-tune](docs/Seed.md) used 96 new conversations.
 In Q8 it scored 0/25 alone and 4/25 with lookup on both machines.
 VMware also scored 0/25 in full precision. The short training update
-produced identical weights on both systems. We kept Elijah as the default. The [7M and 15M
-designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
+produced identical weights on both systems. We kept Elijah as the default.
+The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
 * [VMware and ThinkPad measurements](docs/Workers.md)

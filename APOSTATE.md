@@ -73,6 +73,11 @@ and jobs of different lengths need more detail.
 Try `Jn. 11:35`, `Show Psalm 23`, or `Find KJV "Jesus wept"`. For a range,
 enter `Exodus 1:2-4`. Ask for the previous verse or the next two verses.
 Long passages come eight verses at a time. Type `next` to continue.
+Use `Read it again` to repeat the selection. If you remember only
+part of a verse, try `Find the words iron sharpeneth iron`. Apostate
+warns you when it finds only the end of your phrase. For an exact
+sequence of words, use `Find KJV "iron sharpeneth iron"`.
+See the [follow-up tests](docs/Passages.md) for examples.
 
 For a topic, try `What does the Bible say about mercy?` and then
 `Show the related passage`. The words under a KJV reference come from

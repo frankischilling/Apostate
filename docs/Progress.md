@@ -6,18 +6,18 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
-[The live help test](Live.md) at
-`76636ff41f966f657fb099b4dcf5f2fb786582e9` used the shipped pair on
-four VMware CPUs. Local help scored 10/25 on the original set and
-2/25 on the [second set](../tests/transfer.tsv). Model-only scores
-remained zero. Ignore the timing comparison from this run. Its guest
-clock readings disagree. Check clock stability before reporting new
-speed measurements.
+[The passage test](Passages.md) at
+`c06c41a956e3ca7e0da493e2049a58fb10a32b39` used the shipped pair on
+four VMware CPUs. Local answers scored 12/25 and 5/25 on the two sets.
+Both model-only scores remained zero. The [live help test](Live.md)
+had clock readings that disagreed. Check the guest clock before
+comparing speeds. The W541 still needs the new reader and a comparison
+of its live CPU estimate with the desktop display.
 
-Next, verify how the reader treats partial phrases and follow-ups.
-Keep both test sets out of training and retrieval. Use new families
-for blind testing after a change based on the failures. Check the live
-CPU estimate on the W541 alongside the desktop display.
+Next, save the complete training state and compare the first update
+after a restart with the same update in one uninterrupted run. Keep
+both question sets out of training and retrieval. Reserve new families
+for blind testing.
 
 ## First instruction run
 

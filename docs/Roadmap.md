@@ -27,7 +27,7 @@ when both machines use the same files.
    exported symbols and examples by OS fingerprint. Rank exact names before
    typo matches. Verify every returned link and command on that build.
    Use the installed numbered KJV. Check book boundaries, abbreviations,
-   ranges, phrase search and invalid verses. Require exact quotations and a
+   ranges, [phrase search and follow-ups](Passages.md) and invalid verses. Require exact quotations and a
    separate interpretation. Run safe HolyC exercises only in a disposable VM.
 5. **Teach all four skills.** Record source, author and redistribution terms
    for each input. Split by source or problem family before making variants.
