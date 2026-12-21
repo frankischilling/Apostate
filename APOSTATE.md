@@ -33,6 +33,18 @@ array, then change the element type or ask who should free the memory.
 [The exercise guide](docs/Exercises.md) explains the limits and shows
 how to check the printed code in a disposable guest.
 
+## Check a time budget
+
+Give the available time, the number of equal tasks and the length of
+each task in whole minutes. Include the break in your question. For
+example, try “I have 45 minutes, three 12-minute jobs and a 5-minute
+break. Do they fit?” Then ask “What if one job takes twice as long?”
+
+A small HolyC calculator shows the arithmetic. Read back the numbers
+it used. It assumes the jobs run one after another. Use `/reset` before
+starting an unrelated schedule. Fractional minutes, overlapping work
+and jobs of different lengths need more detail.
+
 ## Read the KJV
 
 Try `Jn. 11:35`, `Show Psalm 23`, or `Find KJV "Jesus wept"`. For a range,
