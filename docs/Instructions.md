@@ -1,5 +1,8 @@
 # The first instruction set
 
+[The expanded set](Wide.md) keeps these 96 conversations intact and adds
+96 more. Use the original file alone to reproduce Seed or Twice.
+
 [TRAIN.TSV](../learn/TRAIN.TSV) contains 96 conversations written for
 Apostate. Each skill has 24 conversations. Of the 128 question and
 answer pairs, 32 are follow-ups across 31 conversations. The

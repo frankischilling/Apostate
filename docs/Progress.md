@@ -6,12 +6,21 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [expanded set](Wide.md) passed the guest and host checks.
+`8bb0c466907f62b762a2dadadc372c54556e2163` trained the new schedule
+in `Wide01` with 15 CPUs starting from the full YaRN weights. Verify
+the two saves with `audit --wide` and keep the 25 [related
+questions](../tests/related.tsv) separate. The test driver at
+`a936f1f7b2bd3cd0cc6129c63c8a916662434f83` checked the original
+Elijah and Twice. Each scored zero alone and four with the reader
+on the related questions. Keep Elijah as the default.
+
 The [launcher fix](Live.md#two-installed-launchers) at
 `240c189b568b2c480d8807040cb02a3a9877e945` passed in three disposable
 VMware guests. The two shipped versions gave the same answers. The
 edited file produced a warning on both turns. Repeat the live test
 on the W541 with the next candidate. Leave the installed launcher
-alone. Expand the instruction families before training again.
+alone.
 
 The [combined driver](Device2.md) at
 `f3fb3e3920b3b457eabdd624fefade7659793614` produced all 25 outputs
@@ -35,9 +44,8 @@ original BPE, format 2 and FNV64 `922EDDFF0B520255`. Training recall
 rose to 126/128 with Q8 and the usual penalty. In VMware all three models
 scored 0/75 alone and 24/75 with local features. Keep Elijah as the default.
 
-For the next training run, expand the source and
-problem families. Keep all three question sets out of the training
-and retrieval inputs. Repeating the first data again is unlikely to help.
+Keep the question sets out of training and retrieval. The next run
+doubles the number of conversations at the same model size.
 
 ## Earlier VMware checks
 
@@ -213,6 +221,11 @@ verse export, recall decisions and both sets of training files.
 `CamChecks` holds the three launcher files. `CamLF`, `CamCR` and
 `CamEdit` hold the corresponding VMware runs.
 See [the test commands](Recall.md) before starting another run.
+
+`Learn02` holds the eight new functions and three expanded manuals.
+`WideSet` holds the combined file written by UnholyOS. `Rel01` and
+`Rel02` are the Elijah and Twice controls. `WideCtl` has the recall
+test for Twice on the combined set.
 
 ## Source review
 

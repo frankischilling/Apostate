@@ -1,0 +1,12 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+$FG,2$TRAIN.HC loaded (mp_cnt=4).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=4).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/WideSet/RESUME.HC,44"$ 'c' in 'ApRunNames'
+Saved and verified WIDE.TSV.
+Kept the existing set.
+P1 done
