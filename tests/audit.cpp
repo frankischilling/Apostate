@@ -63,6 +63,23 @@ Bytes weights(const fs::path &path,std::uint64_t expected=0,bool larger=false)
   return s;
 }
 
+void compareWeights(const Bytes &reference,const Bytes &candidate)
+{
+  size_t changed=0;
+  long double peak=0,difference=0,scale=0;
+  for (size_t i=56;i<reference.size();i+=8) {
+    const long double a=field<double>(reference,i),b=field<double>(candidate,i);
+    changed+=field<std::uint64_t>(reference,i)!=field<std::uint64_t>(candidate,i);
+    const auto delta=a-b;
+    peak=std::max(peak,std::abs(delta));
+    difference+=delta*delta;
+    scale+=a*a;
+  }
+  std::cout<<changed<<" of "<<(reference.size()-56)/8<<" stored weights differ"
+           <<"\nMaximum absolute difference: "<<peak<<'\n';
+  if (scale>0) std::cout<<"Relative L2 difference: "<<std::sqrt(difference/scale)<<'\n';
+}
+
 struct Bpe {
   std::array<std::string,1024> text;
   std::array<int,1024> left{},right{};
@@ -502,8 +519,15 @@ try {
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
   const bool large=argc==4 && std::string(argv[1])=="--pair-7m";
+  const bool compareLarge=argc==4 && std::string(argv[1])=="--compare-7m";
+  if (compareLarge || (argc==4 && std::string(argv[1])=="--compare")) {
+    const auto reference=weights(argv[2],0,compareLarge);
+    const auto candidate=weights(argv[3],0,compareLarge);
+    compareWeights(reference,candidate);
+    return 0;
+  }
   check(argc<=2 || large || wide || reply || chat_start || mixed || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
-        "Usage: audit [trial-directory | (--pair | --pair-7m) weights tokenizer | --tokens COST.TSV TOKENS.DD | "
+        "Usage: audit [trial-directory | (--pair | --pair-7m) weights tokenizer | (--compare | --compare-7m) reference candidate | --tokens COST.TSV TOKENS.DD | "
         "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);

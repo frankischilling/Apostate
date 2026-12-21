@@ -1,0 +1,49 @@
+--- a/train/TRAINMOD.HC
++++ b/train/TRAINMOD.HC
+@@ -4,6 +4,7 @@
+ #include "ELIJAH.HC"
+ #include "MATH.HC"
+ #include "BPE.HC"
++#include "TRAIN64.HC"
+ 
+ F64 RandNormal(U64 *state) {
+   F64 u1 = RandUniform(state);
+@@ -27,6 +28,12 @@
+   I64 t, o, i, lim = in_d - (in_d & 3);
+   F64 *xt, *yt, *wo;
+   F64 a0, a1, a2, a3, acc;
++  I64 simd = ApTrain64Open(in_d, T, out_d);
++  if (simd >= 0) {
++    ApTrain64Fwd(y, x, w, T, in_d, out_d);
++    HQSSEEnd(simd);
++    return;
++  }
+   for (t = 0; t < T; t++) {
+     xt = x + t * in_d;
+     yt = y + t * out_d;
+@@ -53,6 +60,12 @@
+   I64 t, o, i, lim = in_d - (in_d & 3);
+   F64 *xt, *dyt, *dxt, *wo, *dwo;
+   F64 g;
++  I64 simd = ApTrain64Open(in_d, T, out_d);
++  if (simd >= 0) {
++    ApTrain64Bwd(dx, dw, dy, x, w, T, in_d, out_d);
++    HQSSEEnd(simd);
++    return;
++  }
+   for (t = 0; t < T; t++) {
+     xt = x + t * in_d;
+     dyt = dy + t * out_d;
+--- a/learn/LONG.HC
++++ b/learn/LONG.HC
+@@ -87,6 +87,10 @@
+   SftWorkerArg *w;
+   U64 id=0;
+   Bool ok;
++  if (run && ap_train64) {
++    "Use scalar training for this resumable run.\n";
++    return 0;
++  }
+   if (ap_batch_set || !s->count || s->longest>AP_FT_LIMIT ||
+       steps<1 || batch<1 || cores<1 || cores>batch || cores>mp_cnt ||
+       cores>ELIJAH_MAX_CORES || peak<=0.0 || FileFind(output) || !ApCheckpoint(input)) {

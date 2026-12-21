@@ -1,0 +1,41 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+' in 'ApRunNames'
+Use scalar training for this resumable run.
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+$FG,1$SFT encoded 337 samples (from 337 pairs) | cores=15 | batch=30$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 1785 tok/s | 1.3s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 1785 tok/s | 1.3s
+sft step    5/8 | loss 3.7272 | lr 0.00180 | 1920 tok/s | 7.2s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 1785 tok/s | 1.3s
+sft step    5/8 | loss 3.7272 | lr 0.00180 | 1920 tok/s | 7.2s
+sft step    7/8 | loss 3.1602 | lr 0.00240 | 1838 tok/s | 10.0s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 1785 tok/s | 1.3s
+sft step    5/8 | loss 3.7272 | lr 0.00180 | 1920 tok/s | 7.2s
+sft step    7/8 | loss 3.1602 | lr 0.00240 | 1838 tok/s | 10.0s
+$FG,2$saved SFT8.BIN (10.2s total)$FG$
+Sampled owner heap peak 670946848 bytes
+P1 done
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 1785 tok/s | 1.3s
+sft step    5/8 | loss 3.7272 | lr 0.00180 | 1920 tok/s | 7.2s
+sft step    7/8 | loss 3.1602 | lr 0.00240 | 1838 tok/s | 10.0s
+$FG,2$saved SFT8.BIN (10.2s total)$FG$
+Sampled owner heap peak 670946848 bytes
+11.809977s
+E:/>$PT$

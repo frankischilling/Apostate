@@ -6,13 +6,30 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [SSE2 training comparison](TrainingSpeed.md) took 35.2 guest seconds
+for two 7M pretraining updates and 10.2 seconds for eight 1.5M SFT
+updates. The scalar controls took 117.1 and 24.1 seconds. The SFT
+checkpoints gave different model-only replies and both failed the
+held-out tasks. SSE2 remains optional and the shipped model stays the
+default.
+
+The 215-update 7M pretraining run started in `Train7MFull01` from the
+verified workspace seed. Check `run.log` for step 214 and the final
+save before extracting `PRE.BIN` from the powered-down app disk. The
+trainer saves weights along the way. Those periodic saves can start
+a new run with fresh optimizer state. After the final save, verify the
+checkpoint and BPE, then measure a 2,048-position YaRN trial before
+running the full extension.
+
 The [Scripture search check](ScriptureSearch.md) passed 25/25 focused
 turns with local features and 0/25 with the model alone. It verified
 all quoted words, including phrases across verse breaks and ranges
 across chapters. The reader now lets you pick from repeated matches.
 Earlier mixed and related scores stayed at 35/75 and 5/25. The
 current one-command kit includes the Scripture check and passed its
-VMware rehearsal. The W541 still needs that kit's hardware run.
+VMware rehearsal. All 57 files were read back from the W541 at
+`C:/APSC26F`. Run `ExeFile("C:/APSC26F/CHECKPC.HC");` at Home with the
+song and webcam viewer open. The W541 test results are pending.
 
 The [runtime lesson check](RuntimeLessons.md) passed 25/25 turns with
 local features and 0/25 with the shipped weights alone on VMware.
