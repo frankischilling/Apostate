@@ -6,6 +6,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [guide follow-up check](Help.md#manual-titles-and-follow-ups) at
+`42bcab4f07c1635e160ae888f8494b399aeed6da` passed on VMware and the W541.
+On VMware all four sets of model-only replies matched the earlier run.
+Local features scored 30/75. Two new passes came from finding and
+reopening the File Manager guide. Leave `C:/APGUIDE` intact. The W541
+returned to Linux after the [live check](Escape.md#typing-music-and-video).
+
 The [reply-only training run](ReplyTraining.md) reached 192 updates and
 137,015 reply targets in VMware. It recalled 170 of 259 replies under
 the usual Q8 settings, up from Wide's 97. All three models missed the
@@ -17,7 +24,7 @@ passed in VMware and on the W541 with the original pair. Both caught the
 first prompt batch, kept the partial reply and stopped the workers. The
 VMware rerun matched the earlier answers apart from load times and live
 CPU readings. The W541 returned to Linux. Leave `C:/APESC` intact. The
-next hardware run needs the conversation and live desktop checks.
+conversation suite and a measured typing run still need hardware logs.
 
 The [W541 comparison](Breadth.md#physical-thinkpad-w541) is complete.
 Leave `C:/APWIDE` and the earlier test folders intact. Ask before

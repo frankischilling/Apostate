@@ -1,0 +1,63 @@
+Title, exact excerpt, duplicate phrase and changed-file checks passed.
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.036s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$/sources
+$PT$$FG$$BG$Kernel FNV64 5E4F2A7A1BD5976A, 308 source files, 1361 declarations. Skipped 23 files.
+$FG,2$You>$FG$ $PT$Where can I read about the file managr?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ The closest source I found is FileMgr.DD.
+$LK,"FileMgr.DD",A="FI:D:/Doc/FileMgr.DD"$
+$FG,2$You>$FG$ $PT$How do I read that manual again?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Here is FileMgr.DD again.
+$LK,"FileMgr.DD",A="FI:D:/Doc/FileMgr.DD"$
+$FG,2$You>$FG$ $PT$What does the guide say about edit plain text file?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ From the installed guide
+Edit Plain Text File.
+$LK,"FileMgr.DD line 22",A="FL:D:/Doc/FileMgr.DD,22"$
+$FG,2$You>$FG$ $PT$Show the guide again.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Here is FileMgr.DD again.
+$LK,"FileMgr.DD line 22",A="FL:D:/Doc/FileMgr.DD,22"$
+$FG,2$You>$FG$ $PT$What does it say about mount iso?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ From the installed guide
+Mount ISO.C file.
+$LK,"FileMgr.DD line 46",A="FL:D:/Doc/FileMgr.DD,46"$
+$FG,2$You>$FG$ $PT$What does it say about invisible marmalade?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I could not find that phrase on a plain line in this guide.
+$LK,"FileMgr.DD line 46",A="FL:D:/Doc/FileMgr.DD,46"$
+$FG,2$You>$FG$ $PT$Find Mouse.DD.Z
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Open Mouse.DD.Z here.
+$LK,"Mouse.DD.Z",A="FI:D:/Doc/Mouse.DD.Z"$
+$FG,2$You>$FG$ $PT$What does it say about the wheel?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ From the installed guide
+ms.pos.x and ms.pos.y can be used to access the x and y coordinates of the mouse.  They are relative to the scrn, not window.  These can be used if you don't want to use msg passing.  ms.pos.z is the wheel.
+$LK,"Mouse.DD.Z line 1",A="FL:D:/Doc/Mouse.DD.Z,1"$
+$FG,2$You>$FG$ $PT$Where can I see the Carry.HC example?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Open Carry.HC here.
+$LK,"Carry.HC",A="FI:D:/Demo/Carry.HC"$
+$FG,2$You>$FG$ $PT$How can I read it without running it?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ To read the file at the HolyC prompt, type
+Ed("D:/Demo/Carry.HC");
+$LK,"Carry.HC",A="FI:D:/Demo/Carry.HC"$
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$How do I read that manual again?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which installed guide or source do you mean?
+$FG,2$You>$FG$ $PT$Where is WebCamWindow?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ WebCamWindow is available in this HolyC session. Open its declaration.
+$LK,"RuntimeHeaders.UCPP line 492",A="FL:::/Compiler/RuntimeHeaders.UCPP,492"$
+$FG,2$You>$FG$ $PT$Link it again.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Here is RuntimeHeaders.UCPP again.
+$LK,"RuntimeHeaders.UCPP line 492",A="FL:::/Compiler/RuntimeHeaders.UCPP,492"$
+$FG,2$You>$FG$ $PT$I have 45 minutes, three 12-minute jobs and a 5-minute break. Do they fit?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Yes. 3 x 12 + 5 for breaks = 41 minutes. 4 minutes remain.
+$FG,2$You>$FG$ $PT$How do I read that manual again?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which installed guide or source do you mean?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

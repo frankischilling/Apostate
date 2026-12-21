@@ -25,6 +25,7 @@ viewer command or telling you how to open its source.
   It never indexes Home, personal notes or chat history. It checks for
   the two named camera launchers before suggesting them.
 * A filename or exported symbol usually beats a text match. The reader
+  also checks the centered titles at the top of installed manuals.
   can suggest a symbol with one missing, extra, exchanged or mistyped
   letter when you ask to find a command, symbol or declaration. A weak or tied search may ask for a command or filename.
   Ordinary model replies can still be wrong.
@@ -39,7 +40,56 @@ The current limits are 480 files, 2,048 symbol records, 256 KiB per
 expanded source and about 4 MiB of searchable text. The count of skipped
 files includes the excluded directories. This index covers a subset of
 the installed sources. A generic match gives the file or declaration.
-Only the camera guide has a dedicated command explanation so far.
+The camera guide has a dedicated command explanation.
+
+## Manual titles and follow-ups
+
+Ask `Where can I read about the file managr?` Apostate can find the
+File Manager guide by its title and show the link again when asked.
+After getting the link, ask `What does the guide say about edit plain
+text file?` to see the matching line from the manual. Select the line
+link to read the surrounding instructions.
+
+An excerpt matches consecutive words in one line, including the labels
+of any links on that line. Chat displays the words and leaves out link
+targets, macros and other unsupported markup. If more than one line
+matches, give a longer phrase. If chat leaves the topic or you type
+`/reset`, give the source name again. Chat checks the file's bytes against
+the index before displaying it. Reopen chat after replacing a source file.
+
+On 21 December 2026 Apostate at `42bcab4f07c1635e160ae888f8494b399aeed6da`
+ran in UnholyOS on VMware Workstation 17.6.4 with four virtual CPUs,
+4 GiB and kernel FNV64 `5E4F2A7A1BD5976A`. It used the original Elijah
+weights `9BA5E0CB0028ADC6` and BPE `438C6D9DA6454555` with SSE2 and Q8 KV.
+The [guide test](evidence/VMware/Guide/GUIDES.DD) checked 15 replies,
+12 links and three exact lines. The [original lookup test](evidence/VMware/Guide/SOURCES.DD)
+still passed all 14 replies. The [editor check](evidence/VMware/Guide/EDITOR.LOG)
+ran the printed `Ed` command and found the source text in the editor.
+The example's `BigCnt` function was absent from that task's function
+table. A host check rejected a deliberately misnumbered link.
+The first guest compile treated a raw dollar as DolDoc markup. The
+tested source uses HolyC's `\d` escape for literal dollars.
+
+All 100 answers without local help matched the [earlier control](ReplyTraining.md#what-the-models-answered).
+With local help, the first three sets scored 17/25, 9/25 and 4/25.
+The [second set](evidence/VMware/Guide/HELP.DD) gained two turns for
+finding the File Manager guide and giving its link again. The
+[calculator question](evidence/VMware/Guide/EXTRA.DD) still landed on
+the general demo index. The [related set](evidence/VMware/Guide/GUIDED.DD)
+stayed at 4/25. The wheel question linked to the correct guide but
+needed a follow-up to give the field `ms.pos.z`.
+
+To repeat the new check, add `tests/GUIDETEST.HC` to a fresh standalone
+folder and run `ExeFile("GUIDETEST.HC");`. Keep `GUIDES.DD`. For the host
+checker, copy `FileMgr.DD`, `Carry.HC` and `RuntimeHeaders.UCPP` from the
+test installation. Read `::/Doc/Mouse.DD.Z` with the guest's `FileRead`
+and write the expanded bytes to a plain file. Copy it into `Install`
+on the host as `Mouse.DD.Z` beside the other three files.
+
+```sh
+g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic tests/sources.cpp -o /tmp/sources
+/tmp/sources --guides GUIDES.DD Install
+```
 
 ## VMware check on 21 December 2026
 
@@ -77,6 +127,15 @@ not inspect the rendered pixels, follow the links with a mouse or run
 music and a camera together.
 
 ## Physical W541
+
+The [guide replies](evidence/W541/Guide/GUIDES.DD) at
+`42bcab4f07c1635e160ae888f8494b399aeed6da` passed on the W541 with eight
+CPUs available, SSE2, Q8 KV and kernel FNV64 `C90195EE2EEC2DB5`. The
+model and BPE matched VMware. All 64 test inputs matched before boot and
+after the return to Linux. The host checked all 15 replies, 12 links and
+three excerpts against the installed files. The compressed mouse guide
+matched the VMware copy byte for byte, so its verified text could be
+reused for the physical link check.
 
 The [hardware replay](Replay.md#physical-thinkpad-w541) found 309 files
 and 1,355 declarations. It skipped 23 files. We checked all 14 replies
