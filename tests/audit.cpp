@@ -1,4 +1,4 @@
-// Read-only check for the original Elijah 1.5M assets and native trial outputs.
+// Check the original Elijah assets, a native trial or a single full-size save.
 #include <algorithm>
 #include <array>
 #include <bit>
@@ -106,9 +106,16 @@ std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int
 
 int main(int argc,char **argv)
 try {
-  check(argc<=2,"Usage: audit [native-trial-directory]");
+  check(argc<=2 || (argc==4 && std::string(argv[1])=="--pair"),
+        "Usage: audit [native-trial-directory | --pair weights tokenizer]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (argc==4) {
+    check(read(argv[3])==tok,"Tokenizer mismatch");
+    weights(argv[2]);
+    std::cout<<"Verified original BPE, 1.5M header and 1,509,696 finite F64 weights\n";
+    return 0;
+  }
   weights("weights/elijah_sft_2048.bin",0x9ba5e0cb0028adc6ULL);
   auto bible=read("data/BIBLE.TXT",0x9873834eb32df872ULL);
   auto qa=read("data/QNA.TXT",0x558ee48891ff8abfULL);

@@ -22,71 +22,51 @@ and native three-stage trial on VMware and the physical W541. Both
 produced identical checkpoints, tokenizer and greedy replies.
 [The report](Baseline.md) includes raw logs, command lines, timings,
 hashes and failures. The original model scored 0/25 on the VMware
-evaluation. No
-replacement model has been selected.
+evaluation. No replacement model has been selected.
 
 ## Full recipe in progress
 
-Check the running VM before launching another job. On the Windows training
-host, the separate session lives under `%LOCALAPPDATA%\Apostate\P1\Recipe`.
-The VMware configuration is `Train.vmx`. The read-only reference build
-and the W541 installation are separate from these working disks.
+Pretraining finished on 21 December 2026. [The recipe report](Recipe.md)
+records all eight intermediate saves, the final checkpoint, the BPE
+and the test commands. The Windows host keeps the verified data disk,
+HolyC script, COM1 log and weights in
+`%LOCALAPPDATA%\Apostate\P1\RecipeDone`. The eight earlier saves are
+in `P1\step025` through `P1\step200`. Leave the originals intact.
+
+Check the second-stage VMware guest before running anything.
 
 ```powershell
-$job = Join-Path $env:LOCALAPPDATA 'Apostate\P1\Recipe'
-& 'C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe' -T ws list
-Get-Content -LiteralPath "$job\run.log" -Tail 20
+$root = Join-Path $env:LOCALAPPDATA 'Apostate\P1'
+$vmrun = 'C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe'
+& $vmrun -T ws list
+Get-Content -LiteralPath "$root\Yarn\run.log" -Tail 20
 ```
 
-The job started with `vmrun.exe -T ws start Train.vmx nogui` using BIOS,
-15 vCPUs, 4,096 MiB, the same base disk as the trial and a fresh 384 MiB
-FAT32 data disk. A separate test floppy selects entry 1. The disposable
-guest's Home startup script mounts the data disk at E: and runs `LAB.HC`
-from its root. The script loads the original `SFT.HC` and runs stage 1
-only. A guest task copies the tail of the terminal to COM1. The log has
-overlapping lines. Use the last complete step, not the line count.
+The command `vmrun.exe -T ws start Yarn.vmx nogui` boots a separate
+15-vCPU, 4,096 MiB VM from the same base image. Its startup file mounts
+the separate data disk on E: and runs `LAB.HC`. The disk contains the
+verified base checkpoint as `ELIJAH.BIN` and the original BPE. The guest
+loads `SFT.HC` and runs only the 20-step YaRN command in
+[TRAINING.md](../TRAINING.md). The guest reported `loaded elijah_bpe.bin | seq=2048 | cores=6` and
+`resumed ELIJAH.BIN`.
+The COM1 monitor prints overlapping lines and samples the trainer task's
+heap every second. Treat that sample as a lower bound on peak memory.
 
-The unchanged command was `ElijahTrain(215, 60, 15, 0.015, 128);`.
-The trainer reported 1,513,113 corpus tokens. Zero-based step 0 had loss
-6.9645. At step 195 the loss was 3.1705, the average rate was 559 tokens/s
-and 1,505,280 targets had been processed. Check the live log for later
-steps. The host has intermediate copies in `P1\step025` through
-`P1\step175` at 25-step intervals. The last of these has SHA-256
-`aba20cae05ccc9f1ddb7a77de8442c4f97640bd64f82ff378c71a892fc35ddc6`.
-The tokenizer matches the original. These files preserve the weights
-and merges only.
-
-Two separate test VMs are ready in `P1\Yarn` and `P1\Sft`. Both contain the
-original sources and input text. Each has a one-stage `LAB.HC` and a
-separate data disk. Check the VM list and inspect the disks before use.
-Both still need the previous stage's verified weights and tokenizer at
-the root of the data disk. Their startup scripts run the corresponding
-command automatically. Skip the manual launch steps below when using them.
-
-1. Wait for `step  214/215`, the final save and `Pretrain returned`.
-   Confirm the output on disk. Do not restart an active run or edit a
-   mounted disk. Only after the guest has finished, power off that test
-   VM and archive its data disk, tokenizer, weights and serial log.
-2. With the VM off, copy the data disk to a fresh test VM or mount it as
-   a standalone disk using the [VM instructions](../APOSTATE.md). The
-   training files are at `E:/` in this job. Keep the command file from
-   running stage 1 again. In a fresh task, change to the training folder
-   and load `#include "SFT.HC";`. Check the saved filename. If the volume
-   distinguishes case, copy the verified base bytes to `ELIJAH.BIN` for
-   the second command in [TRAINING.md](../TRAINING.md). Confirm six
-   workers and 2,048 positions. Archive `elijah_yarn.bin`.
-3. In a fresh task, load the same trainer and run the third command with
-   15 workers. Record the actual sample count, losses, clocks, peak
-   memory, token totals and both file hashes. Reload the result in a
-   separate folder, run chat and score it against the shipped pair.
-4. Keep the baseline intact. Test retrieval and the longer supervised
-   examples at the same model size before considering larger models.
-   Leave the distribution unchanged until the owner authorizes Phase 2.
-
-For the ThinkPad, use the standalone test folder only. The original
-`RESULT.DD` and `TRIAL.DD` are still there. Use a new folder for another
-trial. Ask before a reboot or reinstall. The next session should verify
-the current boot state first.
+1. Wait for the final step, the save of `elijah_yarn.bin`, `Yarn returned`
+   and `P1 done`. Check for errors. Keep an active VM running. Never
+   edit its mounted disk. Only after it finishes, power off that test VM
+   and archive its log, data disk, weights and tokenizer.
+2. Check both files with `audit --pair`. With the separate `P1\Sft\Sft.vmx`
+   powered off, place `elijah_yarn.bin` and `elijah_bpe.bin` in the root
+   of its `App-flat.vmdk` at offset 1 MiB. Read them back and compare.
+   The fresh VM already has the trainer, original data and `LAB.HC`.
+   Starting it runs the 150-step SFT command automatically.
+3. Archive and check the SFT outputs. Reload for chat and compare the
+   model with the original pair on the frozen evaluation before changing
+   training. Keep the original weights separate from the new ones.
+4. Continue with installed help, HolyC exercises and the data work in
+   [the roadmap](Roadmap.md). Leave distribution work for explicit approval.
+   Ask before any new reboot or reinstall of the W541.
 
 ## Source review
 
