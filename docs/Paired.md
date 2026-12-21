@@ -90,7 +90,6 @@ in the first quotation failed at row 9. Substituting the model-only
 report for the local one failed at row 1.
 
 For another checkpoint with the original BPE and dimensions, use a new
-folder. Load `COMPARE.HC` and call `ApCompare` with its filename, BPE
-filename and verified checkpoint FNV64 from `audit --pair`. Omit the last
+folder and [the four-CPU driver](Models.md). Omit the last
 argument to the host checker when you expect the model answers to change.
 Score the text against the rubric even if the file checks pass.

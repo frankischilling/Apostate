@@ -19,13 +19,18 @@ Use `/reset` to forget the conversation, `/help` for controls and `/quit` to
 return to HolyC. The app prints answers as text. It never runs the code it
 generates.
 
+To use weights from a new training run, follow the [checkpoint guide](docs/Models.md).
+Keep the candidate files in their own standalone folder. Start that copy
+with `OPEN.HC` and check the checkpoint ID in the banner. A candidate
+starts with up to four CPUs.
+
 ## Leave CPUs free
 
 Type `/cpus` to check the current limit and how many CPUs the last model
 reply used. A zero means the model has yet to answer. Try `/cpus 4` on
 the W541. It gave the fastest first sample in [the worker tests](docs/Workers.md).
-The count includes chat itself. Use `/cpus all` to return to the default
-of all available CPUs up to 16. The workers stop between model replies.
+The count includes chat itself. Use `/cpus all` to use all available CPUs
+up to 16. This is the default for the shipped model. The workers stop between model replies.
 
 A different CPU count can change the words you get. Changing the limit
 clears the model's memory but keeps your current passage, code exercise

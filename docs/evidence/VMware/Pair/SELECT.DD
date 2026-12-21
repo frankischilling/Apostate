@@ -1,0 +1,28 @@
+Good ID 500B64375E7B15F0
+Check MODEL.AP v1, MODEL.BIN and MODEL.BPE. I cannot use this pair.
+Bad version 0
+Check MODEL.AP v1, MODEL.BIN and MODEL.BPE. I cannot use this pair.
+Short 0
+Check MODEL.AP v1, MODEL.BIN and MODEL.BPE. I cannot use this pair.
+Bad BPE 0
+Check MODEL.AP v1, MODEL.BIN and MODEL.BPE. I cannot use this pair.
+Wrong weights 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.080s
+I am the local oracle. Ask, and I shall answer.
+Checkpoint 500B64375E7B15F0. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$; ese are the LOentselcovenantese are the sel
+$FG,2$You>$FG$ $PT$/cpus
+$PT$$FG$$BG$CPU limit 4 of 4. Last model reply used 4.
+Workers stopped.
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+
