@@ -167,5 +167,39 @@ Read both transcripts using the [rubric](../tests/heldout.tsv).
 
 ## Physical W541
 
-The W541 has the same 62 inputs in `C:/APSEED`. The [previous run](Replay.md)
-covered the original version 1 control. Hardware results for Seed are pending.
+On 21 December 2026 the W541 ran the combined driver at
+`87c63436a8b87d76c5dd3b683f7000c1a78be84a` from `C:/APSEED`.
+All 62 inputs matched the VM before and after boot. We recovered
+all 17 outputs. The kernel fingerprint was `C90195EE2EEC2DB5`.
+This comparison predates [live CPU help](Live.md).
+
+| Four CPUs, SSE2 and Q8 KV | Setup, ms | Short first sample, ms | Short tokens/s | Long first sample, ms | Long tokens/s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Seed](evidence/W541/Seed/CAND.DD) | 72.22 | 0.828 | 6,724 | 385.711 | 3,562 |
+| [Elijah](evidence/W541/Seed/CONTROL.DD) | 74.28 | 0.846 | 6,621 | 386.818 | 3,550 |
+
+The comparable VMware repeat gave 11,461 and 5,519 tokens/s for Seed.
+Both machines matched the same short and long fingerprints for each
+checkpoint. Each model added 5,651,664 resident bytes to its task
+heap at setup. We did not measure peak system memory.
+
+| Model | Alone | With local help | UnholyOS | HolyC | KJV | General |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Seed | [0/25](evidence/W541/Seed/ALONE.DD) | [4/25](evidence/W541/Seed/LOCAL.DD) | 0/6 | 0/6 | 4/7 | 0/6 |
+| Elijah | [0/25](evidence/W541/Seed/ELMODEL.DD) | [4/25](evidence/W541/Seed/ELLOCAL.DD) | 0/6 | 0/6 | 4/7 | 0/6 |
+
+The skill columns include local help. Both models alone scored zero in
+each skill. The laptop gave the same answers as VMware. Three Seed
+links changed drive or line number. All 11 [source test links](evidence/W541/Seed/SOURCES.DD)
+resolved against the installed files. The [array listings](evidence/W541/Seed/CODE.DD)
+matched the reviewed code. The [calculator](evidence/W541/Seed/PLAN.DD)
+passed its 505 checks. [Workers](evidence/W541/Seed/POOL.DD) stopped
+after quit. The [first chat](evidence/W541/Seed/WINDOW.DD) and
+[relaunch](evidence/W541/Seed/REOPEN.DD) gave the same short response.
+
+The [one-step training test](evidence/W541/Seed/SINGLE.DD) took
+2.58 guest seconds on the W541 and 1.74 on VMware. The W541 processed
+340 targets with loss 6.1614. Its sampled task heap reached 317,948,552
+bytes. Its checkpoint matched the VMware file byte for byte. The
+[precision report](evidence/W541/Seed/PREC.DD) also matched byte for
+byte. The full 96-step run and F64 answer replay ran only on VMware.

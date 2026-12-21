@@ -117,5 +117,5 @@ cmp "$d/HOST.AP" "$d/MODEL.AP"
 ```
 
 The host reconstructed both conversations and matched every token.
-It rejected a truncated token stream. The W541 has tested the
-[version 1 control](Replay.md). It has yet to run this trainer.
+It rejected a truncated token stream. The [W541 instruction test](Seed.md#physical-w541) later ran this
+trainer on the new dataset. The one-step weights matched VMware.
