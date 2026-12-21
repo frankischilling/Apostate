@@ -9,6 +9,9 @@ The model has SHA-256
 The BPE has SHA-256
 `04aca4b4e50b54df0482d11ad26e4ed6ba13b386f88b8bd731cf228167741498`.
 
+For the later four-worker timings of all three checkpoints, see the
+[combined test](Device2.md). It brackets each run with clock samples.
+
 ## VMware
 
 The four-vCPU, 4 GiB guest ran on the same image as [the baseline](Baseline.md).

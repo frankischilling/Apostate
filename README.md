@@ -18,13 +18,13 @@ for follow-ups, editing and tests.
 
 ## What works so far
 
-The original model scored **0/25** on the frozen questions on VMware
-and the physical ThinkPad W541. With local features on, both passed
-**4/25**, all Bible questions. [Read the answers and scores](docs/Paired.md).
-The [latest VMware comparison](docs/Duration.md) used three sets of
-25 questions. With the current app, all three models passed **15/25**,
-**5/25** and **4/25**. Each scored **0/75** alone. The first two sets
-guided the changes. Check commands against the installed source.
+The [same checkpoint and tokenizer](docs/Device2.md) answered **0/75**
+questions correctly on their own on both machines. With local help,
+Twice passed **24/75 on VMware** and **22/75 on the ThinkPad W541**.
+The app missed two camera questions on the laptop because the launcher
+used different line endings. The first two sets guided development.
+No model passed a general conversation question. Check commands
+against the installed source.
 
 Both machines completed a [short native training run](docs/Baseline.md)
 and produced identical files. To try the result inside UnholyOS, load

@@ -8,9 +8,15 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 The [combined driver](Device2.md) at
 `f3fb3e3920b3b457eabdd624fefade7659793614` produced all 25 outputs
-in the four-CPU VMware guest. The paired folder on the W541 is
-`C:/AP192`. All 71 inputs matched before boot. Preserve this folder
-and prior runs. Ask before each physical reboot.
+on both machines. All 71 inputs matched on the W541 after the test.
+Keep `C:/AP192` and the earlier runs intact. The machine returned to
+Linux. Ask before each physical reboot.
+
+Twice scored 0/75 alone on both. With local features it scored
+24/75 on VMware and 22/75 on the W541. The two lost turns exposed
+a line-ending check on `WebCam.HC`. Verify both known versions,
+reject edited launchers and keep the subject after a failed check.
+The two short training saves matched byte for byte across machines.
 
 ## Training duration
 
@@ -20,8 +26,8 @@ ran 192 updates over 207,395 targets. Use `tests/QUEST.HC` and
 The [clock check](Recall.md#repeat-the-timing-check) and host tools
 are at `ad6edd8ae410738c0bf12685480634b5b97440ee`. Twice uses the
 original BPE, format 2 and FNV64 `922EDDFF0B520255`. Training recall
-rose to 126/128 with Q8 and the usual penalty. All three models scored
-0/75 alone and 24/75 with local features. Keep Elijah as the default.
+rose to 126/128 with Q8 and the usual penalty. In VMware all three models
+scored 0/75 alone and 24/75 with local features. Keep Elijah as the default.
 
 For the next training run, expand the source and
 problem families. Keep all three question sets out of the training
@@ -32,8 +38,8 @@ and retrieval inputs. Repeating the first data again is unlikely to help.
 [The array tests](Tracing.md) at
 `7a4d17ec27057225d0d9c7fd10d9a394b87078a9` passed 19 checks on VMware.
 The original model scored zero on both sets. Local features scored
-15/25 and 5/25. Both sets now measure known failures. The W541 still
-needs this revision. Keep the test directory separate from previous runs.
+15/25 and 5/25. Both sets now measure known failures. The W541 later
+printed the same listings in the combined test.
 
 [The restart test](Restart.md) at
 `820fb22484da4fa662b702a7f316f9cceae4891a` matched all three files
@@ -46,8 +52,8 @@ the conversation trainer. Keep the original Elijah sources unchanged.
 four VMware CPUs. Local answers scored 12/25 and 5/25 on the two sets.
 Both model-only scores remained zero. The [live help test](Live.md)
 had clock readings that disagreed. Check the guest clock before
-comparing speeds. The W541 still needs the new reader and a comparison
-of its live CPU estimate with the desktop display.
+comparing speeds. The W541 passed both reading scripts in the
+combined test. Compare its live CPU estimate with the desktop display.
 
 ## First instruction run
 
@@ -196,7 +202,8 @@ reviewed code, test drivers and results from the second guest.
 test. `Ask03` contains the Twice recall test. `ClockIn` and `Clock01`
 contain the inputs and reports from the combined clock run.
 `AP192` and `ap192-inputs.sha256` identify the 71 verified inputs.
-`Dev192` holds the combined VMware results.
+`Dev192` holds the VMware results. `HW192` holds the W541 reports,
+verse export, recall decisions and both sets of training files.
 See [the test commands](Recall.md) before starting another run.
 
 ## Source review

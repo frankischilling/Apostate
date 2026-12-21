@@ -82,10 +82,55 @@ run. The second checkpoint had SHA-256
 
 ## Physical ThinkPad W541
 
-All 71 inputs in `C:/AP192` matched the VMware inputs after a fresh
-read-only mount. The driver has yet to run there. The [previous
-comparison](Seed.md#physical-w541) used the earlier application and
-Seed. Keep those results separate.
+The W541 ran the same commit on 21 December 2026 with an i7-4710MQ,
+16 GiB and kernel FNV64 `C90195EE2EEC2DB5`. All 71 files in `C:/AP192`
+matched before and after the run. We recovered all 25 outputs. The
+timing test used four of eight logical CPUs, SSE2, Q8 KV and BPE
+`438C6D9DA6454555`. All three clock checks passed near 2.494 GHz.
+
+| Checkpoint | FNV64 | Short first sample, ms | Short tokens/s | Long first sample, ms | Long tokens/s |
+| --- | --- | ---: | ---: | ---: | ---: |
+| [Elijah](evidence/W541/Device2/ORIGINAL.DD) | `9BA5E0CB0028ADC6` | 0.835 | 6,664 | 385.912 | 3,556 |
+| [Seed](evidence/W541/Device2/FIRST.DD) | `4B2D2F7E59DD66EC` | 0.834 | 6,705 | 385.923 | 3,563 |
+| [Twice](evidence/W541/Device2/SECOND.DD) | `922EDDFF0B520255` | 0.834 | 6,685 | 385.898 | 3,570 |
+
+The short test starts without prefill. The long test adds 1,920
+tokens. All six token traces matched VMware. Setup for Twice took
+47.9 ms. After setup the task heap grew by 6,157,520 bytes on the
+W541 and 5,651,664 on VMware. Neither measurement captures peak RAM.
+These rates exclude printing. We still need to measure interruption,
+typing, audio and webcam use during chat.
+
+| Twice on the W541 | Alone | Local | UnholyOS | HolyC | KJV | General |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First | [0/25](evidence/W541/Device2/ALONE.DD) | [13/25](evidence/W541/Device2/LOCAL.DD) | 4/6 | 3/6 | 6/7 | 0/6 |
+| Second | [0/25](evidence/W541/Device2/RAW.DD) | [5/25](evidence/W541/Device2/HELP.DD) | 0/6 | 0/6 | 5/7 | 0/6 |
+| Third | [0/25](evidence/W541/Device2/PLAIN.DD) | [4/25](evidence/W541/Device2/EXTRA.DD) | 0/6 | 0/6 | 4/7 | 0/6 |
+
+The skill columns score the app with local features. Twice lost two
+turns on the first set, giving **22/75** against **24/75** in VMware.
+The W541 has the same `WebCam.HC` launcher with LF line endings
+(68 bytes). The app expected the 70-byte CRLF copy. It refused the
+file and then suggested `Cd("::/Demo");` when asked to open the source.
+The [live test](evidence/W541/Device2/LIVE.DD) also lost the subject
+with Elijah. The installed guide matched the earlier hardware copy.
+The declaration for `DocPhoto` was still at line 17 of `RuntimeBMP.inc`.
+We checked the CPU count and source links. We have yet to compare
+the readings with the visible desktop.
+
+All model-only replies matched VMware. The host checked all 31,102
+verses and the 50 quotations in the two reading scripts. The HolyC
+listings matched [the VMware exercises](Tracing.md). We left them
+as text on the W541. All [recall decisions](evidence/W541/Device2/RECALL.DD)
+matched, including 126/128 complete replies with Q8 and the penalty.
+
+The [training test](evidence/W541/Device2/TRAIN.DD) ran one update in
+2.59 guest seconds and restored the first save in the same boot.
+The second update took 1.79 seconds. Both batch losses, all 640
+targets and the weights, momentum and restart records at both steps
+matched VMware. The highest sampled task heap was 318,704,392 bytes
+on the W541 and 318,211,440 on VMware. This short test starts from
+YaRN. The full 192 updates ran on VMware.
 
 ## Check the output
 

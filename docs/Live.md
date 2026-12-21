@@ -78,8 +78,9 @@ earlier test](Help.md) still passed.
 The [candidate timing log](evidence/VMware/Live/CAND.DD) reported
 18,315,815,158 Hz. The [control](evidence/VMware/Live/CONTROL.DD)
 reported 3,343,793,290 Hz in the same session. Discard this timing
-comparison. Both sets of 50-token fingerprints matched. The W541 has
-yet to run this revision.
+comparison. Both sets of 50-token fingerprints matched. The [later W541 run](Device2.md#physical-thinkpad-w541)
+reported all eight processors. It rejected the launcher because the
+installed file used LF line endings. Both camera turns failed.
 
 ## Repeat the checks
 

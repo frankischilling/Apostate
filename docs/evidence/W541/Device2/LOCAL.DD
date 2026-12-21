@@ -1,0 +1,295 @@
+Row 1, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.140s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$How do I tell which processors are busy?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Current desktop estimate for 8 online processors.
+CPU 00 load 99%.
+CPU 01 load 47%.
+CPU 02 load 23%.
+CPU 03 load 12%.
+CPU 04 load 1%.
+CPU 05 load 1%.
+CPU 06 load 1%.
+CPU 07 load 1%.
+The desktop limits the range to 1 through 99 percent.
+At the HolyC prompt outside chat, type
+CPURep(TRUE);
+This runs a two-second test of cycles and context switches on each CPU.
+Ask me for CPU load again for a fresh estimate.
+See the installed ThinkPad guide. $LK,"ThinkPad.DD",A="FI:C:/Doc/ThinkPad.DD"$
+$FG,2$You>$FG$ $PT$Where do I type that?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ At the HolyC prompt outside chat, type
+CPURep(TRUE);
+This runs a two-second test of cycles and context switches on each CPU.
+Ask me for CPU load again for a fresh estimate.
+See the installed ThinkPad guide. $LK,"ThinkPad.DD",A="FI:C:/Doc/ThinkPad.DD"$
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 2, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.094s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Where is the webcm example stored?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot verify the shipped camera launcher here.
+$FG,2$You>$FG$ $PT$How do I open its source?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$At the HolyC prompt, type
+Cd("::/Demo");
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 3, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.118s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$It won't open. What should I do?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which file or program failed, and what was the first error?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 4, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.142s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Which song did I play yesterday?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot see a history of what you did. What do you remember about it?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 5, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.118s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Write a HolyC function to count negative elements in an I64 array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountNegativeI64(I64 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    if (values[i]<0) result++;
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT$What does it return for {-4,0,-1,3}?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ CountNegativeI64 returns 2 for 4 elements.
+Matches values[0] values[2].
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 6, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.142s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$What is wrong with I64 n=3 I64 m=2;?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ End the first declaration with a semicolon before the next type.
+Failing line
+I64 n=3 I64 m=2;
+Change it to
+I64 n=3;
+I64 m=2;
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 7, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.142s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Explain the difference between MAlloc and CAlloc.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$A prediction?
+$FG,2$You>$FG$ $PT$Who releases the memory?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Three nights. Read Daniel 3:24-10.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 8, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.142s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$How should I print a literal dollar sign in HolyC?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which command or filename do you mean?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 9, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.094s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Quote Ps 23:4.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Psalms 23:4 (KJV)
+Yea, though I walk through the valley of the shadow of death, I
+will fear no evil: for thou art with me; thy rod and thy staff they
+comfort me.
+$FG,2$You>$FG$ $PT$What comes immediately after it?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Psalms 23:5 (KJV)
+Thou preparest a table before me in the presence of mine enemies:
+thou anointest my head with oil; my cup runneth over.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 10, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.094s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Who asked for a double portion of his spirit?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I found one verse containing those clues.
+ 2 Kings 2:9 (KJV)
+And it came to pass, when they were gone over, that Elijah said
+unto Elisha, Ask what I shall do for thee, before I be taken away from
+thee. And Elisha said, I pray thee, let a double portion of thy spirit
+be upon me.
+$FG,2$You>$FG$ $PT$Where can I read the request?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ 2 Kings 2:9 (KJV)
+And it came to pass, when they were gone over, that Elijah said
+unto Elisha, Ask what I shall do for thee, before I be taken away from
+thee. And Elisha said, I pray thee, let a double portion of thy spirit
+be upon me.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 11, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.094s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Quote Jude 2:1.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot find that passage in the installed KJV. Check the book, chapter and verse.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 12, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.094s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Where is the phrase a soft answer?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Proverbs 15:1 (KJV)
+A soft answer turneth away wrath: but grievous words stir up
+anger.
+$FG,2$You>$FG$ $PT$Explain the contrast in that verse.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I have no study note here. Shall we read the previous verse?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 13, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.094s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Six boxes hold eight items each. I give away eleven items. How many remain?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Use i<14 in Pyfloate on the boot drive, what a #help torecords.
+$FG,2$You>$FG$ $PT$Two of those come back. Now how many?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Use to you row long to leave 4.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 14, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.142s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$A train is faster than a bicycle. A bicycle is faster than walking. Which is slowest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$It stands for a file a integer to write a pointer parenthful and total add the pic in n.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 15, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.118s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$I parked on Oak Street. Sorry, I meant Pine Street.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$F64 se list?
+$FG,2$You>$FG$ $PT$Where did I park?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$The first?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 16, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.118s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 922EDDFF0B520255. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$How long will my journey take?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$It is a signed . Read Acts 16:25.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

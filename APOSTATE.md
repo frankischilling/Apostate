@@ -96,7 +96,8 @@ verify the installed edition and run the same checks on another machine.
 folder with all three checkpoints. It saves 25 outputs, including
 timings, the answers from Twice and two short training saves. In
 the test folder enter `ExeFile("DEVICE2.HC");`. Keep the folder
-until you have checked the results.
+until you have checked the results. The [W541 report](docs/Device2.md#physical-thinkpad-w541)
+explains why the app missed the camera launcher on that installation.
 
 ## Prepare a standalone copy
 
