@@ -11,7 +11,8 @@ commands as text. Type one yourself at the Home prompt when you want to
 use it.
 
 [Live help](Live.md) also reads the current processor load and checks
-the camera launcher before telling you how to open its source.
+the [camera launcher](Live.md#two-installed-launchers) before giving the
+viewer command or telling you how to open its source.
 
 ## What the reader uses
 
