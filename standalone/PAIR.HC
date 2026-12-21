@@ -2,13 +2,20 @@
 #define AP_PAIR
 
 // FNV-1a identifies the bytes in this experiment. Keep SHA-256 in the run log.
+U64 ApHash(U8 *buf,I64 size)
+{
+  I64 i;
+  U64 h=0xCBF29CE484222325;
+  for (i=0;i<size;i++) h=(h^buf[i])*0x100000001B3;
+  return h;
+}
+
 U64 ApId(U8 *path,I64 expected)
 {
-  I64 size=0,i;
+  I64 size=0;
   U8 *buf=FileRead(path,&size);
-  U64 h=0xCBF29CE484222325;
-  if (!buf || size!=expected) h=0;
-  else for (i=0;i<size;i++) h=(h^buf[i])*0x100000001B3;
+  U64 h=0;
+  if (buf && size==expected) h=ApHash(buf,size);
   Free(buf);
   return h;
 }

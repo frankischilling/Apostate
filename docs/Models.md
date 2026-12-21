@@ -5,9 +5,35 @@ Keep the original model in `weights/`. Give each training run its own
 instructions cover the original 1,509,696-parameter F64 file and the
 9,232-byte Elijah BPE. Other formats need a new version.
 
-## Identify the files
+## Prepare a pair inside UnholyOS
 
-After training, copy the weights and their tokenizer off the powered-down
+After the [short trial](../APOSTATE.md#run-the-same-tests-on-both-machines),
+open a fresh terminal in its folder. Allow another 13 MiB of disk space.
+Use these commands at the HolyC prompt, one at a time.
+
+```c
+#include "BIND.HC";
+BindModel("TUNED.BIN","TRY.BPE");
+```
+
+For full training, change to a fresh standalone folder and use paths to
+the two files from your SFT run. For example, if you trained on E: in a
+folder called Sft, use
+
+```c
+#include "BIND.HC";
+BindModel("E:/Sft/elijah_sft_2048.bin","E:/Sft/elijah_bpe.bin");
+```
+
+Wait for `Verified MODEL.AP v1.` The command checks the dimensions and
+all F64 exponents. It copies the checkpoint and BPE, reads back each
+file and writes the manifest last. If any output exists it leaves the
+files alone. If the disk fills up, keep the partial files and try again
+in a new folder. You can now [start chat](#open-and-benchmark-the-candidate).
+
+## Check the same files on a host
+
+For an independent check, copy the weights and their tokenizer off the powered-down
 test disk. For the short trial, use `TUNED.BIN` and `TRY.BPE`. From the
 repository root, with those files in the current directory, run
 
@@ -95,6 +121,21 @@ g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic tests/terminal.cpp -o /tmp/te
 d=docs/evidence/VMware/Pair
 /tmp/terminal "$d/BYTES.DD" "$d/WINDOW.DD" "$d/REOPEN.DD"
 ```
+
+## Native file checks
+
+The same VMware guest ran `tests/BINDTEST.HC` at
+`1f6606eadd0d4e76fbbe47deff7d326b9f2f75b6`. The [test](evidence/VMware/Pair/BIND.DD)
+rejected a bad header, infinity and NaN in a scratch copy. It also
+refused a short model, the wrong tokenizer and a second write to the
+same folder. All three files matched the host outputs byte for byte.
+Both child chats and both sets of 25 turns ran again. Only the load
+times changed in the paired transcripts.
+
+To repeat it, put `TUNED.BIN` and `TRY.BPE` from the trial and
+`tests/BINDTEST.HC` in a fresh standalone folder with the shipped
+weights. Run `ExeFile("BINDTEST.HC");`. Compare each output file
+against the independent host copy with `cmp`.
 
 ## Physical W541
 

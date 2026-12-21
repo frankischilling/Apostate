@@ -25,7 +25,10 @@ Check commands against the installed source. The model often gives
 irrelevant advice.
 
 Both machines completed a [short native training run](docs/Baseline.md)
-and produced identical files. [Full training](docs/Recipe.md) is in
+and produced identical files. To try the result inside UnholyOS, load
+`BIND.HC` and run `BindModel("TUNED.BIN","TRY.BPE");` in the trial
+folder. Then run `ExeFile("OPEN.HC");` to start a new chat.
+[Full training](docs/Recipe.md) is in
 progress. We have yet to choose a replacement checkpoint. Apostate
 remains a standalone experiment.
 

@@ -11,7 +11,9 @@ starting a new job. Use [the checkpoint guide](Models.md) to identify the
 SFT output, open it with `OPEN.HC` and run `PAIRTEST.HC` on four CPUs.
 VMware tested this path at `873736863e5f3c0d5e2755fc3704e7ea8fed4863`
 with the short trial. Two launch attempts passed after fixes for control
-bytes and dollar signs. The W541 has yet to run this revision.
+bytes and dollar signs. At `1f6606eadd0d4e76fbbe47deff7d326b9f2f75b6`,
+`BindModel` prepared all three files in HolyC. They matched the host
+copies byte for byte. The W541 has yet to run this revision.
 
 The [tokenization test](TokenCost.md) at
 `1351f4d5adf343ae42aa2cbff4480a064ba0b2fd` found that 1,352 of 1,359
@@ -99,7 +101,8 @@ loads `SFT.HC` and runs only the 20-step YaRN command in
 [TRAINING.md](../TRAINING.md). The guest reported `loaded elijah_bpe.bin | seq=2048 | cores=6` and
 `resumed ELIJAH.BIN`. Step 0 processed 36,864 targets in 255.7 guest
 seconds at 144 tokens/s with loss 3.3286. Step 5 reached loss
-3.2379 at 153 tokens/s after 1,448.1 guest seconds.
+3.2379 at 153 tokens/s after 1,448.1 guest seconds. Step 10 reached
+3.2271 at 155 tokens/s after 2,619.6 guest seconds.
 The COM1 monitor prints overlapping lines and samples the trainer task's
 heap every second. Treat that sample as a lower bound on peak memory.
 

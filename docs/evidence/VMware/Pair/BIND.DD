@@ -1,0 +1,7 @@
+Rejected bad magic, infinity and NaN in memory.
+Expected a complete, finite Elijah 1.5M F64 checkpoint.
+Expected the original Elijah BPE.
+Verified MODEL.AP v1. Checkpoint 500B64375E7B15F0, tokenizer 438C6D9DA6454555.
+Preserve the earlier pair. Choose a fresh directory.
+Pair checks passed.
+
