@@ -47,6 +47,7 @@ The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has traine
 * [VMware and ThinkPad measurements](docs/Workers.md)
 * [Installed help](docs/Help.md), [HolyC exercises](docs/Exercises.md)
   and [Bible study](docs/Scripture.md)
+* [Pause and resume fine-tuning](docs/Restart.md)
 * [Instruction data](docs/Instructions.md), [longer conversations](docs/LongSamples.md),
   [token costs](docs/TokenCost.md)
   and [checkpoint tests](docs/Models.md)

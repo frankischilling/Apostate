@@ -6,6 +6,12 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+[The restart test](Restart.md) at
+`820fb22484da4fa662b702a7f316f9cceae4891a` matched all three files
+after one more update on a fresh VMware boot. Use `ApSegment` with
+a new name and the same total steps for each save. This applies to
+the conversation trainer. Keep the original Elijah sources unchanged.
+
 [The passage test](Passages.md) at
 `c06c41a956e3ca7e0da493e2049a58fb10a32b39` used the shipped pair on
 four VMware CPUs. Local answers scored 12/25 and 5/25 on the two sets.
@@ -14,10 +20,9 @@ had clock readings that disagreed. Check the guest clock before
 comparing speeds. The W541 still needs the new reader and a comparison
 of its live CPU estimate with the desktop display.
 
-Next, save the complete training state and compare the first update
-after a restart with the same update in one uninterrupted run. Keep
-both question sets out of training and retrieval. Reserve new families
-for blind testing.
+Next, check HolyC code generation and follow-ups against execution on
+VMware. Keep both question sets out of training and retrieval. Reserve
+new families for blind testing.
 
 ## First instruction run
 
@@ -155,6 +160,8 @@ holds the F64 answers. `Both1` holds the combined run. `APSEED` and
 `apseed-inputs.sha256` identify the files sent to the W541. `HWSeed`
 contains the hardware results and four source files. `Unseen01`
 holds the initial transfer run. `Live02` holds both sets with live help.
+`Context2` has the passage tests. `Stop02` and `Resume01` are the two
+boots for `audit --resume`. `Regress1` holds the repeated one-step checks.
 
 ## Source review
 

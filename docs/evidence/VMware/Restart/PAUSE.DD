@@ -1,0 +1,13 @@
+Fine-tune 96 samples, longest 166 tokens, batch 5 on 4 CPUs.
+Step 0/12, loss 6.1910, 438 targets, 3.59s, task heap high 317562624.
+Step 5/12, loss 6.1112, 2302 targets, 14.72s, task heap high 317562920.
+Step 10/12, loss 4.3691, 3966 targets, 29.08s, task heap high 317563216.
+Step 11/12, loss 4.3780, 4298 targets, 32.50s, task heap high 317563520.
+Saved WHOLE.BIN, FNV64 2FDFAFF857B5AF4C.
+Fine-tune 96 samples, longest 166 tokens, batch 5 on 4 CPUs.
+Step 0/12, loss 6.1910, 438 targets, 5.33s, task heap high 317564384.
+Step 5/12, loss 6.1112, 2302 targets, 25.39s, task heap high 317564680.
+Step 10/12, loss 4.3691, 3966 targets, 45.22s, task heap high 317564976.
+Saved PART.BIN, FNV64 B0A02FE5DA141E66.
+Saved both runs. Keep PART.BIN, PART.MOM and PART.RST together.
+

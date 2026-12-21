@@ -38,7 +38,8 @@ remain ordinary text in this format.
 ## Train inside UnholyOS
 
 Start with a fresh [standalone folder](../APOSTATE.md#prepare-a-standalone-copy)
-and add `learn/FRAMES.HC` and `learn/LONG.HC` beside the other files.
+and add `learn/FRAMES.HC`, `learn/RESUME.HC` and `learn/LONG.HC`
+beside the other files.
 Keep the original BPE. Copy a verified F64 save from the YaRN stage
 and your own `TRAIN.TSV` into the folder. In a fresh terminal, change
 to the folder and enter one line at a time. This example runs one
@@ -56,7 +57,8 @@ Use [the pair check](Models.md) for a new run. Version 1 uses the
 original Elijah prompt. A raw F64 save has no field for this distinction.
 Record the format with the checkpoint and keep the matching tokenizer.
 
-Each run starts a new schedule, momentum and random streams. The trainer
+`ApFineTune` starts a new schedule, momentum and random streams.
+Use [`ApSegment`](Restart.md) to save and restore them. The trainer
 draws with replacement and weights samples equally. As in Elijah, the
 loss covers the question as well as the answer. The longest conversation
 sets the activation allocation for every worker. Save the log, original

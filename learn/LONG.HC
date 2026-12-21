@@ -75,9 +75,12 @@ U64 ApCheckpoint(U8 *path)
   return id;
 }
 
-I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak)
+#include "RESUME.HC"
+
+I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak,
+          ApRun *run=NULL)
 {
-  I64 c,i,step,draws,total=0,heap=0,t,used;
+  I64 c,i,step,draws,total=0,heap=0,t,used,first=0,stop=steps;
   F64 start,sec,loss,lr;
   ElijahTrainModel m,grad,mom;
   TerryOpt opt;
@@ -92,16 +95,18 @@ I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak)
   }
   if (ElijahLoadTrainModel(&m,input,ELIJAH_SEQ)<0) return 0;
   t=s->longest-1;
+  ApSetOpt(&opt,steps,peak);
+  if (run) stop=run->stop;
+  if (run && run->previous) {
+    if (ElijahLoadTrainModel(&mom,run->old_momentum,t)<0) {
+      ElijahFreeTrainModel(&m);
+      return 0;
+    }
+    first=opt.step_count=run->state.completed;
+    total=run->state.targets;
+    "Restored %d updates and %d targets.\n",first,total;
+  } else ElijahAllocTrainModel(&mom,t);
   ElijahAllocTrainModel(&grad,t);
-  ElijahAllocTrainModel(&mom,t);
-  MemSet(&opt,0,sizeof(TerryOpt));
-  opt.lr=peak;
-  opt.beta=0.95;
-  opt.table_beta=0.95;
-  opt.wd=0.01;
-  opt.target_rms=0.2;
-  opt.ns_steps=5;
-  opt.warmup_steps=MaxI64(10,steps/10);
   opt.m=&mom;
   opt.ns_scratch=AllocF64(1024*1024);
   for (i=0;i<ELIJAH_LAYERS;i++) g_opt_scr[i]=AllocF64(1024*1024);
@@ -116,6 +121,7 @@ I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak)
     ElijahAllocTrainModel(w->grad,t);
     w->act=ElijahAllocTrainAct(&m,t);
     w->rng=424242+i*999983;
+    if (first) w->rng=run->state.rng[i];
     g_acc_srcs[i]=w->grad;
   }
   g_acc_dst=&grad;
@@ -126,7 +132,7 @@ I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak)
   "Fine-tune %d samples, longest %d tokens, batch %d on %d CPUs.\n",
     s->count,s->longest,batch,cores;
   start=tS;
-  for (step=0;ok && step<steps;step++) {
+  for (step=first;ok && step<stop;step++) {
     g_sft_mode=1;
     for (c=1;c<cores;c++) g_sft_go[c]=1;
     ApTrainBatch(&g_sft_args[0]);
@@ -147,7 +153,7 @@ I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak)
     TerryStepSftMP(&opt,&m,&grad,lr,cores);
     used=TaskMemUsed;
     if (used>heap) heap=used;
-    if (!(step%5) || step==steps-1) {
+    if (!(step%5) || step==stop-1) {
       sec=tS-start;
       "Step %d/%d, loss %.4f, %d targets, %.2fs, task heap high %d.\n",
         step,steps,loss/ToF64(batch),total,sec,heap;
@@ -159,6 +165,7 @@ I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak)
   if (ok && !FileFind(output)) {
     ElijahSaveTrainModel(&m,output);
     id=ApCheckpoint(output);
+    if (run && !ApSaveRun(run,&opt,id,total)) id=0;
   }
   for (i=0;i<cores;i++) {
     w=&g_sft_args[i];
@@ -188,8 +195,8 @@ I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak)
   return total;
 }
 
-I64 ApFineTune(U8 *examples,U8 *input,U8 *output,I64 steps,I64 batch,
-               I64 cores,F64 peak,U8 *bpe="elijah_bpe.bin")
+I64 ApTrainFile(U8 *examples,U8 *input,U8 *output,I64 steps,I64 batch,
+               I64 cores,F64 peak,U8 *bpe,ApRun *run)
 {
   ApSet s;
   I64 size=0,line=0,total=0;
@@ -202,12 +209,40 @@ I64 ApFineTune(U8 *examples,U8 *input,U8 *output,I64 steps,I64 batch,
   MemSet(&s,0,sizeof(ApSet));
   tok=CAlloc(sizeof(BpeTok));
   data=FileRead(examples,&size);
-  if (data && BpeLoad(tok,bpe)>=0 && ApReadTurns(&s,tok,data,size,&line))
-    total=ApFit(&s,input,output,steps,batch,cores,peak);
-  else "Rejected the dataset near line %d. No update ran.\n",line;
+  if (data && BpeLoad(tok,bpe)>=0 && ApReadTurns(&s,tok,data,size,&line)) {
+    if (run && !ApRestore(run,ApCheckpoint(input),ApHash(data,size),steps,batch,cores,peak))
+      "Check the run settings, inputs, completed step and saved files.\n";
+    else {
+      if (run && run->previous) input=run->old_weights;
+      total=ApFit(&s,input,output,steps,batch,cores,peak,run);
+    }
+  } else "Rejected the dataset near line %d. No update ran.\n",line;
   Free(data);
   BpeFree(tok); Free(tok);
   ApReleaseSet(&s);
   return total;
+}
+
+I64 ApFineTune(U8 *examples,U8 *input,U8 *output,I64 steps,I64 batch,
+               I64 cores,F64 peak,U8 *bpe="elijah_bpe.bin")
+{
+  return ApTrainFile(examples,input,output,steps,batch,cores,peak,bpe,NULL);
+}
+
+// Stop after this many updates across all segments of the same schedule.
+I64 ApSegment(U8 *prefix,I64 stop,I64 steps,I64 batch,I64 cores,F64 peak,
+              U8 *previous=NULL,U8 *examples="TRAIN.TSV",
+              U8 *input="elijah_yarn.bin",U8 *bpe="elijah_bpe.bin")
+{
+  ApRun run;
+  MemSet(&run,0,sizeof(ApRun));
+  if (!ApRunNames(prefix,run.weights,run.momentum,run.record) ||
+      FileFind(run.weights) || FileFind(run.momentum) || FileFind(run.record)) {
+    "Choose a new name with one to eight letters or digits.\n";
+    return 0;
+  }
+  run.stop=stop;
+  run.previous=previous;
+  return ApTrainFile(examples,input,run.weights,steps,batch,cores,peak,bpe,&run);
 }
 #endif
