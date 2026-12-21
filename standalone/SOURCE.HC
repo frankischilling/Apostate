@@ -243,7 +243,7 @@ Bool ApCamera(ApLibrary *a,U8 *line,U8 *w)
       a->photo=TRUE;
     }
   } else if (view && song) {
-    if (ApExport("WebCamWindow") && FileFind("::/Home/WebCam.HC")) {
+    if (ApExport("WebCamWindow") && ApViewer) {
       " Yes. At the Home prompt, type\n#include \"WebCam.HC\"\n"
       "The bordered viewer leaves your terminal free for music. Click the X to stop the camera.\n"
       "PhotoBooth captures in the current terminal. Space saves the frame and stops the camera.\n";
