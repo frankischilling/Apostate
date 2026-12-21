@@ -19,6 +19,13 @@ Use `/reset` to forget the conversation, `/help` for controls and `/quit` to
 return to HolyC. The app prints answers as text. It never runs the code it
 generates.
 
+## Find a command or example
+
+Try `/sources` to see which kernel and files the reader found. Ask
+`Where is WebCamWindow?` or `How do I open Booth.BMP?`. Select a link
+to inspect the installed source. [The source guide](docs/Help.md)
+covers spelling suggestions, limits and the VMware checks.
+
 ## Read the KJV
 
 Try `Jn. 11:35`, `Show Psalm 23`, or `Find KJV "Jesus wept"`. For a range,
