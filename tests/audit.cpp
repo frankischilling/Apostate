@@ -323,7 +323,7 @@ static void recall(const Bpe &bpe,const fs::path &path,bool wide)
         log.find(wide?"training data 43F4B809459FC0D4.":"training data 969898779514AD4F.")!=log.npos,
         "Incomplete recall test");
   struct Counts {
-    int hits=0,first=0,exact=0,bad=0;
+    int hits=0,first=0,exact=0,bad=0,original=0;
   };
   std::array<Counts,4> score{};
   size_t offset=0;
@@ -348,7 +348,10 @@ static void recall(const Bpe &bpe,const fs::path &path,bool wide)
           if (ids[t]==2) { s.bad=0; s.first+=id==target; }
           s.hits+=id==target;
           s.bad+=id!=target;
-          s.exact+=target==3 && !s.bad;
+          if (target==3 && !s.bad) {
+            ++s.exact;
+            if (i<96) ++s.original;
+          }
         }
       }
       offset+=32;
@@ -361,6 +364,8 @@ static void recall(const Bpe &bpe,const fs::path &path,bool wide)
     row<<"Path "<<index++<<", tokens "<<s.hits<<"/"<<tokens<<", starts "<<s.first<<"/"
        <<replies<<", complete "<<s.exact<<"/"<<replies<<".\n";
     check(log.find(row.str())!=log.npos,"Different totals for "+row.str());
+    if (wide)
+      std::cout<<"First set "<<s.original<<"/128, added lessons "<<s.exact-s.original<<"/131. ";
     std::cout<<row.str();
   }
 }

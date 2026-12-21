@@ -103,6 +103,10 @@ the test folder enter `ExeFile("DEVICE2.HC");`. Keep the folder
 until you have checked the results. The [W541 report](docs/Device2.md#physical-thinkpad-w541)
 explains why the app missed the camera launcher on that installation.
 
+[The four-model test](docs/Breadth.md#repeat-the-run) adds the wider
+instruction set and 25 questions on its topics. Use a fresh folder
+for this test. It creates the model pair before starting the chats.
+
 ## Prepare a standalone copy
 
 Use a fresh folder on a writable FAT32 volume. Put these files side by side.

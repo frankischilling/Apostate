@@ -41,6 +41,7 @@ when both machines use the same files.
    run](Duration.md) improved recall but still tied on all three sets.
    The [expanded set](Wide.md) doubles the conversations. Score the 25
    questions about these topics separately from the original 75.
+   [The comparison](Breadth.md) found no gain on either group.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.
    Measure cold load, first token, sustained speed, peak RAM, disk size and
    Escape latency at short and long contexts. Vary worker counts. Check typing,

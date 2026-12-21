@@ -6,14 +6,16 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
-The [expanded set](Wide.md) passed the guest and host checks.
-`8bb0c466907f62b762a2dadadc372c54556e2163` trained the new schedule
-in `Wide01` with 15 CPUs starting from the full YaRN weights. Verify
-the two saves with `audit --wide` and keep the 25 [related
-questions](../tests/related.tsv) separate. The test driver at
-`a936f1f7b2bd3cd0cc6129c63c8a916662434f83` checked the original
-Elijah and Twice. Each scored zero alone and four with the reader
-on the related questions. Keep Elijah as the default.
+The [expanded run](Breadth.md) finished in UnholyOS on VMware.
+Trainer `8bb0c466907f62b762a2dadadc372c54556e2163` used 192 conversations,
+192 updates and 222,285 targets. Both saves passed `audit --wide`.
+The [test driver](../tests/WIDETEST.HC) at
+`f4388278d55182811f526fdf83f854bb45e0827e` tested Wide
+`CC683F940849ABD1` with the original BPE and version 2 framing.
+Wide scored 0/75 alone and 24/75 with local features on VMware.
+Keep the 25 [related questions](../tests/related.tsv) separate.
+Elijah, Twice and Wide each scored zero alone and four with the reader
+on that set. Keep Elijah as the default.
 
 The [launcher fix](Live.md#two-installed-launchers) at
 `240c189b568b2c480d8807040cb02a3a9877e945` passed in three disposable
@@ -225,7 +227,10 @@ See [the test commands](Recall.md) before starting another run.
 `Learn02` holds the eight new functions and three expanded manuals.
 `WideSet` holds the combined file written by UnholyOS. `Rel01` and
 `Rel02` are the Elijah and Twice controls. `WideCtl` has the recall
-test for Twice on the combined set.
+test for Twice on the combined set. `WideDone` holds the two verified
+saves and training disk. `Rel03` stopped with a compiler exception.
+`Rel04` has the full VMware comparison and paired model. `APWIDE` and
+`apwide-inputs.sha256` identify the 65 inputs for the physical run.
 
 ## Source review
 

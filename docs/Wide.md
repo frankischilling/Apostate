@@ -1,5 +1,8 @@
 # Train on 192 conversations
 
+See the [training results and four-model test](Breadth.md) for the
+checkpoint hashes, measured costs and answers.
+
 The [previous run](Duration.md) could repeat 126 of 128 training
 replies under the usual Q8 settings. It missed all 75 evaluation
 turns on its own. This experiment doubles the number of conversations
