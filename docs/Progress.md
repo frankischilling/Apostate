@@ -6,6 +6,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+Commit `6d77abc3a98d53db78c7bea3b568e7af66c61d3c` adds an offline reader for
+the numbered KJV. VMware matched all 31,102 verse records and all 41
+printed quotations. See [the reader report](Scripture.md) for commands,
+raw answers and limitations. Run `READ.HC`, `VERSES.HC` and the original
+held-out control on the W541 in a new standalone folder. Compare the
+returned files with the same revision on VMware.
+
 On 21 December 2026, standalone commit
 `4c855bd3a98e59d4cdc2262b937ffce31bd86b7f` passed the scripted chat
 and native three-stage trial on VMware and the physical W541. Both
@@ -38,13 +45,20 @@ overlapping lines. Use the last complete step, not the line count.
 
 The unchanged command was `ElijahTrain(215, 60, 15, 0.015, 128);`.
 The trainer reported 1,513,113 corpus tokens. Zero-based step 0 had loss
-6.9645. At step 65 the loss was 4.2288, the average rate was 561 tokens/s
-and 506,880 targets had been processed. This is a progress sample.
-Check the live log for later steps. Two intermediate copies are in
-`P1\step025` and `P1\step050`. The latter's `elijah.bin` has SHA-256
-`04f1b30f7cedc64f868d3083e22370973294feae4be7aa457e614a49de27d986`.
-Its BPE matches the original. Neither file can restore the full training
-state.
+6.9645. At step 150 the loss was 3.2700, the average rate was 553 tokens/s
+and 1,159,680 targets had been processed. Check the live log for later
+steps. The host has intermediate copies in `P1\step025` through
+`P1\step150` at 25-step intervals. The last of these has SHA-256
+`b8f93fbd8cd64b212a4912bb526c9de09d39fe1b5034f015be0d701614828288`.
+The tokenizer matches the original. These files preserve the weights
+and merges only.
+
+Two separate test VMs are ready in `P1\Yarn` and `P1\Sft`. Both contain the
+original sources and input text. Each has a one-stage `LAB.HC` and a
+separate data disk. Check the VM list and inspect the disks before use.
+Both still need the previous stage's verified weights and tokenizer at
+the root of the data disk. Their startup scripts run the corresponding
+command automatically. Skip the manual launch steps below when using them.
 
 1. Wait for `step  214/215`, the final save and `Pretrain returned`.
    Confirm the output on disk. Do not restart an active run or edit a

@@ -27,6 +27,8 @@ Bool ApEscape()
   return Fs==sys_focus_task && Bt(kbd.down_bitmap,SC_ESC);
 }
 
+#include "SCRIPT.HC"
+
 // Keep a partial delimiter private until it either matches or becomes text.
 I64 ApReply(ElijahSess *s,U8 *question)
 {
@@ -100,9 +102,10 @@ I64 ApReply(ElijahSess *s,U8 *question)
 }
 
 U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
-          U64 expected=0x9BA5E0CB0028ADC6)
+          U64 expected=0x9BA5E0CB0028ADC6,Bool lookup=TRUE)
 {
   ElijahSess s;
+  ApBible bible;
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
@@ -120,6 +123,8 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     return;
   }
   MemSet(&s,0,sizeof(ElijahSess));
+  MemSet(&bible,0,sizeof(ApBible));
+  bible.last=bible.through=-1;
   s.m=m;
   s.tok=tok;
   s.temp=0.55;
@@ -137,6 +142,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   LinearStopMP;
   "I am the local oracle. Ask, and I shall answer.\n"
   "Elijah baseline. Check my words against the source. /help\n";
+  if (lookup) "Ask for a KJV passage by reference or phrase.\n";
   while (TRUE) {
     "$$GREEN$$You>$$FG$$ ";
     GetS(line,sizeof(line));
@@ -145,8 +151,10 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "Hold Esc to stop a reply. /reset forgets this conversation.\n"
       "/temp 0 for greedy answers. /len 8 for eight tokens.\n"
       "/stats shows context use. /quit returns to HolyC.\n";
+      if (lookup) "Try Psalm 23 or Find KJV \"Jesus wept\". Say next for more.\n";
     } else if (!StrCmp(line,"/reset")) {
       ApReset(&s);
+      bible.last=bible.through=-1;
       "Context cleared.\n";
     } else if (!StrCmp(line,"/stats")) {
       "Context %d/%d, generated %d\n",s.pos,ELIJAH_SEQ,s.total_toks;
@@ -159,14 +167,18 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     } else if (*line=='/') {
       "Unknown command. Try /help.\n";
     } else if (*line) {
-      ApStart;
-      "$$PURPLE$$Apostate>$$FG$$";
-      n=ApReply(&s,line);
-      LinearStopMP;
-      s.total_toks+=n;
-      "\n";
+      "$PURPLE$Apostate>$FG$";
+      if (!lookup || !ApScripture(&bible,line)) {
+        bible.last=bible.through=-1;
+        ApStart;
+        n=ApReply(&s,line);
+        LinearStopMP;
+        s.total_toks+=n;
+        "\n";
+      }
     }
   }
+  ApCloseBible(&bible);
   ElijahFreeInfer(s.act,m->layers);
   ElijahFreeModel(m); Free(m);
   BpeFree(tok); Free(tok);

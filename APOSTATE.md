@@ -1,8 +1,9 @@
 # Apostate for UnholyOS
 
 This standalone build runs veriepicc's original Elijah 1.5M locally. It
-streams answers and keeps the current conversation in memory. Its replies
-are still unreliable. Check commands and Bible quotations yourself.
+streams answers and keeps the current conversation in memory. For Bible
+references it reads the installed KJV. The model still gives unreliable
+answers on its own. Check technical advice against the installed manuals.
 
 ## Start chat
 
@@ -18,6 +19,21 @@ Use `/reset` to forget the conversation, `/help` for controls and `/quit` to
 return to HolyC. The app prints answers as text. It never runs the code it
 generates.
 
+## Read the KJV
+
+Try `Jn. 11:35`, `Show Psalm 23`, or `Find KJV "Jesus wept"`. For a range,
+enter `Exodus 1:2-4`. Ask for the previous verse or the next two verses.
+Long passages come eight verses at a time. Type `next` to continue.
+
+For a topic, try `What does the Bible say about mercy?` and then
+`Show the related passage`. The words under a KJV reference come from
+the numbered text. The separate **My reading** paragraph comes from
+[the study notes](standalone/STUDY.TSV). Only eleven passages have notes.
+Use `/reset` to clear both the reading position and the chat history.
+
+See [the KJV test report](docs/Scripture.md) for how to edit the notes,
+verify the installed edition and run the same checks on another machine.
+
 ## Prepare a standalone copy
 
 Use a fresh folder on a writable FAT32 volume. Put these files side by side.
@@ -30,6 +46,7 @@ src/inference/*
 src/x86/*
 src/ui/*
 standalone/*.HC
+standalone/STUDY.TSV
 train/*.HC
 weights/*
 data/*
@@ -47,7 +64,8 @@ echo '2048,,0c,*' | sfdisk -q App-flat.vmdk &&
 mformat -i App-flat.vmdk@@1M -F -c 8 -v APOSTATE :: &&
 mmd -i App-flat.vmdk@@1M ::/Apostate &&
 mcopy -i App-flat.vmdk@@1M src/holyllama.HC src/core/* src/inference/* \
-  src/x86/* src/ui/* standalone/*.HC train/*.HC weights/* data/* LICENSE ::/Apostate/
+  src/x86/* src/ui/* standalone/*.HC standalone/STUDY.TSV train/*.HC \
+  weights/* data/* LICENSE ::/Apostate/
 ```
 
 Save the following descriptor as `App.vmdk` next to that flat image. Attach
