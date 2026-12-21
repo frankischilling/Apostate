@@ -1,0 +1,20 @@
+MODEL.AP v2, F64 weights 4B2D2F7E59DD66EC, BPE 438C6D9DA6454555, context 2048.
+Checking SSE2, HolyQuant Q8 KV on 4 CPUs.
+Row 1, matched 22 of 25 prefixes, first reply IDs 65 and 65.
+Row 2, matched 15 of 19 prefixes, first reply IDs 73 and 65.
+Row 3, matched 17 of 20 prefixes, first reply IDs 84 and 72.
+Row 4, matched 14 of 16 prefixes, first reply IDs 83 and 83.
+Row 5, matched 34 of 39 prefixes, first reply IDs 73 and 73.
+Row 6, matched 25 of 27 prefixes, first reply IDs 73 and 87.
+Row 7, matched 24 of 25 prefixes, first reply IDs 65 and 65.
+Row 8, matched 25 of 29 prefixes, first reply IDs 73 and 65.
+Row 9, matched 12 of 14 prefixes, first reply IDs 87 and 87.
+Row 10, matched 21 of 25 prefixes, first reply IDs 65 and 65.
+Row 11, matched 12 of 15 prefixes, first reply IDs 87 and 87.
+Row 12, matched 19 of 19 prefixes, first reply IDs 83 and 83.
+Row 13, matched 37 of 42 prefixes, first reply IDs 84 and 68.
+Row 14, matched 41 of 49 prefixes, first reply IDs 84 and 84.
+Row 15, matched 24 of 28 prefixes, first reply IDs 84 and 443.
+Row 16, matched 15 of 16 prefixes, first reply IDs 73 and 73.
+Top ID agreed at 357 of 408 prefixes and 10 of 16 prompt ends. Mean absolute logit error 0.211658, max 2.003809.
+

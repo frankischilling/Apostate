@@ -33,8 +33,10 @@ Keep Elijah as the default. Investigate invented commands. Expand the data by so
 family and measure transfer on fresh questions before scaling.
 
 The combined driver at `87c63436a8b87d76c5dd3b683f7000c1a78be84a`
-produced all 17 outputs on VMware. The W541 has 62 verified inputs
-in `C:/APSEED`. Preserve each test folder. Ask before each reboot.
+produced all 17 outputs on [both machines](Seed.md#physical-w541).
+The four-CPU training step and precision report matched byte for byte.
+Preserve `C:/APSEED` and the earlier folders. The W541 returned to
+Linux. Ask before each reboot.
 
 ## Reproducing Elijah
 
@@ -150,7 +152,8 @@ of the version 1 comparison.
 `SeedPair` holds the version 2 pair and manifest. `SeedTest` holds the
 first evaluation. `Drift01` and `Drift02` compare logits. `Teacher1`
 holds the F64 answers. `Both1` holds the combined run. `APSEED` and
-`apseed-inputs.sha256` identify the files sent to the W541. `Unseen01`
+`apseed-inputs.sha256` identify the files sent to the W541. `HWSeed`
+contains the hardware results and four source files. `Unseen01`
 holds the initial transfer run. `Live02` holds both sets with live help.
 
 ## Source review

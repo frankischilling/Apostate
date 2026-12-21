@@ -152,5 +152,6 @@ against the independent host copy with `cmp`.
 The W541 produced the same trial checkpoint and BPE in the
 [original run](Baseline.md). The [hardware replay](Replay.md#physical-thinkpad-w541)
 loaded the reproduced full checkpoint through the version 1 launcher.
-It answered in two separate windows. The pairing writer and the trial
+It answered in two separate windows. The [Seed comparison](Seed.md#physical-w541)
+then tested version 2 on both machines. The pairing writer and the trial
 checkpoint still need a separate hardware check.
