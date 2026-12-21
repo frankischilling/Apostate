@@ -13,7 +13,8 @@ ExeFile("C:/Apostate/RUN.HC");
 ```
 
 Try `How do I open booth.bmp?` or `Show John 11:35`. Type `/help` for
-controls and `/quit` to leave chat. Read [the user guide](APOSTATE.md)
+controls and `/quit` to leave chat. Hold Esc while chat reads your
+question or writes a reply. Read [the user guide](APOSTATE.md)
 for follow-ups, editing and tests.
 
 ## What works so far

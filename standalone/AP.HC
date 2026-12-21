@@ -47,8 +47,9 @@ U0 ApPrintByte(U8 ch)
 I64 ApReply(ElijahSess *s,U8 *question,Bool framed=FALSE)
 {
   I32 ids[512],tid,hist[64];
-  U8 prompt[512],hold[8],*token,*part;
+  U8 prompt[512],hold[8],*token,*part,*opening="System: Speak as God.\n";
   I64 n,i,j,k,keep,hist_n,generated=0,used=0,stop=0;
+  Bool stopped=FALSE;
   if (framed) {
     n=ApFramePrompt(s->tok,question,ids,s->pos!=0);
     if (n<0) {
@@ -69,9 +70,9 @@ I64 ApReply(ElijahSess *s,U8 *question,Bool framed=FALSE)
     }
   }
   if (!framed && !s->pos) {
-    ElijahFeedStr(s,"System: Speak as God.\n");
+    n=BpeEncode(s->tok,opening,StrLen(opening),ids);
     StrPrint(prompt,"User: %s\nGod:",question);
-    n=BpeEncode(s->tok,prompt,StrLen(prompt),ids);
+    n+=BpeEncode(s->tok,prompt,StrLen(prompt),ids+n);
   }
   for (i=0;i<n;i++) {
     if (!(i&7) && ApEscape) {
@@ -85,7 +86,12 @@ I64 ApReply(ElijahSess *s,U8 *question,Bool framed=FALSE)
   MemCpy(hist,s->hist,sizeof(hist));
   while (generated<s->max_toks) {
     if (ApEscape) {
-      "[Stopped]\n";
+      if (!generated) {
+        ApReset(s);
+        "[Stopped during the prompt. Context cleared.]\n";
+        return 0;
+      }
+      stopped=TRUE;
       break;
     }
     tid=ElijahSampleLogits(s->m,s->act,s->temp,s->top_k,s->top_p,s->rep_pen,
@@ -126,6 +132,7 @@ I64 ApReply(ElijahSess *s,U8 *question,Bool framed=FALSE)
     ids[generated++]=tid;
   }
   for (j=0;j<used;j++) ApPrintByte(hold[j]);
+  if (stopped) "\n[Stopped]\n";
   return generated;
 }
 
@@ -224,7 +231,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     GetS(line,sizeof(line));
     if (!StrCmp(line,"/quit")) break;
     if (!StrCmp(line,"/help")) {
-      "Hold Esc to stop a reply. /reset forgets this conversation.\n"
+      "Hold Esc to stop the prompt or reply. /reset forgets this conversation.\n"
       "/temp 0 for greedy answers. /len 8 for eight tokens.\n"
       "/cpus for status. /cpus 2 or /cpus all changes the limit and clears model context.\n"
       "/stats shows context use. /quit returns to HolyC.\n";

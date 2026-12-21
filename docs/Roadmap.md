@@ -47,7 +47,7 @@ when both machines use the same files.
    model's answers. Check what remains after a reset.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.
    Measure cold load, first token, sustained speed, peak RAM, disk size and
-   Escape latency at short and long contexts. Vary worker counts. Check typing,
+   [Escape latency](Escape.md) at short and long contexts. Vary worker counts. Check typing,
    music and webcam use while the model answers and while idle. Aim for at
    least five generated tokens per second after a short prompt. Try about 7M
    and 15M parameters only if data quality and measured training cost support

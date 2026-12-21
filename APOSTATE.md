@@ -14,7 +14,9 @@ ExeFile("C:/Apostate/RUN.HC");
 ```
 
 Use the drive and folder where you put the files. A second task opens.
-Type your question at `You>`. Hold Esc during a reply to stop generation.
+Type your question at `You>`. Hold Esc in the chat window to stop Apostate.
+If you stop it while it reads the prompt, the model clears its context.
+If you stop it during a reply, you can ask about the part it printed.
 Use `/reset` to forget the conversation, `/help` for controls and `/quit` to
 return to HolyC. The app prints answers as text. It never runs the code it
 generates.
@@ -204,9 +206,10 @@ ExeFile("RUN.HC");
    and saves `TRIAL.DD`. Allow at least 40 MiB of free disk space for
    `TRY.BPE`, `BASE.BIN`, `LONG.BIN` and `TUNED.BIN`. Use a fresh copy to
    repeat the trial. Preserve all four outputs and both reports.
-3. `RUN.HC` opens ordinary chat with the original weights. Test Escape,
-   another question, reset, quit and relaunch. Record what happens to
-   typing, music and the webcam during generation.
+3. `RUN.HC` opens ordinary chat with the original weights. The
+   [Escape test](docs/Escape.md) checks stopping a prompt or reply,
+   asking another question, reset, quit and relaunch. Record what
+   happens to typing, music and the webcam during generation.
 
 For the upstream chat control, use `ExeFile("ELTEST.HC");` in a separate
 fresh terminal in the same directory. It checks the SIMD ceiling and runs
