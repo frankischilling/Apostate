@@ -1,0 +1,34 @@
+UnholyOS: loading Adam source /Adam/AExts.HC
+UnholyOS: loading Adam source /Adam/AMath.HC
+UnholyOS: loading Adam source /Adam/Training.HC
+UnholyOS: loading Adam source /Adam/AMem.HC
+UnholyOS: loading Adam source /Adam/TaskRep.HC
+UnholyOS: loading Adam source /Adam/AMathODE.HC
+UnholyOS: loading Adam source /Adam/Gr/GrInitA.HC
+UnholyOS: loading Adam source /Adam/Gr/Gr.HH
+UnholyOS: loading Adam source /Adam/Gr/GrExt.HC
+UnholyOS: loading Adam source /Adam/Gr/GrGlbls.HC
+UnholyOS: loading Adam source /Adam/Gr/GrTextBase.HC
+UnholyOS: loading Adam source /Adam/Gr/GrAsm.HC
+UnholyOS: loading Adam source /Adam/Gr/GrPalette.HC
+UnholyOS: loading Adam source /Adam/Gr/GrDC.HC
+UnholyOS: loading Adam source /Adam/Gr/GrInitB.HC
+UnholyOS: loading Adam source /Adam/Gr/GrMath.HC
+UnholyOS: loading Adam source /Adam/Gr/GrBitMap.HC
+UnholyOS: loading Adam source /Adam/Gr/GrPrimatives.HC
+UnholyOS: loading Adam source /Adam/Gr/GrComposites.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteNew.HC
+UnholyOS: loading Adam source /Adam/Gr/GrSpritePlot.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteMesh.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteBitMap.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteCode.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteSideBar.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteEd.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteMain.HC
+UnholyOS: Adam source ready, table 0x00000001337de628, code bytes 0x00000000001c93c8, data bytes 0x0000000000551be8, retained code 0x000000013309dca0
+UnholyOS: kernel entered in 64-bit mode
+P1 guest ready
+P1 mounted
+P1 disk ready
+Ed opened Carry.HC as source. BigCnt is absent from the editor task's function table.
+P1 done

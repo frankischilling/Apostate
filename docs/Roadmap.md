@@ -26,7 +26,8 @@ when both machines use the same files.
    step on VMware. The original three stages still save weights alone.
 4. **Check answers against the installed system.** Index shipped DolDoc,
    exported symbols and examples by OS fingerprint. Rank exact names before
-   typo matches. Verify every returned link and command on that build.
+   typo matches. The [guide check](Help.md#manual-titles-and-follow-ups)
+   verifies links, excerpts and follow-ups against the installed files.
    Use the installed numbered KJV. Check book boundaries, abbreviations,
    ranges, [phrase search and follow-ups](Passages.md) and invalid verses. Require exact quotations and a
    separate interpretation. Run [safe HolyC exercises](Tracing.md) only in a disposable VM.

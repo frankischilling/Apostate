@@ -19,10 +19,10 @@ for follow-ups, editing and tests.
 
 ## What works so far
 
-On VMware the [current chat](docs/Conversation.md) passed **28/75**
-questions with local features. It remembered a corrected location and
-kept two labels separate. The model alone scored **0/75**. The questions
-guided development. Check commands against the installed source.
+On VMware the [current chat](docs/Help.md#manual-titles-and-follow-ups)
+passed **30/75** questions with local features. It found a misspelled
+guide title and kept the link for a follow-up. The model alone scored
+**0/75**. The questions guided development.
 
 [Wide](docs/Breadth.md) passed **24/75 on both VMware and the ThinkPad
 W541** with local help. This run predates conversation notes. It

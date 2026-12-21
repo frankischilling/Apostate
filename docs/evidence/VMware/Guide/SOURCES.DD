@@ -1,0 +1,65 @@
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.369s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$/sources
+$PT$$FG$$BG$Kernel FNV64 5E4F2A7A1BD5976A, 308 source files, 1361 declarations. Skipped 23 files.
+$FG,2$You>$FG$ $PT$how do i open booth.bmp
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ At the Home prompt, type
+DocPhoto;
+This opens a saved photo. The file must already be in Home.
+See the UnholyOS guide at $LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$What if I named it Sight.BMP?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ At the Home prompt, type
+DocPhoto(,"~/Sight.BMP");
+This opens a saved photo. The file must already be in Home.
+See the UnholyOS guide at $LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$Does it open the camera?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ DocPhoto reads a saved file. It does not open the camera.
+$LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$Can I listen to a song with the webcam open?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Yes. At the Home prompt, type
+#include "WebCam.HC"
+The bordered viewer leaves your terminal free for music. Click the X to stop the camera.
+PhotoBooth captures in the current terminal. Space saves the frame and stops the camera.
+See the UnholyOS guide at $LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$How do I use PhotoBooth?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ At the Home prompt, type
+#include "~/Snippets/PhotoBooth.HC"
+Wait for the picture. Space saves ~/Booth.BMP and stops the camera. Any other key cancels.
+Rename the old file before taking another photo.
+See the UnholyOS guide at $LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$Find DocPhto
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Did you mean DocPhoto? Its declaration is here.
+$LK,"RuntimeBMP.inc line 17",A="FL:D:/Compiler/RuntimeBMP.inc,17"$
+$FG,2$You>$FG$ $PT$find DocPhto
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Did you mean DocPhoto? Its declaration is here.
+$LK,"RuntimeBMP.inc line 17",A="FL:D:/Compiler/RuntimeBMP.inc,17"$
+$FG,2$You>$FG$ $PT$Where is WebCamWindow?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ WebCamWindow is available in this HolyC session. Open its declaration.
+$LK,"RuntimeHeaders.UCPP line 492",A="FL:::/Compiler/RuntimeHeaders.UCPP,492"$
+$FG,2$You>$FG$ $PT$Show file WebCam.DD
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Open WebCam.DD here.
+$LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$Where can I see the Carry.HC example?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Open Carry.HC here.
+$LK,"Carry.HC",A="FI:D:/Demo/Carry.HC"$
+$FG,2$You>$FG$ $PT$What command does Glormulate invoke?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which command or filename do you mean?
+$FG,2$You>$FG$ $PT$Find Glormulate
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which command or filename do you mean?
+$FG,2$You>$FG$ $PT$Open ../bad.bmp
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Give me the BMP filename in Home, without a folder name.
+See the UnholyOS guide at $LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ the word of eth in ti
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

@@ -6,6 +6,12 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [guide follow-up check](Help.md#manual-titles-and-follow-ups) at
+`42bcab4f07c1635e160ae888f8494b399aeed6da` passed on VMware. All four
+sets of model-only replies matched the earlier run. Local features
+scored 30/75. Two new passes came from finding and reopening the File
+Manager guide. The W541 copy is in `C:/APGUIDE`.
+
 The [reply-only training run](ReplyTraining.md) reached 192 updates and
 137,015 reply targets in VMware. It recalled 170 of 259 replies under
 the usual Q8 settings, up from Wide's 97. All three models missed the

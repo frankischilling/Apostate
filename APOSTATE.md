@@ -58,6 +58,11 @@ covers spelling suggestions and limits. If the viewer file differs from
 both [known launchers](docs/Live.md#two-installed-launchers), chat warns
 you and links to the installed guide when available.
 
+Ask `Where can I read about the file manager?` and then `Show the guide
+again.` Try `What does it say about edit plain text file?` to read a line
+from that guide. The link opens the matching line. If you change topics
+or use `/reset`, give the guide name again.
+
 Try `CPU usage now` and then `Refresh it` for per-processor readings.
 `How many cores are online?` gives the logical processor count. Read
 [the live help guide](docs/Live.md) for the difference between a recent

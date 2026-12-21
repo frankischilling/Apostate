@@ -1,8 +1,10 @@
 // Check the DolDoc targets against four files copied from the same OS disk.
+#include <algorithm>
 #include <filesystem>
 #include <fstream>
 #include <iostream>
 #include <iterator>
+#include <regex>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -23,7 +25,9 @@ static std::string read(const fs::path &path)
 
 int main(int argc,char **argv)
 try {
-  check(argc==3,"Usage: sources SOURCES.DD directory-of-installed-files");
+  const bool guides=argc==4 && std::string_view(argv[1])=="--guides";
+  if (guides) { ++argv; --argc; }
+  check(argc==3,"Usage: sources [--guides] report.DD directory-of-installed-files");
   const auto log=read(argv[1]);
   const fs::path dir=argv[2];
   auto count=[&](std::string_view s,int expected) {
@@ -31,6 +35,42 @@ try {
     for (size_t p=0;(p=log.find(s,p))!=log.npos;p+=s.size()) ++n;
     check(n==expected,"Unexpected count for "+std::string(s));
   };
+  if (guides) {
+    count("Apostate>$FG$",15);
+    count("Title, exact excerpt, duplicate phrase and changed-file checks passed.",1);
+    count("Which installed guide or source do you mean?",2);
+    count("I could not find that phrase on a plain line in this guide.",1);
+    count("Apostate closed.",1);
+    count("A=\"FI:",5);
+    count("A=\"FL:",7);
+    count("/Doc/FileMgr.DD\"$",2);
+    count("/Doc/Mouse.DD.Z\"$",1);
+    count("/Demo/Carry.HC\"$",2);
+    check(log.find("/Demo/Carry.HC\");\n")!=log.npos && !read(dir/"Carry.HC").empty(),
+          "Missing editor command or installed example");
+
+    auto verify_line=[&](std::string_view path,std::string_view needle,int times) {
+      const auto source=read(dir/fs::path(path).filename());
+      const auto pos=source.find(needle);
+      check(pos!=source.npos,"Missing installed line in "+std::string(path));
+      const auto line=1+std::count(source.cbegin(),source.cbegin()+pos,'\n');
+      count(std::string(path)+","+std::to_string(line)+"\"$",times);
+    };
+    verify_line("/Doc/FileMgr.DD","$ID,2$Edit Plain Text File.",2);
+    verify_line("/Doc/FileMgr.DD","$ID,2$Mount ISO.C file.",2);
+    count("From the installed guide\nEdit Plain Text File.\n",1);
+    count("From the installed guide\nMount ISO.C file.\n",1);
+    verify_line("/Doc/Mouse.DD.Z","$LK,\"ms.pos.z\",A=\"MN:ms\"$ is the wheel.",1);
+    const auto mouse=read(dir/"Mouse.DD.Z");
+    const auto mouse_line=mouse.substr(0,mouse.find_first_of("\r\n"));
+    check(mouse_line.starts_with("$WW,1$"),"Different mouse guide header");
+    const auto visible=std::regex_replace(mouse_line.substr(6),
+      std::regex(R"tag(\$LK,"([^"]+)",A="[^"]*"\$)tag"),"$1");
+    count("From the installed guide\n"+visible+"\n",1);
+    verify_line("/Compiler/RuntimeHeaders.UCPP","\"WebCamWindow\"",2);
+    std::cout<<"Checked 15 replies, 12 links and 3 excerpts against the installed files\n";
+    return 0;
+  }
   count("Apostate>$FG$",14);
   count("DocPhoto;\n",1);
   count("DocPhoto(,\"~/Sight.BMP\");",1);
