@@ -1,0 +1,15 @@
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 1 CPUs, TSC 3601899892 Hz
+Setup 3046126480 ticks, resident task heap change 5651664 bytes
+prefill 0, first 3639785 ticks, 50 tokens 72301159 ticks
+prefill 1920, first 4350355392 ticks, 50 tokens 156760249 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 7625892 ticks, 50 tokens 85456626 ticks
+prefill 1920, first 4189459120 ticks, 50 tokens 194291383 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 5143052 ticks, 50 tokens 46567836 ticks
+prefill 1920, first 4422613156 ticks, 50 tokens 192572088 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 7252844 ticks, 50 tokens 38159450 ticks
+prefill 1920, first 4820616021 ticks, 50 tokens 182317879 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+P1 done

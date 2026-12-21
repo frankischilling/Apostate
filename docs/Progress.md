@@ -6,12 +6,15 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
-Commit `6d77abc3a98d53db78c7bea3b568e7af66c61d3c` adds an offline reader for
-the numbered KJV. VMware matched all 31,102 verse records and all 41
-printed quotations. See [the reader report](Scripture.md) for commands,
-raw answers and limitations. Run `READ.HC`, `VERSES.HC` and the original
-held-out control on the W541 in a new standalone folder. Compare the
-returned files with the same revision on VMware.
+Both VMware and the W541 ran commit
+`63b917963f79c76835fafc4b6996bf5284ba9b7a` with the original pair and
+the KJV reader. Both matched 31,102 verse records and all 41 printed
+quotations. The 25 original model-only answers were byte-identical and
+scored zero on both systems. [The worker report](Workers.md) gives the
+numbers for each CPU count. [The reader report](Scripture.md) covers the
+earlier implementation and the independent check. Keep the test folders
+on the W541 intact. Try four CPUs in interactive chat, measure interrupt
+latency and check responsiveness alongside music and the webcam.
 
 On 21 December 2026, standalone commit
 `4c855bd3a98e59d4cdc2262b937ffce31bd86b7f` passed the scripted chat
@@ -19,7 +22,7 @@ and native three-stage trial on VMware and the physical W541. Both
 produced identical checkpoints, tokenizer and greedy replies.
 [The report](Baseline.md) includes raw logs, command lines, timings,
 hashes and failures. The original model scored 0/25 on the VMware
-evaluation. The W541 still needs the separate held-out run. No
+evaluation. No
 replacement model has been selected.
 
 ## Full recipe in progress
@@ -45,11 +48,11 @@ overlapping lines. Use the last complete step, not the line count.
 
 The unchanged command was `ElijahTrain(215, 60, 15, 0.015, 128);`.
 The trainer reported 1,513,113 corpus tokens. Zero-based step 0 had loss
-6.9645. At step 150 the loss was 3.2700, the average rate was 553 tokens/s
-and 1,159,680 targets had been processed. Check the live log for later
+6.9645. At step 195 the loss was 3.1705, the average rate was 559 tokens/s
+and 1,505,280 targets had been processed. Check the live log for later
 steps. The host has intermediate copies in `P1\step025` through
-`P1\step150` at 25-step intervals. The last of these has SHA-256
-`b8f93fbd8cd64b212a4912bb526c9de09d39fe1b5034f015be0d701614828288`.
+`P1\step175` at 25-step intervals. The last of these has SHA-256
+`aba20cae05ccc9f1ddb7a77de8442c4f97640bd64f82ff378c71a892fc35ddc6`.
 The tokenizer matches the original. These files preserve the weights
 and merges only.
 
