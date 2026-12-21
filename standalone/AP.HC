@@ -104,6 +104,42 @@ I64 ApReply(ElijahSess *s,U8 *question)
   return generated;
 }
 
+Bool ApPoolIdle()
+{
+  I64 i;
+  if (g_lin_active || g_lin_ncores!=1 || g_lin_cr4!=-1) return FALSE;
+  for (i=1;i<ELIJAH_MAX_CORES;i++)
+    if (g_lin_tasks[i] || g_lin_go[i*ELIJAH_GO_STRIDE]) return FALSE;
+  return TRUE;
+}
+
+U0 ApCpuCommand(ElijahSess *s,U8 *line,I64 *limit,I64 last)
+{
+  I64 n;
+  U8 *p;
+  if (!StrCmp(line,"/cpus")) {
+    "CPU limit %d of %d. Last model reply used %d.\n",*limit,ApCpuLimit,last;
+    if (ApPoolIdle) "Workers stopped.\n";
+    else "Check active workers.\n";
+    return;
+  }
+  p=line+6;
+  if (!StrCmp(p,"all")) n=ApCpuLimit;
+  else {
+    n=ApNum(&p);
+    if (*p || n<1 || n>ApCpuLimit) {
+      "Use /cpus 1 through /cpus %d or /cpus all.\n",ApCpuLimit;
+      return;
+    }
+  }
+  if (n!=*limit) {
+    *limit=n;
+    ApReset(s);
+    "Model context cleared.\n";
+  }
+  "CPU limit %d.\n",n;
+}
+
 U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
           U64 expected=0x9BA5E0CB0028ADC6,Bool lookup=TRUE)
 {
@@ -115,7 +151,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
-  I64 start=GetTSC,n;
+  I64 start=GetTSC,n,limit=ApCpuLimit,last=0;
   U64 id=ApId(weights,12077624);
   if (!id || id!=expected || !ApBpe(bpe)) {
     "Check the model and tokenizer. This pair does not match.\n";
@@ -159,9 +195,12 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     if (!StrCmp(line,"/help")) {
       "Hold Esc to stop a reply. /reset forgets this conversation.\n"
       "/temp 0 for greedy answers. /len 8 for eight tokens.\n"
+      "/cpus for status. /cpus 2 or /cpus all changes the limit and clears model context.\n"
       "/stats shows context use. /quit returns to HolyC.\n";
       if (lookup) "/sources lists the installed index. Try find WebCamWindow.\n";
       if (lookup) "Try Psalm 23 or Find KJV \"Jesus wept\". Say next for more.\n";
+    } else if (!StrCmp(line,"/cpus") || !StrNCmp(line,"/cpus ",6)) {
+      ApCpuCommand(&s,line,&limit,last);
     } else if (lookup && !StrCmp(line,"/sources")) {
       if (ApLibOpen(&library))
         "Kernel FNV64 %X, %d source files, %d declarations. Skipped %d files.\n",
@@ -199,7 +238,8 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
         else if (lookup && ApHelpQuery(&library,line)) bible.last=bible.through=-1;
         else {
           bible.last=bible.through=-1;
-          ApStart;
+          ApStart(limit);
+          last=g_lin_ncores;
           n=ApReply(&s,line);
           LinearStopMP;
           s.total_toks+=n;
