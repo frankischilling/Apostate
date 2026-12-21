@@ -6,6 +6,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+VMware ran the [installed help checks](Help.md) at
+`610736f6586eff9b159a69a94c02a2aa04ed4a8a`. The test covered 14 replies,
+eight file links, three declaration links and two separate photo commands.
+Repeat `SOURCES.HC` on the W541 during the next hands-on session.
+The W541 is back in Linux after the previous run. Check the current
+boot state and ask before rebooting.
+
 Both VMware and the W541 ran commit
 `63b917963f79c76835fafc4b6996bf5284ba9b7a` with the original pair and
 the KJV reader. Both matched 31,102 verse records and all 41 printed
@@ -48,7 +55,8 @@ the separate data disk on E: and runs `LAB.HC`. The disk contains the
 verified base checkpoint as `ELIJAH.BIN` and the original BPE. The guest
 loads `SFT.HC` and runs only the 20-step YaRN command in
 [TRAINING.md](../TRAINING.md). The guest reported `loaded elijah_bpe.bin | seq=2048 | cores=6` and
-`resumed ELIJAH.BIN`.
+`resumed ELIJAH.BIN`. Step 0 processed 36,864 targets in 255.7 guest
+seconds at 144 tokens/s with loss 3.3286. The next printed step is 5.
 The COM1 monitor prints overlapping lines and samples the trainer task's
 heap every second. Treat that sample as a lower bound on peak memory.
 

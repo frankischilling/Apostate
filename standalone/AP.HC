@@ -28,6 +28,7 @@ Bool ApEscape()
 }
 
 #include "SCRIPT.HC"
+#include "SOURCE.HC"
 
 // Keep a partial delimiter private until it either matches or becomes text.
 I64 ApReply(ElijahSess *s,U8 *question)
@@ -106,6 +107,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
 {
   ElijahSess s;
   ApBible bible;
+  ApLibrary library;
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
@@ -124,6 +126,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   }
   MemSet(&s,0,sizeof(ElijahSess));
   MemSet(&bible,0,sizeof(ApBible));
+  MemSet(&library,0,sizeof(ApLibrary));
   bible.last=bible.through=-1;
   s.m=m;
   s.tok=tok;
@@ -151,9 +154,16 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "Hold Esc to stop a reply. /reset forgets this conversation.\n"
       "/temp 0 for greedy answers. /len 8 for eight tokens.\n"
       "/stats shows context use. /quit returns to HolyC.\n";
+      if (lookup) "/sources lists the installed index. Try find WebCamWindow.\n";
       if (lookup) "Try Psalm 23 or Find KJV \"Jesus wept\". Say next for more.\n";
+    } else if (lookup && !StrCmp(line,"/sources")) {
+      if (ApLibOpen(&library))
+        "Kernel FNV64 %X, %d source files, %d declarations. Skipped %d files.\n",
+          library.kernel,library.files,library.symbols,library.skipped;
+      else "I cannot read the installed sources.\n";
     } else if (!StrCmp(line,"/reset")) {
       ApReset(&s);
+      library.photo=FALSE;
       bible.last=bible.through=-1;
       "Context cleared.\n";
     } else if (!StrCmp(line,"/stats")) {
@@ -168,7 +178,9 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "Unknown command. Try /help.\n";
     } else if (*line) {
       "$PURPLE$Apostate>$FG$";
-      if (!lookup || !ApScripture(&bible,line)) {
+      if (lookup && ApScripture(&bible,line)) library.photo=FALSE;
+      else if (lookup && ApHelpQuery(&library,line)) bible.last=bible.through=-1;
+      else {
         bible.last=bible.through=-1;
         ApStart;
         n=ApReply(&s,line);
@@ -178,6 +190,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       }
     }
   }
+  ApLibFree(&library);
   ApCloseBible(&bible);
   ElijahFreeInfer(s.act,m->layers);
   ElijahFreeModel(m); Free(m);
