@@ -17,4 +17,19 @@ Bool ApBpe(U8 *path)
 {
   return ApId(path,9232)==0x438C6D9DA6454555;
 }
+
+// MODEL.AP v1 pairs the original BPE with a full-size F64 Elijah save.
+// A zero result never selects a fallback file.
+U64 ApPairId(U8 *manifest="MODEL.AP",U8 *weights="MODEL.BIN",U8 *bpe="MODEL.BPE")
+{
+  I64 size=0;
+  U64 id=0,*fields=FileRead(manifest,&size);
+  if (fields && size==32 && fields[0]==0x0134364635315041 &&
+      fields[1] && fields[2]==0x438C6D9DA6454555 && fields[3]==2048 &&
+      ApBpe(bpe) && ApId(weights,12077624)==fields[1])
+    id=fields[1];
+  Free(fields);
+  if (!id) "Check MODEL.AP v1, MODEL.BIN and MODEL.BPE. I cannot use this pair.\n";
+  return id;
+}
 #endif

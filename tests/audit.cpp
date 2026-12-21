@@ -3,6 +3,7 @@
 #include <array>
 #include <bit>
 #include <cmath>
+#include <cstdio>
 #include <cstdint>
 #include <cstring>
 #include <filesystem>
@@ -22,13 +23,19 @@ void check(bool ok,const std::string &message)
   if (!ok) throw std::runtime_error(message);
 }
 
+std::uint64_t fnv64(const Bytes &s)
+{
+  std::uint64_t h=14695981039346656037ULL;
+  for (unsigned char c:s) h=(h^c)*1099511628211ULL;
+  return h;
+}
+
 Bytes read(const fs::path &path,std::uint64_t expected=0)
 {
   std::ifstream in(path,std::ios::binary);
   check(bool(in),"Cannot read "+path.string());
   Bytes s((std::istreambuf_iterator<char>(in)),{});
-  std::uint64_t id=14695981039346656037ULL;
-  for (unsigned char c:s) id=(id^c)*1099511628211ULL;
+  const auto id=fnv64(s);
   std::cout<<path<<"  "<<s.size()<<" bytes  fnv64="<<std::hex<<id<<std::dec<<'\n';
   check(!expected || id==expected,"Unexpected bytes in "+path.string());
   return s;
@@ -96,8 +103,7 @@ struct Bpe {
 // Compare the guest's I32 token stream with an independent replay of each merge.
 static std::string fingerprint(const std::string &s)
 {
-  std::uint64_t h=14695981039346656037ULL;
-  for (unsigned char c:s) h=(h^c)*1099511628211ULL;
+  const auto h=fnv64(s);
   std::ostringstream result;
   result<<std::uppercase<<std::hex<<h;
   return result.str();
@@ -167,20 +173,36 @@ std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int
   return total;
 }
 
+static void manifest(const char *path,const Bytes &model,const Bytes &bpe)
+{
+  // Version 1 covers the full-size F64 Elijah 1.5M files and original BPE.
+  const std::array<std::uint64_t,4> fields{0x0134364635315041ULL,fnv64(model),fnv64(bpe),2048};
+  check(fields[1]!=0,"Zero model identifier");
+  const Bytes bytes(reinterpret_cast<const char *>(fields.data()),sizeof(fields));
+  auto *out=std::fopen(path,"wbx");
+  check(out,"Cannot create a new manifest. Preserve earlier results.");
+  const auto n=std::fwrite(bytes.data(),1,bytes.size(),out);
+  const int status=std::fclose(out);
+  check(n==bytes.size() && !status && read(path)==bytes,"Manifest verification failed");
+}
+
 int main(int argc,char **argv)
 try {
   const bool measure=argc==4 && std::string(argv[1])=="--tokens";
-  check(argc<=2 || measure || (argc==4 && std::string(argv[1])=="--pair"),
-        "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD]");
+  const bool create=argc==5 && std::string(argv[1])=="--manifest";
+  check(argc<=2 || measure || create || (argc==4 && std::string(argv[1])=="--pair"),
+        "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
+        "--manifest weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
   if (measure) {
     tokens(bpe,read(argv[2]),read(argv[3]));
     return 0;
   }
-  if (argc==4) {
+  if (create || argc==4) {
     check(read(argv[3])==tok,"Tokenizer mismatch");
-    weights(argv[2]);
+    const auto model=weights(argv[2]);
+    if (create) manifest(argv[4],model,tok);
     std::cout<<"Verified original BPE, 1.5M header and 1,509,696 finite F64 weights\n";
     return 0;
   }

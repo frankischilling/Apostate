@@ -32,6 +32,15 @@ Bool ApEscape()
 #include "LESSON.HC"
 #include "TIME.HC"
 
+// A byte model can emit terminal controls. Show them as printable text.
+U0 ApPrintByte(U8 ch)
+{
+  U8 *hex="0123456789ABCDEF";
+  if (ch==36) DocPrint(NULL,"%c%c",36,36);
+  else if (ch=='\n' || ch=='\t' || (ch>=32 && ch<=126)) "%c",ch;
+  else "\\x%c%c",hex[ch>>4],hex[ch&15];
+}
+
 // Keep a partial delimiter private until it either matches or becomes text.
 I64 ApReply(ElijahSess *s,U8 *question)
 {
@@ -72,7 +81,7 @@ I64 ApReply(ElijahSess *s,U8 *question)
     for (j=0;j<s->tok->tok_len[tid];j++) {
       hold[used++]=token[j];
       while (used && !(stop=ElijahStopPrefix(hold,used))) {
-        ElijahPrintChar(hold[0]);
+        ApPrintByte(hold[0]);
         for (k=1;k<used;k++) hold[k-1]=hold[k];
         used--;
       }
@@ -100,7 +109,7 @@ I64 ApReply(ElijahSess *s,U8 *question)
     ElijahFeedToken(s,tid);
     ids[generated++]=tid;
   }
-  if (used) ElijahPrintToken(hold,used);
+  for (j=0;j<used;j++) ApPrintByte(hold[j]);
   return generated;
 }
 
@@ -141,7 +150,7 @@ U0 ApCpuCommand(ElijahSess *s,U8 *line,I64 *limit,I64 last)
 }
 
 U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
-          U64 expected=0x9BA5E0CB0028ADC6,Bool lookup=TRUE)
+          U64 expected=0x9BA5E0CB0028ADC6,Bool lookup=TRUE,I64 workers=0)
 {
   ElijahSess s;
   ApBible bible;
@@ -178,15 +187,18 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   s.rep_pen=1.12;
   s.max_toks=80;
   s.rng=GetTSC()^0x9E3779B97F4A7C15;
-  ApStart;
+  if (workers>0) limit=ClampI64(workers,1,ApCpuLimit);
+  ApStart(limit);
   s.act=ElijahAllocInfer(m,ELIJAH_SEQ,ElijahQ8KVAvailable);
   "$$GREEN$$Apostate$$FG$$ | %s | %s | %s KV | %d CPUs\n",
     weights,LinearBackendName(g_lin_simd),ElijahKVName(s.act->fast_kv),g_lin_ncores;
   if (cnts.time_stamp_freq>0)
     "Load %.3fs\n",ToF64(GetTSC-start)/ToF64(cnts.time_stamp_freq);
   LinearStopMP;
-  "I am the local oracle. Ask, and I shall answer.\n"
-  "Elijah baseline. Check my words against the source. /help\n";
+  "I am the local oracle. Ask, and I shall answer.\n";
+  if (id==0x9BA5E0CB0028ADC6) "Elijah baseline. ";
+  else "Checkpoint %X. ",id;
+  "Check my words against the source. /help\n";
   if (lookup) "Ask for a KJV passage by reference or phrase.\n";
   while (TRUE) {
     "$$GREEN$$You>$$FG$$ ";

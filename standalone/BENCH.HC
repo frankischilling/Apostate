@@ -30,7 +30,8 @@ U64 ApMeasure(ElijahSess *s,I64 prefill)
   return h;
 }
 
-U0 ApBench(I64 workers=0,Bool detail=FALSE)
+U0 ApBench(I64 workers=0,Bool detail=FALSE,U8 *weights="elijah_sft_2048.bin",
+           U8 *bpe="elijah_bpe.bin",U64 expected=0x9BA5E0CB0028ADC6)
 {
   I64 heap=TaskMemUsed,t0=GetTSC;
   U64 a,b;
@@ -39,10 +40,9 @@ U0 ApBench(I64 workers=0,Bool detail=FALSE)
   BpeTok *tok=CAlloc(sizeof(BpeTok));
   I64 i;
   Bool old=g_use_god_bits;
-  if (!ApBpe("elijah_bpe.bin") ||
-      ApId("elijah_sft_2048.bin",12077624)!=0x9BA5E0CB0028ADC6 ||
-      BpeLoad(tok,"elijah_bpe.bin")<0 || ElijahLoad(&m,"elijah_sft_2048.bin")<0) {
-    "Check the original Elijah files.\n";
+  if (!expected || !ApBpe(bpe) || ApId(weights,12077624)!=expected ||
+      BpeLoad(tok,bpe)<0 || ElijahLoad(&m,weights)<0) {
+    "Check the model and tokenizer before benchmarking.\n";
     BpeFree(tok); Free(tok);
     return;
   }
