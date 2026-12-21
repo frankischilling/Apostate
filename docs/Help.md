@@ -128,6 +128,15 @@ music and a camera together.
 
 ## Physical W541
 
+The [guide replies](evidence/W541/Guide/GUIDES.DD) at
+`42bcab4f07c1635e160ae888f8494b399aeed6da` passed on the W541 with eight
+CPUs available, SSE2, Q8 KV and kernel FNV64 `C90195EE2EEC2DB5`. The
+model and BPE matched VMware. All 64 test inputs matched before boot and
+after the return to Linux. The host checked all 15 replies, 12 links and
+three excerpts against the installed files. The compressed mouse guide
+matched the VMware copy byte for byte, so its verified text could be
+reused for the physical link check.
+
 The [hardware replay](Replay.md#physical-thinkpad-w541) found 309 files
 and 1,355 declarations. It skipped 23 files. We checked all 14 replies
 and 11 links against the laptop's own files. The drive and line numbers

@@ -92,6 +92,33 @@ an editor and type while Apostate answers. Record where input, audio or
 video paused and whether it recovered. Keep that observation with the
 hardware results.
 
-The VMware guest lacks the W541's camera and audio devices. Repeat the
-conversation checks and the desktop test on the W541 before reporting
-physical responsiveness.
+The VMware guest lacks the W541's camera and audio devices. The live
+hardware check below used the laptop's built-in devices.
+
+## Typing, music and video
+
+During the [guide test on the W541](Help.md#physical-w541), the user
+opened Apostate, the bordered webcam viewer and a song. They reported
+smooth sound and video while Apostate ran. The saved hardware report
+covers the guide check. We did not collect a typing measurement or a
+chat transcript during the media check.
+
+For the next run, leave the song and viewer open. In a fresh standalone
+test folder with a [bound model pair](Models.md), add `tests/DESKTOP.HC`
+and enter one command at the HolyC prompt.
+
+```c
+ExeFile("DESKTOP.HC");
+```
+
+Type `abc` and press Enter when asked. This runs 48 story prompts in
+another chat task and saves `DESKTOP.DD` after the workers stop. There
+is no need to enter the individual prompts or save the transcript by
+hand. Watch the picture and listen to the song. The typing interval
+includes the time you spend reading and responding. The script reports
+whether chat was still open when you pressed Enter.
+
+The [VMware rehearsal](evidence/VMware/Guide/DESKTOP.LOG) used synthetic
+`abc` input with the original model and four CPUs. It saved all 48
+prompts, 22,911 generated tokens and a clean quit. We have not run the
+shorter procedure on physical hardware yet.
