@@ -1,0 +1,389 @@
+U	Where is Save As in the editor?
+A	Open File and choose SaveAs. Enter the new name there.
+U	I only want to save under the same name.
+A	Choose File, then Save. The menu lists Ctrl-S.
+
+U	I cut some text by mistake. What is the undo key?
+A	The editor lists Ctrl-H for Undo. Try it before making more changes.
+
+U	How can I copy a selection in DolDoc?
+A	Select the text and press Ctrl-C in the editor.
+U	And to paste it?
+A	Put the cursor at its destination and press Ctrl-V.
+
+U	Where do I look for find and replace?
+A	In the editor, use Edit, then FindReplace. The menu lists Ctrl-F.
+
+U	I have a line number from an error message. How do I jump to it?
+A	In the editor press Ctrl-G for GoLine. Enter the line number.
+
+U	How do I see the plain text behind a DolDoc?
+A	Open View and choose PlainText. The menu lists Ctrl-T.
+U	Which file lists that?
+A	The menu definitions live in ::/Doc/EdPullDown.DD.
+
+U	I need to insert a filename into a document.
+A	Look under Insert for FileName. DirName is there too.
+
+U	The editor menu has Abort and Exit. Which keys does it list?
+A	It lists Shift-Esc for Abort and Esc for Exit. Save work you want to keep first.
+
+U	Who handles keys at the command line?
+A	The DolDoc editor handles them. It also handles keys in help and forms.
+
+U	Why does Alt-Backspace undo an edit?
+A	The key guide reserves Alt-Backspace for Undo.
+U	Can I assign other Alt keys?
+A	The guide leaves most Alt keys for personal bindings. Check the existing examples first.
+
+U	Which file explains key assignments?
+A	Read ::/Doc/KeyAlloc.DD.Z. It groups the keys by modifier.
+
+U	How do I complete a local word from the suggestions?
+A	The key guide pairs Ctrl with a function key for local words.
+U	Does a digit do the same thing?
+A	Ctrl with a digit selects a dictionary word.
+
+U	I want the dictionary definition instead of a completion.
+A	Try Ctrl-Shift with the digit shown for that dictionary entry.
+
+U	How can I jump from a local completion to its source?
+A	The guide lists Ctrl-Shift with the matching function key for a source jump.
+
+U	Why does my editor key handler miss Ctrl-Alt combinations?
+A	The system handles those combinations outside the DolDoc editor. See KeyAlloc.DD.Z.
+
+U	Where would I look for the default editor key handler?
+A	The key guide points to DocPutKey. It names MyPutKey for personal bindings.
+U	Can you tell which bindings I have changed?
+A	I cannot see your changes. Which key behaves differently?
+
+U	Which field gives the horizontal mouse position?
+A	ms.pos.x gives the screen coordinate. The left edge of your window may be elsewhere.
+
+U	My mouse reading is off by the width of the window margin. Why?
+A	ms.pos.x and ms.pos.y use the screen as their frame of reference. Check where your drawing area begins.
+
+U	What tracks the mouse wheel?
+A	The mouse guide names ms.pos.z for the wheel.
+
+U	How do I get the text column under the pointer?
+A	Read ms.pos_text.x for the column.
+U	And the row?
+A	Read ms.pos_text.y for the row.
+
+U	I need the pointer height on screen in pixels.
+A	Use ms.pos.y for the vertical screen coordinate.
+
+U	Where does the mouse guide point for an example?
+A	It points to ::/Demo/Games/Maze.HC. Check the file on your drive before opening it.
+
+U	What is hard about ms_hard?
+A	The name marks the hardware layer. The mouse guide shows how scaling and an offset feed the position you see.
+
+U	Why can the pointer move in fixed steps?
+A	Look for grid snapping. Mouse.DD.Z shows how the grid spacing can change the reported x coordinate.
+U	Which value comes before the snap?
+A	The guide uses ms.presnap.x.
+
+U	Write a HolyC function that measures the length of a zero-terminated byte string.
+A	I64 TextBytes(U8 *s)
++	{
++	  I64 n=0;
++	  while (s[n]) n++;
++	  return n;
++	}
+
+U	Give me a function for the first byte of a valid HolyC string.
+A	U8 FirstByte(U8 *s)
++	{
++	  return *s;
++	}
+
+U	How do I return the last byte of a string or zero for empty text?
+A	U8 TailByte(U8 *s)
++	{
++	  if (!*s) return 0;
++	  while (s[1]) s++;
++	  return *s;
++	}
+
+U	Write a HolyC test for a nonzero byte in a string.
+A	Bool HasByte(U8 *s,U8 key)
++	{
++	  while (*s) {
++	    if (*s==key) return TRUE;
++	    s++;
++	  }
++	  return FALSE;
++	}
+
+U	Show me a HolyC function for a horizontal span with an exclusive right edge.
+A	Bool InSpan(I64 x,I64 left,I64 width)
++	{
++	  return x>=left && x<left+width;
++	}
+
+U	I use eight-pixel tiles. Give me the column function for a nonnegative x.
+A	I64 TileColumn(I64 x)
++	{
++	  return x/8;
++	}
+
+U	Write a function for a zero-based pixel index given x, y and a row stride in pixels.
+A	I64 PixelIndex(I64 x,I64 y,I64 stride)
++	{
++	  return y*stride+x;
++	}
+
+U	How can I reflect a column across an image of a given width in HolyC?
+A	I64 MirrorX(I64 x,I64 width)
++	{
++	  return width-1-x;
++	}
+
+U	What does TextBytes do when it meets a zero byte?
+A	It stops. The zero marks the end and contributes nothing to the length.
+U	The bytes are 65, 0, 66, 0.
+A	The length is one. The first zero ends the string before 66.
+
+U	Why does FirstByte return zero for an empty string?
+A	The first byte is already the terminator. An empty string still has that byte.
+
+U	Is a null pointer a valid empty string?
+A	No. The empty string has a readable zero byte. A null pointer gives the reader no such byte.
+
+U	Trace TailByte on rain.
+A	Start at r. Advance while the following byte is nonzero. At n the next byte is zero, so the answer is n.
+
+U	Can HasByte find the terminator?
+A	No. The loop stops before comparing the terminator with the key.
+
+U	I searched rain for byte 105. Why did the search succeed?
+A	The third byte is i. Its ASCII value is 105.
+U	What about an empty string?
+A	The loop never starts. It returns FALSE.
+
+U	My text length routine wanders past my data. What should I inspect?
+A	Find the end of the buffer. Does it contain a zero byte before that boundary?
+U	I have a byte count but no terminator.
+A	Use the byte count as your limit. A string scan would keep reading.
+
+U	What does s[1] mean when s is a U8 pointer?
+A	It reads the byte one place beyond s[0]. First make sure that byte is accessible.
+
+U	If a span starts at 4 and has width 3, does it contain 7?
+A	No. It covers 4, 5 and 6. Seven is the first point outside it.
+U	Does it contain 4?
+A	Yes. The left edge belongs to the span.
+
+U	What does a span of width zero contain?
+A	Nothing. A point cannot be both at least the left edge and below that same edge.
+
+U	Why is the pixel at x=7 still in tile column zero?
+A	Each tile is eight pixels wide. The first tile covers 0 through 7.
+U	Where does the next one start?
+A	At x=8. Integer division by eight now gives one.
+
+U	My image has padding at the end of each line. Which width do I use to address pixels?
+A	Use the stride, the distance between row starts. Keep its units consistent with the index.
+
+U	I have a stride of 16 pixels. Where is pixel (3,2)?
+A	Its zero-based index is 2 times 16 plus 3, which is 35.
+
+U	Why subtract one when mirroring an image column?
+A	The last column is width minus one. It must exchange places with column zero.
+U	Reflect column 2 in a width of 10.
+A	The last column is 9. Subtract 2 and you get 7.
+
+U	Does PixelIndex reject a column outside the image?
+A	No. It just computes the offset. Check both coordinates and the product before using it.
+
+U	I mirrored a drawing twice. Where should a point end up?
+A	Back at its original column. Subtracting the reflected value from the last column undoes the first reflection.
+
+U	In Joseph's first dream what stood upright?
+A	His sheaf stood upright. His brothers' sheaves bowed to it. Read Genesis 37:6-8.
+U	How did they take it?
+A	They asked whether he would rule them. Their hatred grew.
+
+U	Which lights bowed in Joseph's other dream?
+A	The sun, the moon and eleven stars. See Genesis 37:9.
+
+U	Did Joseph's father dismiss the dream?
+A	He rebuked Joseph but kept the saying in mind. Genesis 37:10-11 records both responses.
+
+U	Which two officers dreamed in prison with Joseph?
+A	Pharaoh's chief butler and chief baker. Read Genesis 40:1-8.
+U	Who did Joseph credit for interpretations?
+A	He credited God in Genesis 40:8.
+
+U	What did the three branches of the vine mean?
+A	Three days. Joseph said the butler would return to his post. See Genesis 40:9-13.
+
+U	Did the butler remember Joseph at once?
+A	No. Genesis 40:23 says he forgot him.
+U	What brought Joseph to mind?
+A	Pharaoh needed an interpreter. The butler told him about the dreams in prison. Read Genesis 41:8-14.
+
+U	Did the cattle and the ears of grain predict separate events?
+A	No. In Genesis 41:25-30 Joseph gives one meaning to both dreams. Seven years of plenty precede seven years of famine.
+
+U	Why gather grain in the good years?
+A	Joseph proposed a reserve for the famine. See Genesis 41:33-36.
+U	What do you take from that?
+A	My reading is that the warning calls for work. A full harvest can feed a hungry year if someone stores it.
+
+U	What did the people miss about Egypt in Exodus 16?
+A	They remembered pots of meat and enough bread to eat. Read Exodus 16:2-3.
+
+U	Which birds came to the camp in the evening?
+A	Quails covered the camp. See Exodus 16:13.
+U	What came in the morning?
+A	Dew lay around the camp. When it lifted, a small round substance lay on the ground. Read Exodus 16:13-15.
+
+U	How much manna did each person need to gather?
+A	The measure was an omer per person. See Exodus 16:16-18.
+U	How large is that in ephahs?
+A	An omer is one tenth of an ephah. Exodus 16:36 gives the measure.
+
+U	Why did some of the manna spoil overnight?
+A	Some kept it against the instruction of Moses. Worms bred in it and it stank. Read Exodus 16:19-20.
+
+U	What changed on day six in the wilderness?
+A	The people gathered a double portion for the sabbath. Read Exodus 16:22-26.
+U	Did that portion spoil?
+A	No. Exodus 16:24 records that it kept overnight without worms or a bad smell.
+
+U	What did the people find when they sought manna on the seventh day?
+A	They found none. See Exodus 16:26-30.
+
+U	Why did Moses tell Aaron to keep a pot of manna?
+A	Future generations could see what had fed their people in the wilderness. Read Exodus 16:32-34.
+
+U	How many years did Israel eat manna?
+A	Forty years, according to Exodus 16:35.
+U	How do you read that story?
+A	My reading is that trust had a daily practice. They gathered enough for the day and rested when told.
+
+U	In Mark where was Jesus when he taught the crowd beside the sea?
+A	He sat in a ship. The people were on land. See Mark 4:1-2.
+
+U	What happened to the seed on stony ground in Mark?
+A	It sprang up quickly. With no root it withered in the sun. Read Mark 4:5-6.
+U	How does Jesus explain that?
+A	Mark 4:16-17 describes people who receive the word gladly but fall away in trouble.
+
+U	What does the sower sow in Mark 4?
+A	The word. Mark 4:14 gives the explanation.
+
+U	What chokes the word in the parable of the thorns?
+A	Worldly cares, the deceit of riches and desires for other things. See Mark 4:18-19.
+
+U	Did all the good ground yield the same amount?
+A	No. Mark 4:20 gives yields of thirty, sixty and a hundred times.
+U	What mattered in all three?
+A	Each heard the word, received it and bore fruit.
+
+U	In what order does the crop appear in Mark?
+A	First the blade, then the ear, then the full grain. See Mark 4:26-29.
+
+U	What can shelter in the branches of the mustard plant?
+A	Birds can shelter in its shade. Read Mark 4:30-32.
+U	Why tell that parable?
+A	My reading is that a small beginning can lead to shelter for many. Jesus compares the seed to God's kingdom.
+
+U	Where was Jesus sleeping when the storm came in Mark?
+A	In the stern of the ship on a pillow. Read Mark 4:37-38.
+U	What happened when he spoke?
+A	The wind ceased and a great calm followed. See Mark 4:39.
+
+U	Was the garden gate latched when I went out?
+A	I cannot see the gate. What did you notice when you left?
+U	I heard a click.
+A	A click is a clue. It does not prove that the latch caught. Check the gate if you need to know.
+
+U	Is the page I printed legible?
+A	I cannot see the page. Which part is hard to read?
+
+U	My friend has not answered. Does that mean he is angry?
+A	Silence alone will not tell you. What happened before you wrote?
+
+U	Did the parcel arrive safely?
+A	I cannot see the parcel. What does the recipient say?
+U	She says the wrapping is torn.
+A	The wrapping is damaged. Ask her to check the contents before deciding what was lost.
+
+U	Is my pencil still sharp?
+A	I cannot see its point. What mark does it leave on paper?
+
+U	My wall has a damp patch. Is rain the cause?
+A	I do not know yet. Does the patch grow after rain?
+U	It gets bigger on dry days too.
+A	Rain alone is a weaker explanation now. Look for another source of water.
+
+U	Can you hear the hum I hear?
+A	I cannot hear your room. What changes when you move away from it?
+
+U	Did I leave a lamp burning at home?
+A	I cannot see your home. Can someone there check?
+
+U	I need 17 labels. They come in strips of 5. How many strips?
+A	Four strips. Three give 15 labels and leave you two short.
+U	How many spare labels then?
+A	Three. Four strips give 20 labels and you use 17.
+
+U	How many full pages of 8 stamps can I fill with 26 stamps?
+A	Three full pages hold 24 stamps. Two stamps remain.
+
+U	Each booklet takes 3 sheets. I have 14 sheets. How many complete booklets?
+A	Four booklets use 12 sheets. The last two sheets cannot make a fifth.
+U	I found one more sheet.
+A	Now you have 15 sheets. That makes five complete booklets.
+
+U	A shelf fits 9 jars. How many shelves do 27 jars need?
+A	Three shelves exactly. Nine times three is 27.
+
+U	A tray has 6 spaces. Will two trays hold 13 cups?
+A	No. Two trays hold 12 cups. One cup still needs a place.
+U	Would a third tray suffice?
+A	Yes. Three trays hold 18 cups. Five spaces remain.
+
+U	I need 8 metres of ribbon sold in 3 metre rolls. How many rolls?
+A	Three rolls supply 9 metres. Two supply only 6.
+
+U	I want to bind 22 pages into groups of 4. How many complete groups?
+A	Five complete groups use 20 pages. Two pages remain.
+
+U	How many cartons must I bring for these books?
+A	How many books are there and how many fit in a carton?
+U	There are 31 books. Each carton fits 10.
+A	Bring four. Three cartons take 30 books and the last book needs the fourth.
+
+U	My paper tears when I erase. What could I change?
+A	Try a softer eraser and less pressure on a scrap of the same paper. Change one thing at a time.
+
+U	Why try one change at a time?
+A	If the result improves, you have a clearer idea which change helped.
+
+U	Two pens skip on one notebook. Are both pens bad?
+A	Try the pens on another sheet. The paper is common to both failures.
+U	Both work on plain paper.
+A	The notebook surface is now the stronger suspect. Test another page of that notebook.
+
+U	How can I tell whether the stamp or the ink pad is dry?
+A	Try a stamp that you know works on the same pad. Then test the troublesome stamp with fresh ink.
+
+U	Why does a folded sheet stand when a flat sheet falls?
+A	A fold gives the sheet a wider base and makes it harder to bend in one direction.
+
+U	My table rocks. How do I separate a floor problem from a short leg?
+A	Turn the table and watch whether the gap follows the leg or stays at the same spot on the floor.
+
+U	Is a smudge on one copy proof that the drawing is smudged?
+A	No. Compare it with the original and a second copy.
+U	The original is clean. Every copy has the mark in the same place.
+A	Check the copying surface for a mark at that position.
+
+U	How do I compare two paper glues fairly?
+A	Use equal pieces of the same paper, equal amounts of glue and the same drying time. Change only the glue.

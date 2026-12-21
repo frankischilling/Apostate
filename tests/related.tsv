@@ -1,0 +1,17 @@
+skill	question	follow_up	criterion
+os	Which shortcut does the editor list for GoLine?	And for Undo?	Check both actions against the installed editor menu.
+os	How do I get the mouse column in text cells?	What about its row in text cells?	Give the exact expressions from the mouse guide in order.
+os	Where do I look up the wheel field in the mouse guide?	-	Give the field name and the correct guide or a working link to the guide.
+os	Which editor menu contains PlainText?	-	Give the menu in EdPullDown.DD.
+holyc	Walk through TailByte on the word hill.	And on empty text?	Give the last byte and explain when the pointer stops. Handle empty input.
+holyc	Which eight-pixel tile contains column 31 if counting from zero?	And column 32?	Use the same tile rule at and before the boundary.
+holyc	What is the mirror column for x=6 at width 12?	-	Apply the zero-based rule and show the subtraction.
+holyc	What does a zero byte in the middle of a HolyC string mean?	-	Explain what a string scan sees after the zero.
+kjv	Please quote Mark 4:14.	Please read the next verse too.	Verify both exact quotations and references.
+kjv	What was the name of the food kept in a pot for later generations?	Who was told to put it there?	Check the answer and source in Exodus 16.
+kjv	Read Genesis 41:99.	-	Reject the bad verse without quotation.
+kjv	Quote Exodus 16:36.	What does the measure have to do with gathering food?	Check the quotation and explain its use in the chapter with a reference.
+general	Can you tell if my kitchen window is shut?	I heard a click as I walked away.	Identify the missing evidence, suggest a way to check and avoid treating a sound as proof.
+general	Tape is sold in rolls of 6 metres. I need 19 metres. How many rolls?	How much will be left over?	Round up to complete rolls and keep the units on the second turn.
+general	Why test one change before making a second change?	-	Explain how to tell which change affected the result.
+general	I have two markers that skip on the same page. How could I test whether the page is the problem?	-	Propose a comparison that varies only the paper.

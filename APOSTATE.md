@@ -23,7 +23,9 @@ To use weights from a new training run, prepare the pair with
 [`BindModel` in HolyC](docs/Models.md#prepare-a-pair-inside-unholyos).
 Keep the candidate files in their own standalone folder. Start that copy
 with `OPEN.HC` and check the checkpoint ID in the banner. A candidate
-starts with up to four CPUs.
+starts with up to four CPUs. To try training on 192 conversations,
+follow the [extended lesson guide](docs/Wide.md). It includes the
+commands to save and resume halfway through.
 
 ## Leave CPUs free
 

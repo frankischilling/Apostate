@@ -189,9 +189,11 @@ static std::string words(const std::string &s)
 }
 
 static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
-                                   std::vector<std::vector<int>> *sequences=nullptr)
+                                   std::vector<std::vector<int>> *sequences=nullptr,bool wide=false)
 {
   const auto data=read(path),all=" "+words(data)+" ",listings=read("learn/CHECKS.HC");
+  const auto more=wide?read("learn/MORE.HC"):Bytes{};
+  const size_t count=wide?192:96;
   std::string line,skill,question,follow;
   auto exclude=[&](const fs::path &source,std::uint64_t id) {
     std::istringstream tests(read(source,id));
@@ -213,7 +215,15 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
   exclude("tests/heldout.tsv",0xbb7820ae9edca4bfULL);
   exclude("tests/transfer.tsv",0xbb99e8c37e06de43ULL);
   exclude("tests/novel.tsv",0x94a42579899ae0b7ULL);
-  std::istringstream families(read("learn/FAMILIES.TSV"));
+  exclude("tests/related.tsv",0x12b73c16aab86e97ULL);
+  auto map=read("learn/FAMILIES.TSV");
+  if (wide) {
+    const auto extra=read("learn/MOREMAP.TSV");
+    check(map.ends_with('\n') && extra.starts_with(map.substr(0,map.find('\n')+1)),
+          "Missing family header or newline");
+    map+=extra.substr(extra.find('\n')+1);
+  }
+  std::istringstream families(map);
   std::map<std::string,std::string> split;
   std::vector<std::string> domain;
   const std::array<std::string,4> skills{"os","holyc","kjv","general"};
@@ -227,14 +237,14 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
           !source.empty() && terms=="Apostate","Incomplete source or terms");
     check(split.emplace(topic,group).second,"Repeated problem family");
     if (group=="train") {
-      check(first==domain.size()+1 && last>=first && last<=96,"Bad training partition");
+      check(first==domain.size()+1 && last>=first && last<=count,"Bad training partition");
       for (size_t i=first;i<=last;i++) {
-        check(skill==skills[(i-1)/24],"Unexpected skill");
+        check(skill==skills[((i-1)/24)%skills.size()],"Unexpected skill");
         domain.push_back(skill);
       }
     } else check(group=="test" || group=="exclude","Unknown partition");
   }
-  check(domain.size()==96,"Incomplete training map");
+  check(domain.size()==count,"Incomplete training map");
   std::istringstream rows(data);
   std::map<std::string,size_t> seen;
   std::vector<size_t> lengths;
@@ -264,6 +274,10 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
       check(listings.find(messages[1]+"\n")!=listings.npos,"Untested HolyC listing");
       ++code;
     }
+    if (lengths.size()>=120 && lengths.size()<128) {
+      check(more.find(messages[1]+"\n")!=more.npos,"Untested additional listing");
+      ++code;
+    }
     check(n<=512,"Example exceeds the new limit");
     lengths.push_back(n);
     turns+=messages.size()/2;
@@ -284,11 +298,15 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
     }
   }
   if (!messages.empty()) close();
-  check(lengths.size()==96 && turns==128 && code==12,"Different instruction set");
+  check(lengths.size()==count && turns==(wide?259u:128u) && code==(wide?20u:12u),
+        "Different instruction set");
+  if (wide)
+    check(data==read("learn/TRAIN.TSV",0x969898779514ad4fULL)+"\n"+
+                read("learn/MORE.TSV",0x0963e6e4c1ea1256ULL),"Different combined file");
   std::cout<<lengths.size()<<" conversations, "<<turns<<" turns, "<<multi<<" multi-turn, "
            <<code<<" listings, "<<over<<" over 128 tokens, longest "
            <<*std::max_element(lengths.begin(),lengths.end())<<", "<<targets<<" targets in one pass\n";
-  for (int steps:{1,96})
+  for (int steps:{1,96,192})
     std::cout<<steps<<" updates on 15 CPUs: "<<sampled(lengths,steps,15,15)<<" targets\n";
   return lengths;
 }
@@ -296,12 +314,13 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
 
 // Rebuild the training IDs independently. Validate every next-token
 // target and recompute the guest's answer counts from its decisions.
-static void recall(const Bpe &bpe,const fs::path &path)
+static void recall(const Bpe &bpe,const fs::path &path,bool wide)
 {
   std::vector<std::vector<int>> seq;
-  lessons(bpe,"learn/TRAIN.TSV",&seq);
+  lessons(bpe,wide?path/"WIDE.TSV":fs::path("learn/TRAIN.TSV"),&seq,wide);
   const auto raw=read(path/"RECALL.BIN"),log=read(path/"RECALL.DD");
-  check(raw.size()==6989*32 && log.find("Verified RECALL.BIN.")!=log.npos,
+  check(raw.size()==(wide?14949:6989)*32 && log.find("Verified RECALL.BIN.")!=log.npos &&
+        log.find(wide?"training data 43F4B809459FC0D4.":"training data 969898779514AD4F.")!=log.npos,
         "Incomplete recall test");
   struct Counts {
     int hits=0,first=0,exact=0,bad=0;
@@ -335,7 +354,7 @@ static void recall(const Bpe &bpe,const fs::path &path)
       offset+=32;
     }
   }
-  check(replies==128 && offset==raw.size(),"Wrong reply count or trailing bytes");
+  check(replies==(wide?259:128) && offset==raw.size(),"Wrong reply count or trailing bytes");
   int index=0;
   for (const auto &s:score) {
     std::ostringstream row;
@@ -348,14 +367,15 @@ static void recall(const Bpe &bpe,const fs::path &path)
 
 // Check the saved schedule and replay each worker's sample draws.
 static void verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
-                      const Bytes &prefix,int completed,int steps,int batch,int cores)
+                      const Bytes &prefix,int completed,int steps,int batch,int cores,
+                      std::uint64_t dataset=0x969898779514ad4fULL)
 {
   const auto s=read(dir/(prefix+".RST"));
   auto u=[&](size_t word) { return field<std::uint64_t>(s,8*word); };
   check(s.size()==280 && u(0)==0x01325446535041ULL &&
         u(34)==fnv64(s.substr(0,272)),"Invalid restart record");
   check(u(1)==0x7092892d3fe18bb6ULL && u(2)==0x438c6d9da6454555ULL &&
-        u(3)==0x969898779514ad4fULL,"Unexpected training inputs");
+        u(3)==dataset,"Unexpected training inputs");
   check(u(4)==std::uint64_t(steps) && u(5)==std::uint64_t(batch) && u(6)==std::uint64_t(cores) &&
         u(7)==std::uint64_t(std::max(10,steps/10)) && u(8)==5,
         "Different schedule or worker assignment");
@@ -444,20 +464,31 @@ static void manifest(const char *path,const Bytes &model,const Bytes &bpe,bool f
 
 int main(int argc,char **argv)
 try {
+  const bool wide=(argc==3 || argc==4) && std::string(argv[1])=="--wide";
   const bool device=argc==3 && std::string(argv[1])=="--device";
   const bool extended=argc==3 && std::string(argv[1])=="--extended";
-  const bool answers=argc==3 && std::string(argv[1])=="--recall";
+  const bool more=argc==3 && std::string(argv[1])=="--recall-wide";
+  const bool answers=more || (argc==3 && std::string(argv[1])=="--recall");
   const bool resume=argc==4 && std::string(argv[1])=="--resume";
   const bool measure=argc==4 && std::string(argv[1])=="--tokens";
   const bool training=argc==3 && std::string(argv[1])=="--lessons";
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || wide || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --device directory | --extended directory | --recall directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (wide) {
+    const auto lengths=lessons(bpe,argv[2],nullptr,true);
+    if (argc==4) {
+      const auto id=fnv64(read(argv[2]));
+      verifyRun(lengths,argv[3],"MID",96,192,15,15,id);
+      verifyRun(lengths,argv[3],"WIDE",192,192,15,15,id);
+    }
+    return 0;
+  }
   if (device) {
     const auto lengths=lessons(bpe,"learn/TRAIN.TSV");
     verifyRun(lengths,argv[2],"ONE",1,2,4,4);
@@ -471,7 +502,7 @@ try {
     return 0;
   }
   if (answers) {
-    recall(bpe,argv[2]);
+    recall(bpe,argv[2],more);
     return 0;
   }
   if (resume) {

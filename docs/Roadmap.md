@@ -39,6 +39,8 @@ when both machines use the same files.
    data plus lookup at 1,509,696 parameters. The [first instruction
    run](Seed.md) tied Elijah on the original questions. The [longer
    run](Duration.md) improved recall but still tied on all three sets.
+   The [expanded set](Wide.md) doubles the conversations. Score the 25
+   questions about these topics separately from the original 75.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.
    Measure cold load, first token, sustained speed, peak RAM, disk size and
    Escape latency at short and long contexts. Vary worker counts. Check typing,
