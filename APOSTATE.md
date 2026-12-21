@@ -1,0 +1,143 @@
+# Apostate for UnholyOS
+
+This standalone build runs veriepicc's original Elijah 1.5M locally. It
+streams answers and keeps the current conversation in memory. Its replies
+are still unreliable. Check commands and Bible quotations yourself.
+
+## Start chat
+
+At the Home prompt, enter
+
+```c
+ExeFile("C:/Apostate/RUN.HC");
+```
+
+Use the drive and folder where you put the files. A second task opens.
+Type your question at `You>`. Hold Esc during a reply to stop generation.
+Use `/reset` to forget the conversation, `/help` for controls and `/quit` to
+return to HolyC. The app prints answers as text. It never runs the code it
+generates.
+
+## Prepare a standalone copy
+
+Use a fresh folder on a writable FAT32 volume. Put these files side by side.
+The relative includes depend on that layout.
+
+```text
+src/holyllama.HC
+src/core/*
+src/inference/*
+src/x86/*
+src/ui/*
+standalone/*.HC
+train/*.HC
+weights/*
+data/*
+LICENSE
+```
+
+For VMware, attach a separate data disk. The following commands run from
+the checkout in Linux or WSL with mtools and util-linux installed. Pick a
+new filename. Keep the VM off while writing the image.
+
+```sh
+test ! -e App-flat.vmdk &&
+truncate -s 384M App-flat.vmdk &&
+echo '2048,,0c,*' | sfdisk -q App-flat.vmdk &&
+mformat -i App-flat.vmdk@@1M -F -c 8 -v APOSTATE :: &&
+mmd -i App-flat.vmdk@@1M ::/Apostate &&
+mcopy -i App-flat.vmdk@@1M src/holyllama.HC src/core/* src/inference/* \
+  src/x86/* src/ui/* standalone/*.HC train/*.HC weights/* data/* LICENSE ::/Apostate/
+```
+
+Save the following descriptor as `App.vmdk` next to that flat image. Attach
+the descriptor as IDE 1:0 on a disposable, hard-drive booted guest. That
+slot must be free.
+
+```text
+# Disk DescriptorFile
+version=1
+CID=fffffffe
+parentCID=ffffffff
+createType="monolithicFlat"
+RW 786432 FLAT "App-flat.vmdk" 0
+ddb.adapterType = "ide"
+ddb.geometry.cylinders = "780"
+ddb.geometry.heads = "16"
+ddb.geometry.sectors = "63"
+```
+
+On the tested D: boot guest, E: was free. Mount the second controller's
+master once in that setup. Skip this step on the ThinkPad.
+
+```c
+ATAMount('E',BDT_ATA,0x170,0x374,0);
+Cd("E:/Apostate");
+ExeFile("RUN.HC");
+```
+
+To edit the application, work on a separate copy. From its directory
+enter `Ed("AP.HC");`. Save your changes and start `RUN.HC` again so a fresh
+task compiles them. Leave the originals in `src/`, `train/`, `data/` and
+`weights/` intact for comparisons.
+
+## Run the same tests on both machines
+
+Use a fresh terminal. On the W541, enter each line after the previous
+command finishes. Substitute `E:/Apostate` for the VMware setup above.
+
+```c
+Cd("C:/Apostate");
+ExeFile("TEST.HC");
+ExeFile("TRIAL.HC");
+ExeFile("RUN.HC");
+```
+
+1. `TEST.HC` maximizes and clears the test terminal, disables autocomplete
+   there and saves the scripted chat and benchmark to `RESULT.DD`. It runs
+   the shipped model. Check that context rises on the second prompt and
+   returns to zero after reset.
+2. `TRIAL.HC` trains the tokenizer, compares it to the shipped one, trains
+   one step at 128 tokens, reloads for a step at 2,048 and reloads again
+   for one SFT step. It opens the resulting checkpoint, asks a question
+   and saves `TRIAL.DD`. Allow at least 40 MiB of free disk space for
+   `TRY.BPE`, `BASE.BIN`, `LONG.BIN` and `TUNED.BIN`. Use a fresh copy to
+   repeat the trial. Preserve all four outputs and both reports.
+3. `RUN.HC` opens ordinary chat with the original weights. Test Escape,
+   another question, reset, quit and relaunch. Record what happens to
+   typing, music and the webcam during generation.
+
+For the upstream chat control, use `ExeFile("ELTEST.HC");` in a separate
+fresh terminal in the same directory. It checks the SIMD ceiling and runs
+the original benchmarks. See [the test report](docs/Baseline.md) for the
+difference between those timings and the tick counter in `TEST.HC`.
+
+## Retrain and resume
+
+Use another empty working folder with the same sources, license and
+training data. Omit the two shipped files in `weights/`. The full recipe
+writes to those names. Follow [Elijah's training instructions](TRAINING.md)
+for the exact three commands. In UnholyOS, change to the working folder
+and load the trainer with `#include "SFT.HC";`. Use 15 CPUs for stages 1
+and 3. Stage 2 requests six. Check the reported worker count. The trainer
+silently caps it to the available CPUs and batch size.
+
+After each stage, save its log and archive the output with the matching
+`elijah_bpe.bin` before starting the next command. For the third stage,
+open a fresh task and load `SFT.HC` again. Each new call resets optimizer
+state, random streams and schedule. If a run stops midway, a periodic save
+can initialize a new run. Exact continuation requires more state than
+Elijah writes. Keep the original run and any restart separate.
+
+For chat with a completed training run, open a fresh terminal in its folder.
+Use the measured FNV64 of your saved file as the third argument to
+`ApChat`. The default ID matches only the shipped model. Check the SHA-256
+and the pairing first. The trial below uses the independently verified
+VMware output.
+
+```c
+#include "AP.HC";
+ApChat("TUNED.BIN","TRY.BPE",0x500B64375E7B15F0);
+```
+
+[Roadmap](docs/Roadmap.md) · [Progress](docs/Progress.md) · [Original Elijah README](README.md) · [Unlicense](LICENSE)
