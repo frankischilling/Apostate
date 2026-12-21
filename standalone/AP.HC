@@ -33,6 +33,7 @@ Bool ApEscape()
 #include "LESSON.HC"
 #include "TIME.HC"
 #include "FACTS.HC"
+#include "ORDER.HC"
 
 // A byte model can emit terminal controls. Show them as printable text.
 U0 ApPrintByte(U8 ch)
@@ -181,6 +182,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   ApLesson lesson;
   ApPlan plan;
   ApFacts facts;
+  ApOrder order;
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
@@ -203,6 +205,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   MemSet(&lesson,0,sizeof(ApLesson));
   MemSet(&plan,0,sizeof(ApPlan));
   MemSet(&facts,0,sizeof(ApFacts));
+  MemSet(&order,0,sizeof(ApOrder));
   bible.last=bible.through=-1;
   s.m=m;
   s.tok=tok;
@@ -252,6 +255,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       MemSet(&lesson,0,sizeof(ApLesson));
       MemSet(&plan,0,sizeof(ApPlan));
       MemSet(&facts,0,sizeof(ApFacts));
+      MemSet(&order,0,sizeof(ApOrder));
       bible.last=bible.through=-1;
       "Context cleared.\n";
     } else if (!StrCmp(line,"/stats")) {
@@ -266,7 +270,13 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "Unknown command. Try /help.\n";
     } else if (*line) {
       "$PURPLE$Apostate>$FG$";
-      if (lookup && ApSchedule(&plan,line)) {
+      if (lookup && ApOrderChat(&order,line)) {
+        facts.recent=FALSE;
+        MemSet(&lesson,0,sizeof(ApLesson));
+        MemSet(&plan,0,sizeof(ApPlan));
+        bible.last=bible.through=-1;
+        ApClearHelp(&library);
+      } else if (lookup && ApSchedule(&plan,line)) {
         facts.recent=FALSE;
         MemSet(&lesson,0,sizeof(ApLesson));
         bible.last=bible.through=-1;
