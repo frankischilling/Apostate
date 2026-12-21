@@ -22,7 +22,8 @@ The [same checkpoint and tokenizer](docs/Device2.md) answered **0/75**
 questions correctly on their own on both machines. With local help,
 Twice passed **24/75 on VMware** and **22/75 on the ThinkPad W541**.
 The app missed two camera questions on the laptop because the launcher
-used different line endings. The first two sets guided development.
+used different line endings. The [fix](docs/Live.md#two-installed-launchers)
+passed in VMware and awaits a hardware rerun. The first two sets guided development.
 No model passed a general conversation question. Check commands
 against the installed source.
 

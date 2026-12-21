@@ -6,6 +6,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [launcher fix](Live.md#two-installed-launchers) at
+`240c189b568b2c480d8807040cb02a3a9877e945` passed in three disposable
+VMware guests. The two shipped versions gave the same answers. The
+edited file produced a warning on both turns. Repeat the live test
+on the W541 with the next candidate. Leave the installed launcher
+alone. Expand the instruction families before training again.
+
 The [combined driver](Device2.md) at
 `f3fb3e3920b3b457eabdd624fefade7659793614` produced all 25 outputs
 on both machines. All 71 inputs matched on the W541 after the test.
@@ -14,8 +21,7 @@ Linux. Ask before each physical reboot.
 
 Twice scored 0/75 alone on both. With local features it scored
 24/75 on VMware and 22/75 on the W541. The two lost turns exposed
-a line-ending check on `WebCam.HC`. Verify both known versions,
-reject edited launchers and keep the subject after a failed check.
+a line-ending check on `WebCam.HC`.
 The two short training saves matched byte for byte across machines.
 
 ## Training duration
@@ -204,6 +210,8 @@ contain the inputs and reports from the combined clock run.
 `AP192` and `ap192-inputs.sha256` identify the 71 verified inputs.
 `Dev192` holds the VMware results. `HW192` holds the W541 reports,
 verse export, recall decisions and both sets of training files.
+`CamChecks` holds the three launcher files. `CamLF`, `CamCR` and
+`CamEdit` hold the corresponding VMware runs.
 See [the test commands](Recall.md) before starting another run.
 
 ## Source review

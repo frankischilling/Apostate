@@ -116,7 +116,8 @@ The [live test](evidence/W541/Device2/LIVE.DD) also lost the subject
 with Elijah. The installed guide matched the earlier hardware copy.
 The declaration for `DocPhoto` was still at line 17 of `RuntimeBMP.inc`.
 We checked the CPU count and source links. We have yet to compare
-the readings with the visible desktop.
+the readings with the visible desktop. A [later VMware test](Live.md#two-installed-launchers)
+checks the fix against both versions of the launcher.
 
 All model-only replies matched VMware. The host checked all 31,102
 verses and the 50 quotations in the two reading scripts. The HolyC

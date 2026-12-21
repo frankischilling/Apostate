@@ -66,6 +66,18 @@ Bool ApMachine(ApLibrary *a,U8 *w)
   return TRUE;
 }
 
+// The two installed copies of WebCam.HC differ only in line endings.
+Bool ApViewer()
+{
+  I64 size=0;
+  U8 *text=FileRead("::/Home/WebCam.HC",&size);
+  Bool ok=FALSE;
+  if (text && size==68) ok=ApHash(text,size)==0x6640C0DB6A09978F;
+  if (text && size==70) ok=ApHash(text,size)==0xF56938336A1DC3BD;
+  Free(text);
+  return ok;
+}
+
 // Restrict searches in Home to the known launcher shipped with this build.
 Bool ApLauncher(ApLibrary *a,U8 *w)
 {
@@ -95,19 +107,21 @@ Bool ApLauncher(ApLibrary *a,U8 *w)
     p=q;
   }
   if (!matched && !follow) return FALSE;
-  if (!ApLibOpen(a) || !a->camera ||
-      ApId("::/Home/WebCam.HC",70)!=0xF56938336A1DC3BD) {
+  a->launcher=TRUE;
+  if (!ApLibOpen(a) || !a->camera || !ApViewer) {
     " I cannot verify the shipped camera launcher here.\n";
+    if (a->camera) ApLink(a->camera);
     return TRUE;
   }
   if (!follow && !StrMatch(" webcam ",w)) " Did you mean WebCam?\n";
   else " ";
   "The UnholyOS viewer starts from $$LK,\"::/Home/WebCam.HC\",A=\"FI:::/Home/WebCam.HC\"$$.\n";
-  if (ApExport("Ed"))
-    "To read the source at the HolyC prompt, type\nEd(\"::/Home/WebCam.HC\");\n";
-  "Opening the source leaves the camera off. See ";
+  if (ApExport("Ed")) {
+    "To read the source at the HolyC prompt, type\nEd(\"::/Home/WebCam.HC\");\n"
+    "Opening the source leaves the camera off. ";
+  }
+  "See ";
   ApLink(a->camera);
-  a->launcher=TRUE;
   return TRUE;
 }
 

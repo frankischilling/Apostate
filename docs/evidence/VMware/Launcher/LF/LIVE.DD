@@ -1,0 +1,74 @@
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.072s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$/sources
+$PT$$FG$$BG$Kernel FNV64 5E4F2A7A1BD5976A, 308 source files, 1361 declarations. Skipped 23 files.
+$FG,2$You>$FG$ $PT$CPU usage now
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Current desktop estimate for 4 online processors.
+CPU 00 load 99%.
+CPU 01 load 1%.
+CPU 02 load 1%.
+CPU 03 load 1%.
+The desktop limits the range to 1 through 99 percent.
+At the HolyC prompt outside chat, type
+CPURep(TRUE);
+This runs a two-second test of cycles and context switches on each CPU.
+Ask me for CPU load again for a fresh estimate.
+See the installed ThinkPad guide. $LK,"ThinkPad.DD",A="FI:D:/Doc/ThinkPad.DD"$
+$FG,2$You>$FG$ $PT$Refresh it
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Current desktop estimate for 4 online processors.
+CPU 00 load 99%.
+CPU 01 load 1%.
+CPU 02 load 1%.
+CPU 03 load 1%.
+The desktop limits the range to 1 through 99 percent.
+At the HolyC prompt outside chat, type
+CPURep(TRUE);
+This runs a two-second test of cycles and context switches on each CPU.
+Ask me for CPU load again for a fresh estimate.
+See the installed ThinkPad guide. $LK,"ThinkPad.DD",A="FI:D:/Doc/ThinkPad.DD"$
+$FG,2$You>$FG$ $PT$How many cores are online?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ There are 4 online processors. At the HolyC prompt, type
+mp_cnt;
+See the installed ThinkPad guide. $LK,"ThinkPad.DD",A="FI:D:/Doc/ThinkPad.DD"$
+$FG,2$You>$FG$ $PT$Where do I enter it?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ There are 4 online processors. At the HolyC prompt, type
+mp_cnt;
+See the installed ThinkPad guide. $LK,"ThinkPad.DD",A="FI:D:/Doc/ThinkPad.DD"$
+$FG,2$You>$FG$ $PT$Which command tests the CPUs?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ At the HolyC prompt outside chat, type
+CPURep(TRUE);
+This runs a two-second test of cycles and context switches on each CPU.
+Ask me for CPU load again for a fresh estimate.
+See the installed ThinkPad guide. $LK,"ThinkPad.DD",A="FI:D:/Doc/ThinkPad.DD"$
+$FG,2$You>$FG$ $PT$Where is the webacm launcher?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Did you mean WebCam?
+The UnholyOS viewer starts from $LK,"::/Home/WebCam.HC",A="FI:::/Home/WebCam.HC"$.
+To read the source at the HolyC prompt, type
+Ed("::/Home/WebCam.HC");
+Opening the source leaves the camera off. See $LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$How can I edit it?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ The UnholyOS viewer starts from $LK,"::/Home/WebCam.HC",A="FI:::/Home/WebCam.HC"$.
+To read the source at the HolyC prompt, type
+Ed("::/Home/WebCam.HC");
+Opening the source leaves the camera off. See $LK,"WebCam.DD",A="FI:D:/Doc/WebCam.DD"$
+$FG,2$You>$FG$ $PT$Find DocPhto
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Did you mean DocPhoto? Its declaration is here.
+$LK,"RuntimeBMP.inc line 17",A="FL:D:/Compiler/RuntimeBMP.inc,17"$
+$FG,2$You>$FG$ $PT$What did I open last week?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot see a history of what you did. What do you remember about it?
+$FG,2$You>$FG$ $PT$It fails to run.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which file or program failed, and what was the first error?
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Refresh it
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ What should I refresh?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

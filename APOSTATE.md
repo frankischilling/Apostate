@@ -42,7 +42,9 @@ and other local context. Use `/reset` to clear those too.
 Try `/sources` to see which kernel and files the reader found. Ask
 `Where is WebCamWindow?` or `How do I open Booth.BMP?`. Select a link
 to inspect the installed source. [The source guide](docs/Help.md)
-covers spelling suggestions, limits and the VMware checks.
+covers spelling suggestions and limits. If the viewer file differs from
+both [known launchers](docs/Live.md#two-installed-launchers), chat warns
+you and links to the installed guide when available.
 
 Try `CPU usage now` and then `Refresh it` for per-processor readings.
 `How many cores are online?` gives the logical processor count. Read

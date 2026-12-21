@@ -1,4 +1,4 @@
-# Live help on VMware
+# Live help in UnholyOS
 
 [The next run](Passages.md) checks the same two sets after changes to
 Bible search and follow-ups.
@@ -81,6 +81,38 @@ reported 3,343,793,290 Hz in the same session. Discard this timing
 comparison. Both sets of 50-token fingerprints matched. The [later W541 run](Device2.md#physical-thinkpad-w541)
 reported all eight processors. It rejected the launcher because the
 installed file used LF line endings. Both camera turns failed.
+
+## Two installed launchers
+
+On 21 December 2026 we tested `240c189b568b2c480d8807040cb02a3a9877e945`
+in three disposable copies of the four-CPU VMware guest. The hardware
+run had exposed a difference in `::/Home/WebCam.HC`. The W541 uses
+LF line endings. The original VMware copy uses CRLF. The reader now
+checks the size and fingerprint before offering either the viewer
+command or the editor link. If it cannot verify the launcher, it
+keeps the subject and points to the guide when available.
+
+| Guest file | SHA-256 | Misspelling and follow-up | Music question |
+| --- | --- | --- | --- |
+| 68 bytes, LF | `85cb788d818e8bcf9571cc0770c51b38f5df7e4a4d7e92c69b5aac1264badd67` | [Two editor commands](evidence/VMware/Launcher/LF/LIVE.DD) | [Viewer command](evidence/VMware/Launcher/LF/SOURCES.DD) |
+| 70 bytes, CRLF | `46da6cdc1ca69a774f6c189ef7538a24062cd3ba1e8b0a0320f0fdc25a1371aa` | [Two editor commands](evidence/VMware/Launcher/CR/LIVE.DD) | [Viewer command](evidence/VMware/Launcher/CR/SOURCES.DD) |
+| 68 bytes, changed last letter of `WebCamWindow` to `X` | `bb15f399743c6c1f5c4c761abed19743cb3d2c602885d6ed4b5ee316171b137f` | [Two warnings](evidence/VMware/Launcher/Edit/LIVE.DD) | [No viewer command](evidence/VMware/Launcher/Edit/SOURCES.DD) |
+
+To repeat the test, use a fresh disposable guest for each file.
+Start with the verified CRLF copy. For the second copy remove the
+two carriage returns. For the third change one letter in the LF
+copy as shown above. Check each hash. Leave the launcher closed.
+Run `ExeFile("LIVEHELP.HC");` and `ExeFile("SOURCES.HC");` with
+the original pair. Only the first two copies should pass the
+[source check](Help.md#repeat-the-check). The altered file should
+produce two warnings, two guide links and no instruction to run it.
+
+With both known files we also repeated the [three sets](Recall.md)
+with Twice `922EDDFF0B520255` and BPE `438C6D9DA6454555`. All 75
+answers in each mode matched [the VMware comparison](Device2.md#vmware)
+apart from live readings and load times. The scores stayed at 0/75
+alone and 24/75 with local help. The [LF transcript](evidence/VMware/Launcher/LF/LOCAL.DD)
+includes both correct editor commands. The W541 has yet to run this fix.
 
 ## Repeat the checks
 
