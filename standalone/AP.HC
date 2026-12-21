@@ -33,6 +33,7 @@ Bool ApEscape()
 #include "RUNTIME.HC"
 #include "LESSON.HC"
 #include "TIME.HC"
+#include "COUNT.HC"
 #include "FACTS.HC"
 #include "ORDER.HC"
 
@@ -182,12 +183,14 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   ApLibrary library;
   ApLesson lesson;
   ApPlan plan;
+  ApCount amount;
   ApFacts facts;
   ApOrder order;
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
   I64 start=GetTSC,n,limit=ApCpuLimit,last=0,runtime_topic=0;
+  Bool counted;
   U64 id=ApWeightId(weights);
   if (!id || id!=expected || !ApBpe(bpe)) {
     "Check the model and tokenizer. This pair does not match.\n";
@@ -205,6 +208,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   MemSet(&library,0,sizeof(ApLibrary));
   MemSet(&lesson,0,sizeof(ApLesson));
   MemSet(&plan,0,sizeof(ApPlan));
+  MemSet(&amount,0,sizeof(ApCount));
   MemSet(&facts,0,sizeof(ApFacts));
   MemSet(&order,0,sizeof(ApOrder));
   ApForgetPassage(&bible);
@@ -256,6 +260,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       runtime_topic=0;
       MemSet(&lesson,0,sizeof(ApLesson));
       MemSet(&plan,0,sizeof(ApPlan));
+      MemSet(&amount,0,sizeof(ApCount));
       MemSet(&facts,0,sizeof(ApFacts));
       MemSet(&order,0,sizeof(ApOrder));
       ApForgetPassage(&bible);
@@ -271,6 +276,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     } else if (*line=='/') {
       "Unknown command. Try /help.\n";
     } else if (*line) {
+      counted=FALSE;
       "$PURPLE$Apostate>$FG$";
       if (lookup && ApRuntimeTalk(&library,&runtime_topic,line)) {
         facts.recent=FALSE;
@@ -286,6 +292,11 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
         ApForgetPassage(&bible);
         ApClearHelp(&library);
       } else if (lookup && ApSchedule(&plan,line)) {
+        facts.recent=FALSE;
+        MemSet(&lesson,0,sizeof(ApLesson));
+        ApForgetPassage(&bible);
+        ApClearHelp(&library);
+      } else if (lookup && (counted=ApCountChat(&amount,line))) {
         facts.recent=FALSE;
         MemSet(&lesson,0,sizeof(ApLesson));
         ApForgetPassage(&bible);
@@ -316,6 +327,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
           "\n";
         }
       }
+      if (!counted) MemSet(&amount,0,sizeof(ApCount));
     }
   }
   MemSet(&facts,0,sizeof(ApFacts));

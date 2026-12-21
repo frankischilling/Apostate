@@ -1,0 +1,34 @@
+Passed 144 three-turn counts and ten boundary checks.
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.851s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$Five packs contain six cards each. I give away seven. How many remain?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ 5 x 6 - 7 = 23.
+$FG,2$You>$FG$ $PT$Two of them are returned. Now how many?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ 23 + 2 = 25.
+$FG,2$You>$FG$ $PT$I use 30 cards. How many remain?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Only 25 remain. How many should I take away?
+$FG,2$You>$FG$ $PT$How many are left?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ 25.
+$FG,2$You>$FG$ $PT$Show Jn 11:35
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 11:35 (KJV)
+Jesus wept.
+My reading: Jesus shares the grief of the mourners. Read this moment alongside the call that brings Lazarus out of the grave.
+See also John 11:43-44.
+$FG,2$You>$FG$ $PT$Now how many?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ How many did you start with?
+$FG,2$You>$FG$ $PT$I have two bags of nine beads. How many are left?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ 2 x 9 = 18.
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Now how many?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ How many did you start with?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

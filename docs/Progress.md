@@ -6,6 +6,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [count calculator](Conversation.md#count-items-across-follow-ups)
+passed 144 three-turn checks and ten boundary cases in VMware. The
+first mixed set now gives 37 items and then 39 when two are returned.
+The combined mixed score is 37/75. All 100 model-only replies across
+the mixed and related sets matched the control. The [ThinkPad replay](Escape.md#thinkpad-one-command-results)
+used the earlier chat revision.
+
 The [SSE2 training comparison](TrainingSpeed.md) took 35.2 guest seconds
 for two 7M pretraining updates and 10.2 seconds for eight 1.5M SFT
 updates. The scalar controls took 117.1 and 24.1 seconds. The SFT

@@ -104,6 +104,13 @@ it used. It assumes the jobs run one after another. Use `/reset` before
 starting an unrelated schedule. Fractional minutes, overlapping work
 and jobs of different lengths need more detail.
 
+## Count items
+
+Say “I have three trays of eight screws. I use five. How many are left?”
+Follow with “Two of those come back. Now how many?” The calculator
+shows both totals and clears its count on a new topic or a reset.
+See [more quantity examples](docs/Conversation.md#count-items-across-follow-ups).
+
 ## Read the KJV
 
 Try `Jn. 11:35`, `Show Psalm 23`, or `Find KJV "Jesus wept"`. Quote
