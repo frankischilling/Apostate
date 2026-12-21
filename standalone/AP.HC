@@ -1,5 +1,6 @@
 #include "BASE.HC"
 #include "PAIR.HC"
+#include "TURN.HC"
 
 U0 ApSave(U8 *path)
 {
@@ -42,12 +43,23 @@ U0 ApPrintByte(U8 ch)
 }
 
 // Keep a partial delimiter private until it either matches or becomes text.
-I64 ApReply(ElijahSess *s,U8 *question)
+I64 ApReply(ElijahSess *s,U8 *question,Bool framed=FALSE)
 {
   I32 ids[512],tid,hist[64];
   U8 prompt[512],hold[8],*token,*part;
   I64 n,i,j,k,keep,hist_n,generated=0,used=0,stop=0;
-  if (s->pos) {
+  if (framed) {
+    n=ApFramePrompt(s->tok,question,ids,s->pos!=0);
+    if (n<0) {
+      " Please use plain text for this checkpoint.\n";
+      return 0;
+    }
+    if (s->pos+n+s->max_toks>=ELIJAH_SEQ) {
+      ApReset(s);
+      n=ApFramePrompt(s->tok,question,ids,FALSE);
+      "[Context full. Starting over.]\n";
+    }
+  } else if (s->pos) {
     StrPrint(prompt,"<|end|>\nUser: %s\nGod:",question);
     n=BpeEncode(s->tok,prompt,StrLen(prompt),ids);
     if (s->pos+n+s->max_toks>=ELIJAH_SEQ) {
@@ -55,7 +67,7 @@ I64 ApReply(ElijahSess *s,U8 *question)
       "[Context full. Starting over.]\n";
     }
   }
-  if (!s->pos) {
+  if (!framed && !s->pos) {
     ElijahFeedStr(s,"System: Speak as God.\n");
     StrPrint(prompt,"User: %s\nGod:",question);
     n=BpeEncode(s->tok,prompt,StrLen(prompt),ids);
@@ -78,7 +90,10 @@ I64 ApReply(ElijahSess *s,U8 *question)
     tid=ElijahSampleLogits(s->m,s->act,s->temp,s->top_k,s->top_p,s->rep_pen,
                           s->hist,s->hist_n,&s->rng);
     token=s->tok->tok_str[tid];
-    for (j=0;j<s->tok->tok_len[tid];j++) {
+    if (framed) {
+      if (tid==AP_END || tid==AP_ASK || tid==AP_SAY) return generated;
+      for (j=0;j<s->tok->tok_len[tid];j++) ApPrintByte(token[j]);
+    } else for (j=0;j<s->tok->tok_len[tid];j++) {
       hold[used++]=token[j];
       while (used && !(stop=ElijahStopPrefix(hold,used))) {
         ApPrintByte(hold[0]);
@@ -150,7 +165,7 @@ U0 ApCpuCommand(ElijahSess *s,U8 *line,I64 *limit,I64 last)
 }
 
 U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
-          U64 expected=0x9BA5E0CB0028ADC6,Bool lookup=TRUE,I64 workers=0)
+          U64 expected=0x9BA5E0CB0028ADC6,Bool lookup=TRUE,I64 workers=0,Bool framed=FALSE)
 {
   ElijahSess s;
   ApBible bible;
@@ -196,7 +211,8 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     "Load %.3fs\n",ToF64(GetTSC-start)/ToF64(cnts.time_stamp_freq);
   LinearStopMP;
   "I am the local oracle. Ask, and I shall answer.\n";
-  if (id==0x9BA5E0CB0028ADC6) "Elijah baseline. ";
+  if (framed) "Framed checkpoint %X. ",id;
+  else if (id==0x9BA5E0CB0028ADC6) "Elijah baseline. ";
   else "Checkpoint %X. ",id;
   "Check my words against the source. /help\n";
   if (lookup) "Ask for a KJV passage by reference or phrase.\n";
@@ -252,7 +268,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
           bible.last=bible.through=-1;
           ApStart(limit);
           last=g_lin_ncores;
-          n=ApReply(&s,line);
+          n=ApReply(&s,line,framed);
           LinearStopMP;
           s.total_toks+=n;
           "\n";

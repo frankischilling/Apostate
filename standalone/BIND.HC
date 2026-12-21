@@ -29,10 +29,11 @@ Bool ApCopyPairFile(U8 *path,U8 *data,I64 size)
 
 // Bind only a checkpoint trained with this tokenizer. The legacy header
 // carries no BPE ID. Supply both files from the same run.
-Bool BindModel(U8 *checkpoint,U8 *tokenizer)
+Bool BindModel(U8 *checkpoint,U8 *tokenizer,Bool framed=FALSE)
 {
   I64 size=0,n=0;
-  U64 fields[4];
+  U64 fields[5];
+  I64 version=0;
   U8 *model,*bpe;
   Bool ok=FALSE;
   if (FileFind("MODEL.AP") || FileFind("MODEL.BIN") || FileFind("MODEL.BPE")) {
@@ -48,13 +49,16 @@ Bool BindModel(U8 *checkpoint,U8 *tokenizer)
   model=FileRead(checkpoint,&size);
   if (ApFiniteModel(model,size)) {
     fields[0]=0x0134364635315041;
+    if (framed) fields[0]=0x0234364635315041;
     fields[1]=ApHash(model,size);
     fields[2]=0x438C6D9DA6454555;
     fields[3]=2048;
+    fields[4]=ApHash(fields,32);
     if (fields[1] && ApCopyPairFile("MODEL.BIN",model,size) &&
         ApCopyPairFile("MODEL.BPE",bpe,n) &&
-        ApCopyPairFile("MODEL.AP",fields,sizeof(fields)) && ApPairId==fields[1]) {
-      "Verified MODEL.AP v1. Checkpoint %X, tokenizer %X.\n",fields[1],fields[2];
+        ApCopyPairFile("MODEL.AP",fields,32+8*framed) &&
+        ApPairId(,,,&version)==fields[1] && version==1+framed) {
+      "Verified MODEL.AP v%d. Checkpoint %X, tokenizer %X.\n",version,fields[1],fields[2];
       ok=TRUE;
     } else "Pair write failed. Check the disk and preserve partial files.\n";
   } else "Expected a complete, finite Elijah 1.5M F64 checkpoint.\n";

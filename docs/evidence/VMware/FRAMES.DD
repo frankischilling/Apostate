@@ -1,0 +1,6 @@
+2 conversations, longest 377 tokens, 450 targets.
+Initial prompt matches the training sequence.
+The decoded listing matches MULTI.HC.
+The follow-up prompt matches the training sequence.
+Passed the round trip and eight rejection checks.
+

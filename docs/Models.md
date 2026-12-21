@@ -52,12 +52,20 @@ and SHA-256 values. Keep the three output files together. The checker
 requires the original BPE bytes, validates the seven model header fields
 and rejects non-finite weights. It refuses to overwrite a manifest.
 
-`MODEL.AP` consists of 32 bytes. The first seven bytes spell `AP15F64`
+`MODEL.AP` version 1 consists of 32 bytes. The first seven bytes spell `AP15F64`
 and byte eight is version 1. Three little-endian U64 fields follow, in
 order. They hold the FNV64 of the entire checkpoint, the FNV64 of the
 BPE and the context length 2,048. FNV64 catches accidental mix-ups. Use
 files from a trusted training run. The manifest cannot establish their
 origin or recover missing optimizer state.
+
+[Training with separate role IDs](LongSamples.md) requires version 2.
+Use `BindModel("NEW.BIN","elijah_bpe.bin",TRUE);` or replace
+`--manifest` with `--framed` in the host command. The 40-byte file
+has version 2 in byte eight and appends the little-endian FNV64 of
+the first 32 bytes. Chat reads the version before it builds the prompt.
+Choose the format from the training log. The weight header is the same
+in both versions.
 
 ## Open and benchmark the candidate
 

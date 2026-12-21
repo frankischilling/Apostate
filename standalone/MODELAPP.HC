@@ -2,7 +2,8 @@
 
 U0 ApModelChat()
 {
-  U64 id=ApPairId;
-  if (id) ApChat("MODEL.BIN","MODEL.BPE",id,TRUE,4);
+  I64 version=0;
+  U64 id=ApPairId(,,,&version);
+  if (id) ApChat("MODEL.BIN","MODEL.BPE",id,TRUE,4,version==2);
 }
 ApModelChat;

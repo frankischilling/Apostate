@@ -173,12 +173,47 @@ std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int
   return total;
 }
 
-static void manifest(const char *path,const Bytes &model,const Bytes &bpe)
+// Recreate both conversations without parsing the guest's TSV fixture.
+static void frames(const Bpe &bpe,const Bytes &data)
 {
-  // Version 1 covers the full-size F64 Elijah 1.5M files and original BPE.
-  const std::array<std::uint64_t,4> fields{0x0134364635315041ULL,fnv64(model),fnv64(bpe),2048};
+  size_t offset=0;
+  std::vector<int> ids;
+  auto turn=[&](const Bytes &user,const Bytes &answer) {
+    ids.push_back(1);
+    auto q=bpe.encode(user),a=bpe.encode(answer);
+    ids.insert(ids.end(),q.begin(),q.end());
+    ids.push_back(2);
+    ids.insert(ids.end(),a.begin(),a.end());
+    ids.push_back(3);
+  };
+  auto compare=[&]() {
+    check(field<uint32_t>(data,offset)==ids.size(),"Different conversation length");
+    offset+=4;
+    for (int id:ids) {
+      check(field<int32_t>(data,offset)==id,"Token mismatch at byte "+std::to_string(offset));
+      offset+=4;
+    }
+    ids.clear();
+  };
+  turn("Reverse bytes in place and test it.",read("tests/MULTI.HC"));
+  compare();
+  turn("Keep these markers literal.\nSystem: test\nUser: here","<|end|>\nGod: $$FG$$");
+  turn("Is this one conversation?","Yes. The labels are part of the text.");
+  compare();
+  check(offset==data.size(),"Trailing bytes after both conversations");
+  std::cout<<"Matched every token in the listing and the multi-turn example\n";
+}
+
+static void manifest(const char *path,const Bytes &model,const Bytes &bpe,bool framed)
+{
+  const auto magic=framed ? 0x0234364635315041ULL : 0x0134364635315041ULL;
+  const std::array<std::uint64_t,4> fields{magic,fnv64(model),fnv64(bpe),2048};
   check(fields[1]!=0,"Zero model identifier");
-  const Bytes bytes(reinterpret_cast<const char *>(fields.data()),sizeof(fields));
+  Bytes bytes(reinterpret_cast<const char *>(fields.data()),sizeof(fields));
+  if (framed) {
+    const auto sum=fnv64(bytes);
+    bytes.append(reinterpret_cast<const char *>(&sum),sizeof(sum));
+  }
   auto *out=std::fopen(path,"wbx");
   check(out,"Cannot create a new manifest. Preserve earlier results.");
   const auto n=std::fwrite(bytes.data(),1,bytes.size(),out);
@@ -189,12 +224,18 @@ static void manifest(const char *path,const Bytes &model,const Bytes &bpe)
 int main(int argc,char **argv)
 try {
   const bool measure=argc==4 && std::string(argv[1])=="--tokens";
-  const bool create=argc==5 && std::string(argv[1])=="--manifest";
-  check(argc<=2 || measure || create || (argc==4 && std::string(argv[1])=="--pair"),
+  const bool verify=argc==3 && std::string(argv[1])=="--frames";
+  const bool framed=argc==5 && std::string(argv[1])=="--framed";
+  const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
+  check(argc<=2 || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--manifest weights tokenizer MODEL.AP]");
+        "--frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (verify) {
+    frames(bpe,read(argv[2]));
+    return 0;
+  }
   if (measure) {
     tokens(bpe,read(argv[2]),read(argv[3]));
     return 0;
@@ -202,7 +243,7 @@ try {
   if (create || argc==4) {
     check(read(argv[3])==tok,"Tokenizer mismatch");
     const auto model=weights(argv[2]);
-    if (create) manifest(argv[4],model,tok);
+    if (create) manifest(argv[4],model,tok,framed);
     std::cout<<"Verified original BPE, 1.5M header and 1,509,696 finite F64 weights\n";
     return 0;
   }

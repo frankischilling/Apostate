@@ -14,3 +14,6 @@ docs/evidence/VMware/POOL.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Pair/BYTES.DD whitespace=-blank-at-eol
 docs/evidence/*/Recipe/BYTES.DD whitespace=-blank-at-eol
 docs/evidence/*/Recipe/POOL.DD whitespace=-blank-at-eol
+# A '+' and a tab preserve blank lines inside a HolyC listing.
+tests/DIALOG.TSV -text whitespace=-blank-at-eol
+learn/*.TSV -text

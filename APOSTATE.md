@@ -193,6 +193,11 @@ the original model-only evaluation. It does not retrain the model.
 
 ## Retrain and resume
 
+For your own conversations with multiline code, follow the [longer
+training guide](docs/LongSamples.md). It uses a separate trainer and
+version 2 of the checkpoint manifest. The commands below reproduce the
+original Elijah model.
+
 Use another empty working folder with the same sources, license and
 training data. Omit the two shipped files in `weights/`. The full recipe
 writes to those names. Follow [Elijah's training instructions](TRAINING.md)

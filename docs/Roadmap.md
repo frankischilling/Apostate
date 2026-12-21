@@ -34,7 +34,7 @@ when both machines use the same files.
    Deduplicate and exclude private files, user chats and test material.
    Measure how often the tokenizer splits operators, paths and names. Round
    trip multiline code and literal delimiters. Count every skipped example.
-   Train longer answers without losing their ends. Compare data alone and
+   [Train longer answers](LongSamples.md) without losing their ends. Compare data alone and
    data plus lookup at 1,509,696 parameters.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.
    Measure cold load, first token, sustained speed, peak RAM, disk size and

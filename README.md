@@ -41,7 +41,8 @@ are memory estimates. Neither has trained yet.
 * [VMware and ThinkPad measurements](docs/Workers.md)
 * [Installed help](docs/Help.md), [HolyC exercises](docs/Exercises.md)
   and [Bible study](docs/Scripture.md)
-* [Token costs](docs/TokenCost.md) and [checkpoint tests](docs/Models.md)
+* [Training on longer conversations](docs/LongSamples.md), [token costs](docs/TokenCost.md)
+  and [checkpoint tests](docs/Models.md)
 
 ## Elijah
 

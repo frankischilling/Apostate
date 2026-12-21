@@ -19,8 +19,14 @@ report](Replay.md#physical-thinkpad-w541) gives the timings, scores and
 raw answers. The W541 returned to Linux. Preserve all three test folders
 and ask before each reboot.
 
-Next, build the training split and test role boundaries and longer
-samples. Keep the frozen prompts, their answers and all private material
+The [longer training check](LongSamples.md) passed on VMware at
+`8702b3f6c320604892fdae419dac6356500c2271`. The trainer matched the
+original one-step weights and then handled a 377-token listing. Version 2
+uses separate role IDs. The test weights are disposable. The W541 has
+only tested version 1.
+
+Next, build a redistributable training split by source or problem family.
+Keep the frozen prompts, their answers and all private material
 out of the data. Compare at 1,509,696 parameters first. Use fresh
 families for blind scoring once prior failures inform a change.
 
@@ -40,7 +46,7 @@ Check workspace sizing before attempting either one.
 The [tokenization test](TokenCost.md) at
 `1351f4d5adf343ae42aa2cbff4480a064ba0b2fd` found that 1,352 of 1,359
 function names split. A 399-token HolyC example round-tripped exactly
-but exceeds the SFT limit. A literal role marker split a single sample
+but exceeds the original SFT limit. A literal role marker split a single sample
 in two. Keep the original recipe intact for the control.
 
 Chat now accepts `/cpus 4`. The [VMware pool
@@ -108,7 +114,9 @@ checkpoint restores weights only. Keep the archives intact.
 `Replay01` holds the VMware run. `HWFull` holds the laptop reports and
 copies of the four files for checking links. `KJV` is the expanded Bible
 used by the host checker. The fork carries the source, tests and logs.
-The original shipped weights already match the full run.
+The original shipped weights already match the full run. `Frame02` and
+`Learn04` hold the longer training tests. `Regress` holds the repeat
+of the version 1 comparison.
 
 ## Source review
 
