@@ -75,6 +75,8 @@ Given the right preceding tokens, the [reply-only checkpoint](evidence/VMware/Re
 repeated 170 of 259 training replies in Q8 with penalty 1.12. [Wide](evidence/VMware/Reply/Wide/RECALL.DD)
 repeated 97. The better recall did not carry over to new questions, so
 Elijah remains the default. We ran this candidate only in VMware.
+The [next run](ChatStart.md) kept the recipe and changed the starting
+weights to Elijah's chat checkpoint.
 
 | Model | Short first sample | Short tokens/s | Long first sample | Long tokens/s |
 | --- | ---: | ---: | ---: | ---: |

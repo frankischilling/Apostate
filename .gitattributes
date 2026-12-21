@@ -8,6 +8,7 @@ tests/transfer.tsv -text
 tests/novel.tsv -text
 tests/related.tsv -text
 tests/reason.tsv -text
+tests/reason2.tsv -text
 standalone/STUDY.TSV -text
 docs/evidence/**/*.TSV -text
 docs/evidence/**/*.DD -text
@@ -40,6 +41,8 @@ docs/evidence/VMware/Reply/TRAIN.LOG whitespace=cr-at-eol
 docs/evidence/VMware/Guide/*.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Guide/*.LOG whitespace=cr-at-eol
 docs/evidence/W541/Guide/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/ChatStart/**/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/ChatStart/TRAIN.LOG whitespace=cr-at-eol
 learn/experiments/*.patch whitespace=-blank-at-eol
 docs/evidence/W541/Wide/RAW.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Wide/TRAIN.LOG whitespace=cr-at-eol

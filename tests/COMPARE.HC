@@ -58,6 +58,18 @@ Bool ApEvalSet(U8 *data,U8 *weights,U8 *bpe,U64 id,Bool local,U8 *path,I64 worke
   return ok;
 }
 
+U0 ApReason(U8 *path,U8 *report,I64 size,U64 fingerprint)
+{
+  I64 version;
+  U64 id=ApPairId(,,,&version);
+  U8 *prompts;
+  if (!id || mp_cnt<4 || FileFind(report) || ApId(path,size)!=fingerprint) return;
+  prompts=FileRead(path);
+  if (prompts)
+    ApEvalSet(prompts,"MODEL.BIN","MODEL.BPE",id,FALSE,report,4,version==2);
+  Free(prompts);
+}
+
 U0 ApCompare(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
              U64 id=0x9BA5E0CB0028ADC6,I64 workers=0,
              U8 *raw="ALONE.DD",U8 *local="LOCAL.DD",Bool framed=FALSE)

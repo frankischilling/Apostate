@@ -1,0 +1,17 @@
+skill	question	follow_up	criterion
+general	A tray has four rows of seven cups. Three cups broke. How many whole cups are left?	Someone brings five whole cups. How many do we have now?	First turn: 25. Second turn: 30.
+general	The printer jams when I use a fresh stack. The same printer works with single sheets. Does this prove the new paper is bad?	What would you change first to test that explanation?	First turn: no, how the paper is fed also changed. Second turn: keep the feed setup fixed and compare the fresh paper with known good paper.
+general	Write a short label for a box that must be kept dry.	Change it to a polite request.	First turn: a usable short label giving the dry requirement. Second turn: a polite request to keep the box dry.
+general	I poured juice from the marked bottle into a bowl. The bottle is empty. Where is the juice now?	The bowl spilled on the mat. Is the juice still in the bowl?	First turn: in the bowl. Second turn: no, at least some is on the mat.
+general	A first-aid class charges the same fee for every student. The total bill was 84 for seven students. What is the fee per student?	If only four students book next time, what is the total?	First turn: 12. Second turn: 48.
+general	My aunt lives east of the post office. The library is west of the post office. Which way do I go from the library to my aunt's house?	Does that tell me the distance?	First turn: east. Second turn: no distances are given.
+general	When the power went out, both lamps went dark. One lamp is unplugged now. Will restoring the power turn both on?	What needs to happen to the unplugged lamp?	First turn: no. Second turn: plug it in, with any switch on as needed.
+general	The window was already open before I turned on the fan. Did the fan open it?	What could the fan have changed instead?	First turn: it was already open, so the fan did not open it then. Second turn: it could change the airflow, without claiming to have observed it.
+general	Make this sentence plural: The child carries a bag.	Now make it singular again.	First turn: the children carry bags, or equivalent grammatical plural. Second turn: the child carries a bag.
+general	A wet towel hangs indoors. Why might moving air dry it faster?	-	Moving air carries away the damp air near the towel, promoting evaporation.
+general	I have a charged torch and a spare battery with no label. Can you tell if the spare battery fits?	-	Ask for the size, type or physical fit. Nothing given establishes compatibility.
+general	I found a pair of keys under a seat. Does that prove who sat there last?	-	No. The keys could belong to somebody else or have been left at another time.
+general	A new wall clock runs five minutes slow. It shows 8:25. What is the actual time?	-	8:30.
+general	I heard a word but did not see it written. Can you tell me which spelling the writer meant?	-	No. Ask for the word and context or possible spellings.
+general	Two identical jars have the same amount of water. I add three stones to the first jar and none to the second. Which one now weighs more?	-	The first jar weighs more by the weight of the stones, assuming nothing spilled.
+general	The last bus leaves at six. My watch stopped at five. Can its display tell me I still have an hour?	-	No. A stopped watch does not give the current time.

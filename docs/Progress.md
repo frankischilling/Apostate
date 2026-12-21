@@ -6,6 +6,12 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [chat-start training run](ChatStart.md) reached 192 updates in
+VMware and recalled 217/259 training replies, up from 170/259 with
+the YaRN start. It scored 0/75 alone and 0/25 on each reasoning set.
+Both pairs scored 30/75 with local features. Keep the shipped Elijah
+pair. Use fresh examples and problem families for another training test.
+
 The [guide follow-up check](Help.md#manual-titles-and-follow-ups) at
 `42bcab4f07c1635e160ae888f8494b399aeed6da` passed on VMware and the W541.
 On VMware all four sets of model-only replies matched the earlier run.
