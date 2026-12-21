@@ -29,6 +29,7 @@ Bool ApEscape()
 
 #include "SCRIPT.HC"
 #include "SOURCE.HC"
+#include "LESSON.HC"
 
 // Keep a partial delimiter private until it either matches or becomes text.
 I64 ApReply(ElijahSess *s,U8 *question)
@@ -108,6 +109,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   ElijahSess s;
   ApBible bible;
   ApLibrary library;
+  ApLesson lesson;
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
@@ -127,6 +129,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   MemSet(&s,0,sizeof(ElijahSess));
   MemSet(&bible,0,sizeof(ApBible));
   MemSet(&library,0,sizeof(ApLibrary));
+  MemSet(&lesson,0,sizeof(ApLesson));
   bible.last=bible.through=-1;
   s.m=m;
   s.tok=tok;
@@ -164,6 +167,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     } else if (!StrCmp(line,"/reset")) {
       ApReset(&s);
       library.photo=FALSE;
+      MemSet(&lesson,0,sizeof(ApLesson));
       bible.last=bible.through=-1;
       "Context cleared.\n";
     } else if (!StrCmp(line,"/stats")) {
@@ -178,15 +182,21 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "Unknown command. Try /help.\n";
     } else if (*line) {
       "$PURPLE$Apostate>$FG$";
-      if (lookup && ApScripture(&bible,line)) library.photo=FALSE;
-      else if (lookup && ApHelpQuery(&library,line)) bible.last=bible.through=-1;
-      else {
+      if (lookup && ApTeach(&lesson,line)) {
         bible.last=bible.through=-1;
-        ApStart;
-        n=ApReply(&s,line);
-        LinearStopMP;
-        s.total_toks+=n;
-        "\n";
+        library.photo=FALSE;
+      } else {
+        MemSet(&lesson,0,sizeof(ApLesson));
+        if (lookup && ApScripture(&bible,line)) library.photo=FALSE;
+        else if (lookup && ApHelpQuery(&library,line)) bible.last=bible.through=-1;
+        else {
+          bible.last=bible.through=-1;
+          ApStart;
+          n=ApReply(&s,line);
+          LinearStopMP;
+          s.total_toks+=n;
+          "\n";
+        }
       }
     }
   }
