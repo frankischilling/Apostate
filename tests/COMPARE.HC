@@ -59,11 +59,12 @@ Bool ApEvalSet(U8 *data,U8 *weights,U8 *bpe,U64 id,Bool local,U8 *path,I64 worke
 }
 
 U0 ApCompare(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
-             U64 id=0x9BA5E0CB0028ADC6,I64 workers=0)
+             U64 id=0x9BA5E0CB0028ADC6,I64 workers=0,
+             U8 *raw="ALONE.DD",U8 *local="LOCAL.DD")
 {
   U8 *data,*copy;
-  if (FileFind("ALONE.DD") || FileFind("LOCAL.DD")) {
-    "Archive ALONE.DD and LOCAL.DD first.\n";
+  if (FileFind(raw) || FileFind(local) || !StrICmp(raw,local)) {
+    "Use two fresh output paths. Check %s and %s.\n",raw,local;
     return;
   }
   if (!id || ApId(weights,12077624)!=id || !ApBpe(bpe) ||
@@ -76,8 +77,8 @@ U0 ApCompare(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   data=FileRead("HELDOUT.TSV");
   if (!data) return;
   copy=StrNew(data);
-  if (ApEvalSet(copy,weights,bpe,id,FALSE,"ALONE.DD",workers))
-    ApEvalSet(data,weights,bpe,id,TRUE,"LOCAL.DD",workers);
+  if (ApEvalSet(copy,weights,bpe,id,FALSE,raw,workers))
+    ApEvalSet(data,weights,bpe,id,TRUE,local,workers);
   Free(copy);
   Free(data);
 }

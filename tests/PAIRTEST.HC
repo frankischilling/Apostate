@@ -23,4 +23,6 @@ U0 ApPairTest()
   ApSave("CAND.DD");
   ApCompare("MODEL.BIN","MODEL.BPE",id,4);
 }
+#ifndef AP_REPLAY
 ApPairTest;
+#endif
