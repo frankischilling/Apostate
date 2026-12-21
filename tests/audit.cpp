@@ -8,6 +8,8 @@
 #include <filesystem>
 #include <fstream>
 #include <iostream>
+#include <map>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -66,7 +68,7 @@ struct Bpe {
       text[i]=text[l]+text[r];
     }
   }
-  size_t count(const std::string &s) const
+  std::vector<int> encode(const std::string &s) const
   {
     std::vector<int> ids;
     for (unsigned char c:s) ids.push_back(c);
@@ -83,9 +85,70 @@ struct Bpe {
     std::string decoded;
     for (int i:ids) decoded+=text[i];
     check(decoded==s,"BPE round trip failed");
-    return ids.size();
+    return ids;
+  }
+  size_t count(const std::string &s) const
+  {
+    return encode(s).size();
   }
 };
+
+// Compare the guest's I32 token stream with an independent replay of each merge.
+static std::string fingerprint(const std::string &s)
+{
+  std::uint64_t h=14695981039346656037ULL;
+  for (unsigned char c:s) h=(h^c)*1099511628211ULL;
+  std::ostringstream result;
+  result<<std::uppercase<<std::hex<<h;
+  return result.str();
+}
+
+static void tokens(const Bpe &bpe,const Bytes &cost,const Bytes &log)
+{
+  static_assert(sizeof(int)==4 && std::endian::native==std::endian::little);
+  std::map<std::string,std::map<std::string,size_t>> groups;
+  std::istringstream rows(cost);
+  std::string line,kind,count,hash,value;
+  size_t declarations=0,paths=0;
+  while (std::getline(rows,line)) {
+    std::istringstream fields(line);
+    check(bool(std::getline(fields,kind,'\t') && std::getline(fields,count,'\t') &&
+               std::getline(fields,hash,'\t') && std::getline(fields,value)),"Broken cost row");
+    check(kind=="name" || kind=="path" || kind=="operator","Unknown string class");
+    check(value.size()<=255 && !value.empty(),"Invalid string size");
+    declarations+=kind=="name";
+    paths+=kind=="path";
+    auto ids=bpe.encode(value);
+    std::string bytes(reinterpret_cast<const char *>(ids.data()),ids.size()*sizeof(int));
+    check(std::to_string(ids.size())==count && fingerprint(bytes)==hash,
+          "Different encoding for "+value);
+    groups[kind][value]=ids.size();
+  }
+  check(declarations && paths && groups["operator"].size()==34,"Missing inputs");
+  auto summary="Checked "+std::to_string(declarations)+" declarations and "+
+    std::to_string(paths)+" paths. COST.TSV "+std::to_string(cost.size())+
+    " bytes, FNV64 "+fingerprint(cost)+".";
+  check(log.find(summary)!=log.npos,"Cost file differs from guest report");
+  for (const auto &[key,values]:groups) {
+    size_t splits=0,total=0,longest=0;
+    for (const auto &[text,n]:values) {
+      splits+=n>1;
+      total+=n;
+      longest=std::max(longest,n);
+    }
+    std::cout<<key<<": "<<splits<<"/"<<values.size()<<" split, "<<total
+             <<" tokens, mean "<<double(total)/values.size()<<", longest "<<longest<<'\n';
+  }
+  auto sample="System: Speak as God.\nUser: Reverse bytes in place and test it.\nGod: "+
+              read("tests/MULTI.HC")+"<|end|>\n";
+  auto n=bpe.count(sample);
+  check(log.find("Multiline sample "+std::to_string(sample.size())+" bytes, "+
+                 std::to_string(n)+" tokens. Exact round trip 1. SFT limit 128.")!=log.npos,
+        "Multiline example differs");
+  check(n>128 && log.find("One marker probe parsed as 2 samples. Stop codes 1 2 2.")!=log.npos,
+        "Recheck sample length and marker behavior");
+  std::cout<<"Matched "<<n<<" tokens in multiline sample and reproduced the original limit\n";
+}
 
 // Replay the sample selection in RunSftBatchWorker, independently of training.
 std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int cores)
@@ -106,10 +169,15 @@ std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int
 
 int main(int argc,char **argv)
 try {
-  check(argc<=2 || (argc==4 && std::string(argv[1])=="--pair"),
-        "Usage: audit [native-trial-directory | --pair weights tokenizer]");
+  const bool measure=argc==4 && std::string(argv[1])=="--tokens";
+  check(argc<=2 || measure || (argc==4 && std::string(argv[1])=="--pair"),
+        "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (measure) {
+    tokens(bpe,read(argv[2]),read(argv[3]));
+    return 0;
+  }
   if (argc==4) {
     check(read(argv[3])==tok,"Tokenizer mismatch");
     weights(argv[2]);

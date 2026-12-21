@@ -7,7 +7,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 ## Resume here
 
 The full YaRN run is active on VMware. Check the guest log below before
-starting a new job. Chat now accepts `/cpus 4`. The [VMware pool
+starting a new job. The [tokenization test](TokenCost.md) at
+`1351f4d5adf343ae42aa2cbff4480a064ba0b2fd` found that 1,352 of 1,359
+function names split. A 399-token HolyC example round-tripped exactly
+but exceeds the SFT limit. A literal role marker split a single sample
+in two. Keep the original recipe intact for the control.
+
+Chat now accepts `/cpus 4`. The [VMware pool
 test](Workers.md#changing-the-count-in-chat) at
 `dd39c5030eef691441279d68004e9718fabd3da6` verified the count, context
 reset and worker shutdown. Include `POOL.HC` in the next W541 test.
