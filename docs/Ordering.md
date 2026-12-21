@@ -40,7 +40,8 @@ The [context check](evidence/VMware/Order/ORDCTX.DD) kept a corrected
 finish order, asked for a premise after `/reset` and discarded a speed
 comparison when the subject changed to a lanyard. The earlier
 [W541 guide and media checks](Escape.md#typing-music-and-video) used
-the same model weights. The comparison build still needs a W541 run.
+the same model weights. The [one-command desktop check](Escape.md#run-the-checks-with-one-command)
+includes the comparison test. It still needs a W541 run.
 
 ## Repeat the check
 

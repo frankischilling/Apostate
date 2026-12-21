@@ -187,7 +187,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   ElijahModel *m;
   U8 line[256];
   I64 start=GetTSC,n,limit=ApCpuLimit,last=0;
-  U64 id=ApId(weights,12077624);
+  U64 id=ApWeightId(weights);
   if (!id || id!=expected || !ApBpe(bpe)) {
     "Check the model and tokenizer. This pair does not match.\n";
     return;

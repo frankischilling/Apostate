@@ -6,6 +6,18 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [compact Terry workspace](Workspace.md) reduced sampled heap by
+50 MiB and matched all three 1.5M checkpoints, momentum and restart
+record byte for byte. A short 7M run fit in the 4 GiB VMware guest.
+Its fresh eight-worker conversation stage and standalone launch
+passed. Its generated river reply was unusable. Keep the 1.5M pair
+for the W541 and compare larger models only after longer training.
+
+The [one-command desktop check](Escape.md#run-the-checks-with-one-command)
+passed its VMware rehearsal. It combines the current guide and
+comparison tests and accepts one Enter while chat runs. The W541
+test uses the shipped pair and still needs a hardware run.
+
 The [mixed lesson run](MixedLessons.md) finished 192 updates and resumed
 at 96 on VMware. The candidate scored 0/75 on its own and 31/75 with
 local features. It missed all 25 new transfer turns. Its Q8 recall on

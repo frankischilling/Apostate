@@ -1,8 +1,9 @@
 # Before training a larger model
 
-Only the 1,509,696-parameter model has run. Two larger designs would
-exceed the current optimizer buffer. Both also need more than the
-4 GiB training guest provides at 2,048 tokens with six workers.
+The first estimate found that two larger designs exceed the original
+optimizer buffer. The [compact Terry workspace](Workspace.md) later ran
+a short 7M trial in 4 GiB. The 15M design and both long-context training
+estimates below still need measurements.
 
 ## What the VMware guest measured
 
@@ -61,11 +62,12 @@ Both occupy `n` F64 entries. For the widest feed-forward matrix
 1,228,800 and 1,671,168 entries respectively with the existing offsets.
 Do not run the larger shapes by editing the width constants alone.
 
-Before a larger trial, derive the workspace from the actual matrix
-sizes. Test its bounds and compare one update against the original
-at 1.51M. Both larger shapes also skip the [fused feed-forward path](../src/inference/MODEL.HC)
-because twice the hidden width exceeds the vocabulary. Measure that
-fallback and check output quality, including long prompts.
+The [workspace test](Workspace.md) derived the allocation from the
+matrix sizes and matched the checkpoints after two updates in each
+of three 1.51M trainer entry points. Both larger shapes skip the [fused feed-forward path](../src/inference/MODEL.HC)
+because twice the hidden width exceeds the vocabulary. The 7M trial
+timed this path at zero and 1,920 prefill tokens. Its quality needs
+a longer run with separate evaluation.
 
 ## ThinkPad W541
 

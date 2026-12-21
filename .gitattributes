@@ -56,3 +56,7 @@ docs/evidence/VMware/Order/*.DD whitespace=-blank-at-eol
 tests/reason3.tsv -text
 docs/evidence/VMware/Mix/**/*.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Mix/TRAIN.LOG whitespace=cr-at-eol
+docs/evidence/VMware/Workspace/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/Workspace/*.LOG whitespace=cr-at-eol
+docs/evidence/VMware/CheckPC/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/CheckPC/*.LOG whitespace=cr-at-eol

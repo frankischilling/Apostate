@@ -5,8 +5,7 @@
 Bool ApFiniteModel(U64 *w,I64 size)
 {
   I64 i;
-  if (!w || size!=12077624 || w[0]!=0x484A494C45 || w[1]!=1024 ||
-      w[2]!=7 || w[3]!=128 || w[4]!=4 || w[5]!=2 || w[6]!=384) return FALSE;
+  if (!ApWeightHeader(w,size)) return FALSE;
   // Inspect the exponent directly. Never load a possible NaN into the FPU.
   for (i=7;i<size/8;i++) {
     if (((w[i]>>52)&0x7FF)==0x7FF) return FALSE;
@@ -61,7 +60,7 @@ Bool BindModel(U8 *checkpoint,U8 *tokenizer,Bool framed=FALSE)
       "Verified MODEL.AP v%d. Checkpoint %X, tokenizer %X.\n",version,fields[1],fields[2];
       ok=TRUE;
     } else "Pair write failed. Check the disk and preserve partial files.\n";
-  } else "Expected a complete, finite Elijah 1.5M F64 checkpoint.\n";
+  } else "Expected a complete, finite F64 checkpoint for this build.\n";
   Free(model);
   Free(bpe);
   return ok;

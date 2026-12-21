@@ -223,7 +223,9 @@ ExeFile("RUN.HC");
 3. `RUN.HC` opens ordinary chat with the original weights. The
    [Escape test](docs/Escape.md) checks stopping a prompt or reply,
    asking another question, reset, quit and relaunch. Record what
-   happens to typing, music and the webcam during generation.
+   happens to typing, music and the webcam during generation. The
+   [one-command check](docs/Escape.md#run-the-checks-with-one-command)
+   also runs the guide and comparison tests, then asks for one Enter.
 
 For the upstream chat control, use `ExeFile("ELTEST.HC");` in a separate
 fresh terminal in the same directory. It checks the SIMD ceiling and runs
@@ -262,6 +264,8 @@ The [chat-start run](docs/ChatStart.md) uses the shipped Elijah weights
 as its starting point and keeps its checkpoints in a separate folder.
 The [mixed lesson run](docs/MixedLessons.md) shows how to generate the
 384-conversation set, train it and verify both restart records.
+The [workspace trial](docs/Workspace.md) reproduces the compact Terry
+run and the 7M smoke test in a separate source copy.
 
 For your own conversations with multiline code, follow the [longer
 training guide](docs/LongSamples.md). It uses a separate trainer and

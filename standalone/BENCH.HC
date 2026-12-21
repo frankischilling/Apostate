@@ -40,7 +40,7 @@ U0 ApBench(I64 workers=0,Bool detail=FALSE,U8 *weights="elijah_sft_2048.bin",
   BpeTok *tok=CAlloc(sizeof(BpeTok));
   I64 i;
   Bool old=g_use_god_bits;
-  if (!expected || !ApBpe(bpe) || ApId(weights,12077624)!=expected ||
+  if (!expected || !ApBpe(bpe) || ApWeightId(weights)!=expected ||
       BpeLoad(tok,bpe)<0 || ElijahLoad(&m,weights)<0) {
     "Check the model and tokenizer before benchmarking.\n";
     BpeFree(tok); Free(tok);
@@ -52,8 +52,8 @@ U0 ApBench(I64 workers=0,Bool detail=FALSE,U8 *weights="elijah_sft_2048.bin",
   ApStart(workers);
   s.act=ElijahAllocInfer(&m,ELIJAH_SEQ,ElijahQ8KVAvailable);
   g_use_god_bits=FALSE;
-  "Elijah 1.5M, %s, %s KV, %d CPUs, TSC %d Hz\n",
-    LinearBackendName(g_lin_simd),ElijahKVName(s.act->fast_kv),
+  "Elijah with %d weights, %s, %s KV, %d CPUs, TSC %d Hz\n",
+    (ApWeightBytes-7*sizeof(I64))/sizeof(F64),LinearBackendName(g_lin_simd),ElijahKVName(s.act->fast_kv),
     g_lin_ncores,cnts.time_stamp_freq;
   if (detail)
     "Setup %d ticks, resident task heap change %d bytes\n",GetTSC-t0,TaskMemUsed-heap;
