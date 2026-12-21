@@ -30,6 +30,7 @@ Bool ApEscape()
 #include "SCRIPT.HC"
 #include "SOURCE.HC"
 #include "LESSON.HC"
+#include "TIME.HC"
 
 // Keep a partial delimiter private until it either matches or becomes text.
 I64 ApReply(ElijahSess *s,U8 *question)
@@ -110,6 +111,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   ApBible bible;
   ApLibrary library;
   ApLesson lesson;
+  ApPlan plan;
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
@@ -130,6 +132,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   MemSet(&bible,0,sizeof(ApBible));
   MemSet(&library,0,sizeof(ApLibrary));
   MemSet(&lesson,0,sizeof(ApLesson));
+  MemSet(&plan,0,sizeof(ApPlan));
   bible.last=bible.through=-1;
   s.m=m;
   s.tok=tok;
@@ -168,6 +171,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       ApReset(&s);
       library.photo=FALSE;
       MemSet(&lesson,0,sizeof(ApLesson));
+      MemSet(&plan,0,sizeof(ApPlan));
       bible.last=bible.through=-1;
       "Context cleared.\n";
     } else if (!StrCmp(line,"/stats")) {
@@ -182,7 +186,11 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "Unknown command. Try /help.\n";
     } else if (*line) {
       "$PURPLE$Apostate>$FG$";
-      if (lookup && ApTeach(&lesson,line)) {
+      if (lookup && ApSchedule(&plan,line)) {
+        MemSet(&lesson,0,sizeof(ApLesson));
+        bible.last=bible.through=-1;
+        library.photo=FALSE;
+      } else if (lookup && ApTeach(&lesson,line)) {
         bible.last=bible.through=-1;
         library.photo=FALSE;
       } else {
