@@ -112,7 +112,10 @@ with Twice `922EDDFF0B520255` and BPE `438C6D9DA6454555`. All 75
 answers in each mode matched [the VMware comparison](Device2.md#vmware)
 apart from live readings and load times. The scores stayed at 0/75
 alone and 24/75 with local help. The [LF transcript](evidence/VMware/Launcher/LF/LOCAL.DD)
-includes both correct editor commands. The W541 has yet to run this fix.
+includes both correct editor commands. The [next W541 test](Breadth.md#physical-thinkpad-w541)
+recognized the installed LF launcher on both turns. It printed
+`Ed("::/Home/WebCam.HC");` and linked the installed guide. The
+test left the camera off.
 
 ## Repeat the checks
 

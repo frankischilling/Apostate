@@ -1,0 +1,237 @@
+Row 1, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$How can I tell how much free disk space I have?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Three rolls one. See Demo");
+$FG,2$You>$FG$ $PT$Can that delete any of my files?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$At the HolyC prompt, type
+you mean want it saystring?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 2, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Where can I read about the file managr?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Tools)
+{
+  means change its letter.
+$FG,2$You>$FG$ $PT$How do I read that manual again?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$A function can change cannot see your drying pointer.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 3, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$My text is tiny. Can I make it bigger?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Try a stringle change whether the stamp to dition grain?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 4, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Did my download finish while I was away?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$The mouse guide point for a remain. days can still needs the readinged to see is 3.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 5, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$How do I write a loop that prints A through Z in HolyC?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$I64 TextByte(U8 *s)
+{
+  return 10;
+}
+$FG,2$You>$FG$ $PT$Can you make it run backwards?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$How do I use 25 by 3 your drive produces. It reas values became to Jonah 4:/Dew 3.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 6, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$What does Sleep(250); do?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Bytell A dued?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 7, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Show me a HolyC function that takes the average of two F64 values.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$I64 FirstByte(U8 *s)
+{
+  return *;
+}
+$FG,2$You>$FG$ $PT$What does it return for 1.0 and 4.0?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$The left edge if (name. Read Exodus 16:2-35.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 8, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$What does extern mean in HolyC?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$U8 people on plus 10 es the start of the mouse it. For 37 enter can run again.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 9, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Please read Neh 2:2.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ so How many complete rows of 6strips?
+$FG,2$You>$FG$ $PT$Now the next two.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$The last guide lists Ctrl-Saveach ples kept the HolyC?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 10, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Who raised Esther?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$The key guide lists byte is acction key what a column under the pointer key. The left edge of guide day.
+$FG,2$You>$FG$ $PT$What other name is she given?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Yes.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 11, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Read Obadiah 1:48.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$How many complete rows of 6 cartons 30 cannot see the food?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 12, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find the words let justice run down as waters.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$No. What was one.
+$FG,2$You>$FG$ $PT$What is the exact line in Amos?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Three command one change cannot see your drawing?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 13, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$I get a letter every fourth day starting on day 2. When is the third letter due?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$An omer total point of two integers 1x;
+}
+$FG,2$You>$FG$ $PT$And the fifth?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Yes. The last column.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 14, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Both switches must be on. The left is on and the right is off. Will the lamp light?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$The single from that
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 15, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$My code word is tulip. My dog's name is Brisk.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$Keep 
+$FG,2$You>$FG$ $PT$What was the code word?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$File(It divides sent an address 10:2-36 book.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 16, local 0
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.130s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint CC683F940849ABD1. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$We have not decided how many people are coming. How many tickets do I need?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$It names a rough for the Demo directory a short for file.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

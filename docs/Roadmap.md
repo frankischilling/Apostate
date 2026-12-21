@@ -41,7 +41,8 @@ when both machines use the same files.
    run](Duration.md) improved recall but still tied on all three sets.
    The [expanded set](Wide.md) doubles the conversations. Score the 25
    questions about these topics separately from the original 75.
-   [The comparison](Breadth.md) found no gain on either group.
+   [Both machines](Breadth.md) scored 0/75 and 0/25 with Wide alone.
+   Local help raised those scores to 24/75 and 4/25.
    Count [corrections in chat](Conversation.md) separately from the
    model's answers. Check what remains after a reset.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.

@@ -6,6 +6,12 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [W541 comparison](Breadth.md#physical-thinkpad-w541) is complete.
+Leave `C:/APWIDE` and the earlier test folders intact. The W541
+returned to Linux. Ask before each physical reboot. Next, measure
+how long chat takes to stop during a prompt and a reply. Include
+the newer conversation checks in the next hardware run.
+
 The [conversation check](Conversation.md) at
 `86e2cef8e5d2e94375805000a4c10db3ac88a516` used the original Elijah
 pair on four VMware CPUs. Local features scored 28/75. Corrections and
@@ -21,7 +27,8 @@ Trainer `8bb0c466907f62b762a2dadadc372c54556e2163` used 192 conversations,
 The [test driver](../tests/WIDETEST.HC) at
 `f4388278d55182811f526fdf83f854bb45e0827e` tested Wide
 `CC683F940849ABD1` with the original BPE and version 2 framing.
-Wide scored 0/75 alone and 24/75 with local features on VMware.
+Wide scored 0/75 alone and 24/75 with local features on both systems.
+All 65 inputs matched and the W541 produced all 18 outputs.
 Keep the 25 [related questions](../tests/related.tsv) separate.
 Elijah, Twice and Wide each scored zero alone and four with the reader
 on that set. Keep Elijah as the default.
@@ -29,9 +36,8 @@ on that set. Keep Elijah as the default.
 The [launcher fix](Live.md#two-installed-launchers) at
 `240c189b568b2c480d8807040cb02a3a9877e945` passed in three disposable
 VMware guests. The two shipped versions gave the same answers. The
-edited file produced a warning on both turns. Repeat the live test
-on the W541 with the next candidate. Leave the installed launcher
-alone.
+edited file produced a warning on both turns. On the W541, Wide recognized
+the installed launcher on both turns and printed the editor command.
 
 The [combined driver](Device2.md) at
 `f3fb3e3920b3b457eabdd624fefade7659793614` produced all 25 outputs
@@ -55,8 +61,8 @@ original BPE, format 2 and FNV64 `922EDDFF0B520255`. Training recall
 rose to 126/128 with Q8 and the usual penalty. In VMware all three models
 scored 0/75 alone and 24/75 with local features. Keep Elijah as the default.
 
-Keep the question sets out of training and retrieval. The next run
-doubles the number of conversations at the same model size.
+Keep the question sets out of training and retrieval. The expanded run
+doubled the number of conversations at the same model size.
 
 ## Earlier VMware checks
 
@@ -240,6 +246,7 @@ test for Twice on the combined set. `WideDone` holds the two verified
 saves and training disk. `Rel03` stopped with a compiler exception.
 `Rel04` has the full VMware comparison and paired model. `APWIDE` and
 `apwide-inputs.sha256` identify the 65 inputs for the physical run.
+`WideCode` holds the tested revision. `HWWide` has all 18 outputs.
 `Fact02` exposed a missing preposition. `Fact03` holds the corrected
 chat test, time checks and all four sets of paired replies.
 
