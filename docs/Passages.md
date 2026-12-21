@@ -1,6 +1,8 @@
 # Following a passage in conversation
 
 [The next run](Tracing.md) repeats the comparison with more HolyC exercises.
+The [current search](ScriptureSearch.md) also reads across chapter
+boundaries and lets you choose between matching passages.
 
 On 21 December 2026 we tested `c06c41a956e3ca7e0da493e2049a58fb10a32b39`
 in UnholyOS on VMware with four vCPUs and 4 GiB. We used the shipped

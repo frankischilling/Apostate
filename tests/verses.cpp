@@ -69,7 +69,7 @@ static void transcript(const char *path,const Passages &kjv,bool context=false)
     expect("Which chapter and verse do you mean in that book?");
     expect("The full wording differs. More than one verse has that ending.\n"
            " I find those words in Matthew 14:32 and Mark 4:37.");
-    expect("I cannot find that wording in a single KJV verse.");
+    expect("I cannot find that wording in ");
     expect("Which passage shall I continue?");
     const std::string intro="I found one verse containing those clues.\n Genesis 25:33 (KJV)\n";
     expect(intro+std::string(kjv.at({0,25,33}))+"\n");
@@ -96,7 +96,7 @@ static void transcript(const char *path,const Passages &kjv,bool context=false)
     expect(missing);
     expect(missing);
     passage(43,"John",3,16,16);
-    expect("Please give one verse or a range within one chapter.");
+    expect("Please give one verse or ");
     expect("Which book do you mean?");
     passage(43,"John",3,1,8);
     passage(43,"John",3,9,9);
@@ -112,10 +112,53 @@ static void transcript(const char *path,const Passages &kjv,bool context=false)
   std::cout<<"Checked "<<turn<<" scripted responses and "<<quotes<<" printed verses\n";
 }
 
+static void quotations(const char *path,const Passages &kjv)
+{
+  std::ifstream file(path,std::ios::binary);
+  if (!file) throw std::runtime_error("Cannot read transcript");
+  const std::string text(std::istreambuf_iterator<char>{file},{});
+  constexpr std::string_view books[]={
+    "Genesis","Exodus","Leviticus","Numbers","Deuteronomy",
+    "Joshua","Judges","Ruth","1 Samuel","2 Samuel",
+    "1 Kings","2 Kings","1 Chronicles","2 Chronicles","Ezra",
+    "Nehemiah","Esther","Job","Psalms","Proverbs",
+    "Ecclesiastes","Song of Songs","Isaiah","Jeremiah","Lamentations",
+    "Ezekiel","Daniel","Hosea","Joel","Amos",
+    "Obadiah","Jonah","Micah","Nahum","Habakkuk",
+    "Zephaniah","Haggai","Zechariah","Malachi","Matthew",
+    "Mark","Luke","John","Acts","Romans",
+    "1 Corinthians","2 Corinthians","Galatians","Ephesians","Philippians",
+    "Colossians","1 Thessalonians","2 Thessalonians","1 Timothy","2 Timothy",
+    "Titus","Philemon","Hebrews","James","1 Peter",
+    "2 Peter","1 John","2 John","3 John","Jude",
+    "Revelation",
+  };
+  const std::regex heading(R"((?:Apostate>\$FG\$|\n) ?([1-3]? ?[A-Za-z][A-Za-z ]*) ([0-9]+):([0-9]+) \(KJV\)\n)");
+  size_t verified=0,total=0;
+  for (size_t pos=0;(pos=text.find(" (KJV)\n",pos))!=text.npos;pos+=7) ++total;
+  for (std::sregex_iterator it(text.begin(),text.end(),heading),end;it!=end;++it) {
+    const auto &entry=*it;
+    const auto name=entry[1].str();
+    const auto book=std::find(std::begin(books),std::end(books),name);
+    if (book==std::end(books)) throw std::runtime_error("Unknown printed book "+name);
+    const auto chapter=std::stoull(entry[2]),number=std::stoull(entry[3]);
+    const auto verse=kjv.at({static_cast<U64>(book-std::begin(books)),chapter,number});
+    const size_t start=entry.position()+entry.length();
+    if (text.compare(start,verse.size(),verse) || text.at(start+verse.size())!='\n')
+      throw std::runtime_error("Quotation differs in "+name+" "+entry[2].str()+":"+entry[3].str());
+    ++verified;
+  }
+  if (!verified || verified!=total) throw std::runtime_error("Missing or malformed quotation");
+  std::cout<<"Matched "<<verified<<" printed verses in "<<path<<'\n';
+}
+
 int main(int argc,char **argv)
 try {
   static_assert(std::endian::native==std::endian::little);
-  if (argc<3 || argc>5) throw std::runtime_error("Usage: verses expanded-kjv VERSES.BIN [READ.DD [CONTEXT.DD]]");
+  const bool quote_mode=argc>1 && std::string_view(argv[1])=="--quotes";
+  if (quote_mode) { ++argv; --argc; }
+  if (argc<3 || (quote_mode?argc<4:argc>5))
+    throw std::runtime_error("Usage: verses [--quotes] expanded-kjv VERSES.BIN [report.DD ...]");
   std::ifstream in(argv[1],std::ios::binary),rows(argv[2],std::ios::binary);
   if (!in || !rows) throw std::runtime_error("Missing KJV or guest export");
   const std::string text(std::istreambuf_iterator<char>{in},{});
@@ -163,8 +206,12 @@ try {
   }
   if (rows.peek()!=std::char_traits<char>::eof()) throw std::runtime_error("Extra guest rows");
   std::cout<<"Matched "<<index.size()<<" verses, "<<chapters<<" chapters and "<<books<<" books\n";
-  if (argc>=4) transcript(argv[3],kjv);
-  if (argc==5) transcript(argv[4],kjv,true);
+  if (quote_mode) {
+    for (int i=3;i<argc;i++) quotations(argv[i],kjv);
+  } else {
+    if (argc>=4) transcript(argv[3],kjv);
+    if (argc==5) transcript(argv[4],kjv,true);
+  }
 } catch (const std::exception &e) {
   std::cerr<<e.what()<<'\n';
   return 1;

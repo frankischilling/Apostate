@@ -30,7 +30,10 @@ when both machines use the same files.
    verifies links, excerpts and follow-ups against the installed files.
    Use the installed numbered KJV. Check book boundaries, abbreviations,
    ranges, [phrase search and follow-ups](Passages.md) and invalid verses. Require exact quotations and a
-   separate interpretation. Run [safe HolyC exercises](Tracing.md) only in a disposable VM.
+   separate interpretation. The [Scripture search check](ScriptureSearch.md)
+   covers exact phrases across verse breaks, repeated matches and
+   chapter-spanning ranges. Run [safe HolyC exercises](Tracing.md)
+   only in a disposable VM.
    The [runtime lesson check](RuntimeLessons.md) verifies five complete
    listings and installed declaration links. Repeat its chats on the W541.
 5. **Teach all four skills.** Record source, author and redistribution terms

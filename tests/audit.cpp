@@ -225,6 +225,7 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
     exclude("tests/ordering.tsv",0x40c0eea05a15db96ULL);
     exclude("tests/reason3.tsv",0x3a3dd5c199f3945dULL);
     exclude("tests/runtime.tsv",0x9239b36d9635b4d4ULL);
+    exclude("tests/scripture-search.tsv",0x842bef2217f02c72ULL);
   }
   auto map=read("learn/FAMILIES.TSV");
   auto appendMap=[&](const fs::path &source) {

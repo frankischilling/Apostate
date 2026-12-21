@@ -19,8 +19,16 @@ class ApNote
   U8 *tags,*reference,*reading;
 };
 
+class ApBibleChoices
+{
+  I64 first[2],last[2],count;
+  U8 words[260];
+  Bool spans;
+};
+
 class ApBible
 {
+  ApBibleChoices choices;
   ApNote notes[32];
   U8 *guide;
   I64 entries;
@@ -29,6 +37,12 @@ class ApBible
   I64 first[67],count,last,through,pending;
   Bool tried;
 };
+
+U0 ApForgetPassage(ApBible *b)
+{
+  b->last=b->through=b->pending=-1;
+  b->choices.count=0;
+}
 
 U0 ApCloseBible(ApBible *b)
 {
@@ -171,7 +185,7 @@ Bool ApIndexBible(ApBible *b)
     *out++='|';
   }
   *out=0;
-  b->last=b->through=-1;
+  ApForgetPassage(b);
   return TRUE;
 }
 
@@ -202,19 +216,23 @@ I64 ApFindVerse(ApBible *b,I64 book,I64 chapter,I64 number)
   return -1;
 }
 
-I64 ApPhrase(ApBible *b,U8 *words,I64 from=0)
+I64 ApWordVerse(ApBible *b,U8 *hit,I64 lo)
 {
-  U8 *hit;
-  I64 lo=from,hi,i;
-  if (!words[1] || from<0 || !ApOpenBible(b) || from>=b->count) return -1;
-  hit=StrMatch(words,b->words+b->v[from].key);
-  if (!hit) return -1;
-  hi=b->count;
+  I64 hi=b->count,i;
   while (lo+1<hi) {
     i=(lo+hi)/2;
     if (b->words+b->v[i].key<=hit) lo=i;
     else hi=i;
   }
   return lo;
+}
+
+I64 ApPhrase(ApBible *b,U8 *words,I64 from=0)
+{
+  U8 *hit;
+  if (!words[1] || from<0 || !ApOpenBible(b) || from>=b->count) return -1;
+  hit=StrMatch(words,b->words+b->v[from].key);
+  if (!hit) return -1;
+  return ApWordVerse(b,hit,from);
 }
 #endif

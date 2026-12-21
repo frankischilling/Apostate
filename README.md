@@ -21,10 +21,11 @@ for follow-ups, editing and tests.
 ## What works so far
 
 On VMware the [current chat](docs/RuntimeLessons.md) passed **35/75**
-mixed questions and **25/25** HolyC runtime turns with local features.
-The [comparison check](docs/Ordering.md) also passed **25/25**. Elijah
-alone scored **0/75** on the mixed questions and **0/25** on each of
-the two focused sets. The mixed questions guided development.
+mixed questions with local features. It passed **25/25** each on
+[HolyC runtime calls](docs/RuntimeLessons.md), [comparisons](docs/Ordering.md)
+and [KJV phrase searches and ranges](docs/ScriptureSearch.md).
+Elijah alone scored **0/75** on the mixed questions and **0/25** on
+each focused set. The mixed questions guided development.
 
 [Wide](docs/Breadth.md) passed **24/75 on both VMware and the ThinkPad
 W541** with local help. This run predates conversation notes. It

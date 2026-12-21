@@ -6,6 +6,14 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [Scripture search check](ScriptureSearch.md) passed 25/25 focused
+turns with local features and 0/25 with the model alone. It verified
+all quoted words, including phrases across verse breaks and ranges
+across chapters. The reader now lets you pick from repeated matches.
+Earlier mixed and related scores stayed at 35/75 and 5/25. The
+current one-command kit includes the Scripture check and passed its
+VMware rehearsal. The W541 still needs that kit's hardware run.
+
 The [runtime lesson check](RuntimeLessons.md) passed 25/25 turns with
 local features and 0/25 with the shipped weights alone on VMware.
 The mixed score rose from 31/75 to 35/75. All five printed functions
