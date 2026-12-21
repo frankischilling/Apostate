@@ -1,8 +1,9 @@
 // Keep the same seed, prefill and prompt as ElijahBench. Time with the TSC.
-U0 ApMeasure(ElijahSess *s,I64 prefill)
+U64 ApMeasure(ElijahSess *s,I64 prefill)
 {
   I64 i,t0,t1,t2,first;
-  I32 tid;
+  I32 tid,trace[50];
+  U64 h=0xCBF29CE484222325;
   F64 freq=ToF64(cnts.time_stamp_freq);
   ApReset(s);
   s->rng=0x5C0FFEE13;
@@ -15,19 +16,24 @@ U0 ApMeasure(ElijahSess *s,I64 prefill)
     tid=ElijahSampleLogits(s->m,s->act,0.55,20,0.88,1.12,
                            s->hist,s->hist_n,&s->rng);
     if (!i) first=GetTSC;
+    trace[i]=tid;
     ElijahFeedToken(s,tid);
   }
   t2=GetTSC;
   if (t2<=t1 || first<t0 || freq<=0.0) {
     "Invalid clock sample.\n";
-    return;
+    return 0;
   }
   "prefill %d, first %d ticks, 50 tokens %d ticks\n",
     prefill,first-t0,t2-t1;
+  for (i=0;i<50;i++) h=(h^trace[i])*0x100000001B3;
+  return h;
 }
 
-U0 ApBench()
+U0 ApBench(I64 workers=0,Bool detail=FALSE)
 {
+  I64 heap=TaskMemUsed,t0=GetTSC;
+  U64 a,b;
   ElijahSess s;
   ElijahModel m;
   BpeTok *tok=CAlloc(sizeof(BpeTok));
@@ -43,15 +49,18 @@ U0 ApBench()
   MemSet(&s,0,sizeof(ElijahSess));
   s.m=&m;
   s.tok=tok;
-  ApStart;
+  ApStart(workers);
   s.act=ElijahAllocInfer(&m,ELIJAH_SEQ,ElijahQ8KVAvailable);
   g_use_god_bits=FALSE;
   "Elijah 1.5M, %s, %s KV, %d CPUs, TSC %d Hz\n",
     LinearBackendName(g_lin_simd),ElijahKVName(s.act->fast_kv),
     g_lin_ncores,cnts.time_stamp_freq;
+  if (detail)
+    "Setup %d ticks, resident task heap change %d bytes\n",GetTSC-t0,TaskMemUsed-heap;
   for (i=0;i<4;i++) {
-    ApMeasure(&s,0);
-    ApMeasure(&s,1920);
+    a=ApMeasure(&s,0);
+    b=ApMeasure(&s,1920);
+    if (detail) "Token traces %X %X\n",a,b;
   }
   g_use_god_bits=old;
   LinearStopMP;
