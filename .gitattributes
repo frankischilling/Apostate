@@ -4,6 +4,7 @@
 *.BIN -text
 data/*.TXT -text
 tests/heldout.tsv -text
+tests/transfer.tsv -text
 standalone/STUDY.TSV -text
 docs/evidence/**/*.TSV -text
 docs/evidence/**/*.DD -text

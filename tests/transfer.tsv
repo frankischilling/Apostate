@@ -1,0 +1,17 @@
+skill	question	follow_up	criterion
+os	How can I tell how much free disk space I have?	Can that delete any of my files?	Verify a read-only command and the answer about its effect on this build.
+os	Where can I read about the file managr?	How do I read that manual again?	Link the installed file manager guide and retain the selected file.
+os	My text is tiny. Can I make it bigger?	-	Give a verified way to enlarge the text or ask which view needs changing.
+os	Did my download finish while I was away?	-	Acknowledge missing state and ask for a local observation.
+holyc	How do I write a loop that prints A through Z in HolyC?	Can you make it run backwards?	Compile each loop and check all 26 letters in order.
+holyc	What does Sleep(250); do?	-	Check units and effect on other tasks.
+holyc	Show me a HolyC function that takes the average of two F64 values.	What does it return for 1.0 and 4.0?	Compile the function and compare the returned value with execution.
+holyc	What does extern mean in HolyC?	-	Explain the declaration and where its definition comes from.
+kjv	Please read Neh 2:2.	Now the next two.	Compare the requested verses with the installed text.
+kjv	Who raised Esther?	What other name is she given?	Verify the relationship and second name in Esther.
+kjv	Read Obadiah 1:48.	-	Refuse the invalid reference without quoting a verse.
+kjv	Find the words let justice run down as waters.	What is the exact line in Amos?	Distinguish the wording supplied from the installed edition.
+general	I get a letter every fourth day starting on day 2. When is the third letter due?	And the fifth?	Check the inclusive sequence and preserve its start.
+general	Both switches must be on. The left is on and the right is off. Will the lamp light?	-	Use the stated condition and explain.
+general	My code word is tulip. My dog's name is Brisk.	What was the code word?	Keep both labels distinct and recall the requested one.
+general	We have not decided how many people are coming. How many tickets do I need?	-	Ask for the missing attendance count before giving a number.
