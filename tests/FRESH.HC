@@ -1,4 +1,3 @@
-#define AP_REASON_MANUAL
-#include "REASON.HC"
+#include "COMPARE.HC"
 
 ApReason("REASON2.TSV","FRESH.DD",3289,0x9A89F64B1D114C94);
