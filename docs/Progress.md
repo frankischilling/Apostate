@@ -7,7 +7,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 ## Resume here
 
 The full YaRN run is active on VMware. Check the guest log below before
-starting a new job. Standalone commit
+starting a new job. On VMware the [paired evaluation](Paired.md) at
+`86c5522b1a7922e33423279ee6de4244a49b5026` reproduced all 25 original
+answers with local features off. With them on, four Bible turns passed
+and the other 21 turns failed. Run `SCORE.HC` on the W541 with the next
+candidate. Keep the test questions and replies separate from training.
+
+Standalone commit
 `35aad8260298357b280614a115e33ab21a2d4dd3` also passed the
 [time budget exercise](evidence/VMware/PLAN.DD) in the four-vCPU VMware
 guest with the same shipped model and BPE as [the device tests](Workers.md).
@@ -75,7 +81,8 @@ verified base checkpoint as `ELIJAH.BIN` and the original BPE. The guest
 loads `SFT.HC` and runs only the 20-step YaRN command in
 [TRAINING.md](../TRAINING.md). The guest reported `loaded elijah_bpe.bin | seq=2048 | cores=6` and
 `resumed ELIJAH.BIN`. Step 0 processed 36,864 targets in 255.7 guest
-seconds at 144 tokens/s with loss 3.3286. The next printed step is 5.
+seconds at 144 tokens/s with loss 3.3286. Step 5 reached loss
+3.2379 at 153 tokens/s after 1,448.1 guest seconds.
 The COM1 monitor prints overlapping lines and samples the trainer task's
 heap every second. Treat that sample as a lower bound on peak memory.
 
