@@ -1,0 +1,22 @@
+PASS 1 CountPositiveI32 returned 2
+PASS 2 CountZeroI32 returned 1
+PASS 3 CountOddI32 returned 2
+PASS 4 CountEvenI32 returned 2
+PASS 5 CountNegativeI64 returned 2
+PASS 6 CountNegativeI64 returned 0
+PASS 7 SumU8 returned 258
+PASS 8 ProductU8 returned 60
+PASS 9 CountNegativeI64 returned 2
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/Proof01/T10.HC,8"$ 'step' in 'CheckFix10'
+PASS 10 declarations
+PASS 11 declarations
+PASS 12 declarations
+PASS 1 SumI64
+PASS 2 SumI64
+PASS 3 SumF64
+PASS 4 ProductF64
+PASS 5 ProductI32
+PASS 6 CountNonzeroU8
+PASS 7 CountNonzeroU8
+
