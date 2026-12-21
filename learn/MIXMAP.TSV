@@ -1,0 +1,7 @@
+split	first	last	skill	family	source	terms
+train	193	224	general	weighed-objects	learn/MIXDATA.HC	Apostate
+train	225	256	general	elapsed-race-times	learn/MIXDATA.HC	Apostate
+train	257	288	general	shelf-inventory	learn/MIXDATA.HC	Apostate
+train	289	320	general	sealed-reports	learn/MIXDATA.HC	Apostate
+train	321	352	general	delivery-note-revision	learn/MIXDATA.HC	Apostate
+train	353	384	general	fixed-interval-patterns	learn/MIXDATA.HC	Apostate
