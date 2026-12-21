@@ -41,7 +41,9 @@ when both machines use the same files.
    music and webcam use while the model answers and while idle. Aim for at
    least five generated tokens per second after a short prompt. Try about 7M
    and 15M parameters only if data quality and measured training cost support
-   those runs. Keep the smallest model that ties on quality and usability.
+   those runs. [The size check](Sizes.md) covers two possible designs, the
+   optimizer limits and the memory needed for long contexts. Keep the
+   smallest model that ties on quality and usability.
 
 [Progress](Progress.md) records the next runnable step and outstanding tests.
 A selection stays provisional until the same commit and files pass on the
