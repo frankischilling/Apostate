@@ -6,12 +6,18 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [reply-only training run](ReplyTraining.md) reached 192 updates and
+137,015 reply targets in VMware. It recalled 170 of 259 replies under
+the usual Q8 settings, up from Wide's 97. All three models missed the
+25 new reasoning turns. Keep Elijah as the default. Use fresh problem
+families for the next blind test.
+
 The [Escape check](Escape.md) at `e98cc5a965601d08c682bb98eabf494b0b6e3f39`
-passed on VMware with the original pair. It caught the first prompt
-batch, kept the partial reply and stopped the workers. The four sets
-of replies matched the earlier build except for load times and live
-CPU readings. Repeat on the W541 with the same pair, then try typing,
-playing music and viewing the camera while the app answers.
+passed in VMware and on the W541 with the original pair. Both caught the
+first prompt batch, kept the partial reply and stopped the workers. The
+VMware rerun matched the earlier answers apart from load times and live
+CPU readings. The W541 returned to Linux. Leave `C:/APESC` intact. The
+next hardware run needs the conversation and live desktop checks.
 
 The [W541 comparison](Breadth.md#physical-thinkpad-w541) is complete.
 Leave `C:/APWIDE` and the earlier test folders intact. Ask before

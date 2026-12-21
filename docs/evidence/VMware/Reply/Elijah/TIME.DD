@@ -1,0 +1,19 @@
+Clock check Answer training comparison, F64 file 9BA5E0CB0028ADC6, BPE 438C6D9DA6454555.
+Before 2188125167 ticks in 0.745236 seconds
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3058320866 Hz
+Setup 83378968 ticks, resident task heap change 5651664 bytes
+prefill 0, first 1257938 ticks, 50 tokens 18826276 ticks
+prefill 1920, first 840628246 ticks, 50 tokens 38943530 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 1684448 ticks, 50 tokens 20012832 ticks
+prefill 1920, first 848072164 ticks, 50 tokens 33777577 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2247984 ticks, 50 tokens 15226106 ticks
+prefill 1920, first 897042536 ticks, 50 tokens 34647790 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2821351 ticks, 50 tokens 14586297 ticks
+prefill 1920, first 889266340 ticks, 50 tokens 31608135 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+During 3787703910 ticks in 1.287040 seconds
+After 2185845164 ticks in 0.744460 seconds
+

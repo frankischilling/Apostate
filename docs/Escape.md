@@ -47,6 +47,25 @@ quit. All 256 terminal bytes still rendered as expected. The four
 apart from load times and the live CPU estimates. The host checker
 rechecked the Bible quotations and missing references in all four.
 
+## Physical ThinkPad W541
+
+The [W541 probe](evidence/W541/Escape/STOP.DD) ran the same source
+revision and model pair from `C:/APESC` on 21 December 2026. It used
+four CPUs, SSE2, Q8 KV and kernel FNV64 `C90195EE2EEC2DB5`. The 61
+staged inputs matched when read back in Linux. The four stop positions,
+token counts and printed follow-up matched VMware.
+
+| Escape held during | Prefill | Time from held bit to stop | Through worker shutdown |
+| --- | ---: | ---: | ---: |
+| Prompt | 0 tokens | 2.84 µs | 5.75 µs |
+| Reply | 0 tokens | 3.56 µs | 6.68 µs |
+| Prompt | 1,920 tokens | 4.63 µs | 7.93 µs |
+| Reply | 1,920 tokens | 3.54 µs | 7.45 µs |
+
+The two samples both measured 2.494 GHz. Like the VMware probe, this
+starts timing when a task sets the held bit. The W541 saved only
+`STOP.DD` on this boot. We still need the desktop and conversation tests.
+
 ## Repeat on VMware or the W541
 
 Copy `tests/STOP.HC` into a fresh [standalone folder](../APOSTATE.md#prepare-a-standalone-copy)

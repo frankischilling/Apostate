@@ -241,6 +241,9 @@ settings and a separate test on four CPUs. Its answers still fail the
 model-only test. Keep the original files. The [longer run](docs/Duration.md)
 also failed to answer new questions on its own. See [how to repeat
 the comparison](docs/Recall.md) with three sets and a clock check.
+The [reply-only experiment](docs/ReplyTraining.md) uses the same
+192 conversations and starting checkpoint as Wide. Keep its weights
+and resume records together in a separate folder.
 
 For your own conversations with multiline code, follow the [longer
 training guide](docs/LongSamples.md). It uses a separate trainer and

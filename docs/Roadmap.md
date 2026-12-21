@@ -43,6 +43,8 @@ when both machines use the same files.
    questions about these topics separately from the original 75.
    [Both machines](Breadth.md) scored 0/75 and 0/25 with Wide alone.
    Local help raised those scores to 24/75 and 4/25.
+   [Reply-only training](ReplyTraining.md) improved training recall.
+   It gave no reliable answers on 25 new reasoning turns without lookup.
    Count [corrections in chat](Conversation.md) separately from the
    model's answers. Check what remains after a reset.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.
