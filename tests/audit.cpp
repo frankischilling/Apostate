@@ -188,19 +188,31 @@ static std::string words(const std::string &s)
   return out;
 }
 
-static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path)
+static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
+                                   std::vector<std::vector<int>> *sequences=nullptr)
 {
   const auto data=read(path),all=" "+words(data)+" ",listings=read("learn/CHECKS.HC");
-  std::istringstream tests(read("tests/heldout.tsv",0xbb7820ae9edca4bfULL));
   std::string line,skill,question,follow;
-  std::getline(tests,line);
-  while (std::getline(tests,line)) {
-    std::istringstream row(line);
-    check(bool(std::getline(row,skill,'\t') && std::getline(row,question,'\t') &&
-               std::getline(row,follow,'\t')),"Missing prompt");
-    for (auto &prompt:{question,follow}) if (prompt!="-")
-      check(all.find(" "+words(prompt)+" ")==all.npos,"Test prompt in training text");
-  }
+  auto exclude=[&](const fs::path &source,std::uint64_t id) {
+    std::istringstream tests(read(source,id));
+    int rows=0,turns=0;
+    std::getline(tests,line);
+    while (std::getline(tests,line)) {
+      std::istringstream row(line);
+      check(bool(std::getline(row,skill,'\t') && std::getline(row,question,'\t') &&
+                 std::getline(row,follow,'\t')),"Missing prompt");
+      ++rows;
+      for (auto &prompt:{question,follow}) if (prompt!="-") {
+        ++turns;
+        check(!prompt.empty() && prompt.size()<=255 &&
+              all.find(" "+words(prompt)+" ")==all.npos,"Invalid or overlapping prompt in "+source.string());
+      }
+    }
+    check(rows==16 && turns==25,"Unexpected question count");
+  };
+  exclude("tests/heldout.tsv",0xbb7820ae9edca4bfULL);
+  exclude("tests/transfer.tsv",0xbb99e8c37e06de43ULL);
+  exclude("tests/novel.tsv",0x94a42579899ae0b7ULL);
   std::istringstream families(read("learn/FAMILIES.TSV"));
   std::map<std::string,std::string> split;
   std::vector<std::string> domain;
@@ -238,7 +250,15 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path)
       check(!msg.empty() && msg.size()<=8192,"Bad message size");
       for (unsigned char c:msg)
         check(c=='\n' || c=='\t' || (c>=32 && c<=126),"Non-ASCII input or reserved ID");
-      n+=bpe.count(msg)+1+(i%2);
+      auto ids=bpe.encode(msg);
+      n+=ids.size()+1+(i%2);
+      if (sequences) {
+        if (!i) sequences->emplace_back();
+        auto &seq=sequences->back();
+        seq.push_back(1+i%2);
+        seq.insert(seq.end(),ids.begin(),ids.end());
+        if (i%2) seq.push_back(3);
+      }
     }
     if (lengths.size()>=24 && lengths.size()<36) {
       check(listings.find(messages[1]+"\n")!=listings.npos,"Untested HolyC listing");
@@ -271,6 +291,59 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path)
   for (int steps:{1,96})
     std::cout<<steps<<" updates on 15 CPUs: "<<sampled(lengths,steps,15,15)<<" targets\n";
   return lengths;
+}
+
+
+// Rebuild the training IDs independently. Validate every next-token
+// target and recompute the guest's answer counts from its decisions.
+static void recall(const Bpe &bpe,const fs::path &path)
+{
+  std::vector<std::vector<int>> seq;
+  lessons(bpe,"learn/TRAIN.TSV",&seq);
+  const auto raw=read(path/"RECALL.BIN"),log=read(path/"RECALL.DD");
+  check(raw.size()==6989*32 && log.find("Verified RECALL.BIN.")!=log.npos,
+        "Incomplete recall test");
+  struct Counts {
+    int hits=0,first=0,exact=0,bad=0;
+  };
+  std::array<Counts,4> score{};
+  size_t offset=0;
+  int replies=0,tokens=0;
+  for (size_t i=0;i<seq.size();i++) {
+    const auto &ids=seq[i];
+    int who=0;
+    for (size_t t=0;t+1<ids.size();t++) {
+      if (ids[t]==1 || ids[t]==2) who=ids[t];
+      if (ids[t]==3) who=0;
+      const int target=ids[t+1];
+      auto col=[&](int k) { return field<std::int32_t>(raw,offset+4*k); };
+      check(col(0)==int(i) && col(1)==int(t) && col(2)==who && col(3)==target,
+            "Next-token mismatch at byte "+std::to_string(offset));
+      replies+=ids[t]==2;
+      tokens+=who==2;
+      for (int k=0;k<4;k++) {
+        const auto id=col(4+k);
+        check(id>=0 && id<1024,"Bad prediction ID");
+        if (who==2) {
+          auto &s=score[k];
+          if (ids[t]==2) { s.bad=0; s.first+=id==target; }
+          s.hits+=id==target;
+          s.bad+=id!=target;
+          s.exact+=target==3 && !s.bad;
+        }
+      }
+      offset+=32;
+    }
+  }
+  check(replies==128 && offset==raw.size(),"Wrong reply count or trailing bytes");
+  int index=0;
+  for (const auto &s:score) {
+    std::ostringstream row;
+    row<<"Path "<<index++<<", tokens "<<s.hits<<"/"<<tokens<<", starts "<<s.first<<"/"
+       <<replies<<", complete "<<s.exact<<"/"<<replies<<".\n";
+    check(log.find(row.str())!=log.npos,"Different totals for "+row.str());
+    std::cout<<row.str();
+  }
 }
 
 // Validate the fixed PAUSE.HC and CONTINUE.HC experiment on two boots.
@@ -366,17 +439,22 @@ static void manifest(const char *path,const Bytes &model,const Bytes &bpe,bool f
 
 int main(int argc,char **argv)
 try {
+  const bool answers=argc==3 && std::string(argv[1])=="--recall";
   const bool resume=argc==4 && std::string(argv[1])=="--resume";
   const bool measure=argc==4 && std::string(argv[1])=="--tokens";
   const bool training=argc==3 && std::string(argv[1])=="--lessons";
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --recall directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (answers) {
+    recall(bpe,argv[2]);
+    return 0;
+  }
   if (resume) {
     restart(lessons(bpe,"learn/TRAIN.TSV"),argv[2],argv[3]);
     return 0;

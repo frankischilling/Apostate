@@ -45,10 +45,14 @@ struct Chat {
   static constexpr View user="$FG,2$You>$FG$ $PT$";
   static constexpr View bot="$PT$$FG$$BG$$FG,5$Apostate>$FG$";
 
-  void start(int row,int local)
+  void start(int row,int local,const std::string &identity)
   {
     take(doc,"Row "+std::to_string(row)+", local "+std::to_string(local)+"\n");
     auto header=until(doc,user);
+    if (!identity.empty())
+      check(header.find(identity)!=header.npos &&
+            header.find("MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs")!=header.npos,
+            "Unexpected checkpoint or worker settings");
     check(header.find("Apostate>$FG$")==header.npos &&
           (header.find("Ask for a KJV passage")!=header.npos)==bool(local),"Bad mode");
     take(doc,user);
@@ -92,12 +96,22 @@ int main(int argc,char **argv)
 try {
   const bool context=argc>1 && std::string(argv[1])=="--context";
   if (context) { ++argv; --argc; }
-  check(argc==6 || argc==7,"Usage: paired [--context] prompts.tsv ALONE.DD LOCAL.DD KJV VERSES.BIN [ELVAL.DD]");
+  std::string identity;
+  if (argc>=3 && std::string(argv[1])=="--pair-id") {
+    const std::string id=argv[2];
+    check(!id.empty() && id.size()<=16 && id.find_first_not_of("0123456789ABCDEF")==id.npos,
+          "Use the uppercase FNV64 identifier from the verified pair");
+    identity=id=="9BA5E0CB0028ADC6"?"Elijah baseline.":"Framed checkpoint "+id+".";
+    argc-=2;
+    argv+=2;
+  }
+  check(argc==6 || argc==7,"Usage: paired [--context] [--pair-id ID] prompts.tsv ALONE.DD LOCAL.DD KJV VERSES.BIN [ELVAL.DD]");
   const auto prompts=read(argv[1]);
   std::uint64_t digest=14695981039346656037ULL;
   for (unsigned char c:prompts) digest=(digest^c)*1099511628211ULL;
   const bool second=digest==0xbb99e8c37e06de43ULL;
-  check((second && argc==6) || digest==0xbb7820ae9edca4bfULL,"Check the frozen prompts and control");
+  const bool novel=digest==0x94a42579899ae0b7ULL;
+  check(((second || novel) && argc==6) || digest==0xbb7820ae9edca4bfULL,"Check the frozen prompts and control");
   std::istringstream questions(prompts);
   const auto a=read(argv[2]),b=read(argv[3]),kjv=read(argv[4]),index=read(argv[5]);
   const auto baseline=argc==7?read(argv[6]):"";
@@ -111,8 +125,8 @@ try {
     std::istringstream fields(line);
     check(bool(std::getline(fields,skill,'\t') && std::getline(fields,q,'\t') &&
                std::getline(fields,follow,'\t') && std::getline(fields,criterion)),"Bad input row");
-    off.start(++row,0);
-    on.start(row,1);
+    off.start(++row,0,identity);
+    on.start(row,1,identity);
     for (int t=1;t<=(follow=="-"?1:2);t++) {
       const auto &prompt=t==1?q:follow;
       auto raw=off.answer(prompt),local=on.answer(prompt);
@@ -124,6 +138,19 @@ try {
       }
       ++turns;
       changes+=raw!=local;
+      if (novel) {
+        if (row==9) {
+          const auto expected=verse(kjv,index,21,"Ecclesiastes",3,t);
+          check(local.starts_with(expected+"My reading: ") &&
+                local.find("(KJV)",expected.size())==local.npos,key+" reading or quotation differs");
+        }
+        if (row==11)
+          check(local==" I cannot find that passage in the installed KJV. Check the book, chapter and verse.\n",
+                key+" did not reject a missing chapter");
+        if (row==12 && t==1)
+          check(local==verse(kjv,index,58,"Hebrews",12,1),key+" quotation differs");
+        continue;
+      }
       if (row==9 && second && t==1)
         check(local==verse(kjv,index,16,"Nehemiah",2,2),key+" quotation differs");
       if (row==9 && !second)
@@ -153,7 +180,8 @@ try {
   check(row==16 && turns==25 && off.doc.empty() && on.doc.empty() && control.empty(),
         "Unexpected turn count or trailing text");
   std::cout<<row<<" conversations, "<<turns<<" turns, "<<changes<<" replies changed\n"
-           <<(context ? "Matched five KJV quotations and one missing reference response\n" :
+           <<(novel ? "Matched three KJV quotations and one missing chapter response\n" :
+             context ? "Matched five KJV quotations and one missing reference response\n" :
              second ? "Matched two KJV quotations and one missing verse response\n" :
                        "Matched three KJV quotations and one missing chapter response\n");
   if (argc==7) std::cout<<"All model-only replies match ELVAL.DD\n";
