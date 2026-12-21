@@ -111,7 +111,6 @@ hashes remain unchanged. The new version 2 inference pair occupies
 | `elijah_bpe.bin` or `MODEL.BPE` | `04aca4b4e50b54df0482d11ad26e4ed6ba13b386f88b8bd731cf228167741498` |
 | `MODEL.AP` | `206ad342c714d23bc94e03ddfc6e373c4f5436f2461a9213ee6fa93a31c4185c` |
 
-The W541 has run [Elijah](Replay.md) and [Seed](Seed.md#physical-w541)
-with earlier versions of the app. There is no physical result for
-Twice in this comparison. See [the combined test](Device2.md) for the
-next application run and its separate hardware status.
+The [later hardware run](Device2.md#physical-thinkpad-w541) measured
+all three pairs on the W541. Twice scored 22/75 with local help.
+The camera launcher accounted for the two lost turns.

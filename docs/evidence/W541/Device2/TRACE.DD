@@ -1,0 +1,183 @@
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 8 CPUs
+Load 0.084s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$Count positive entries in an I32 array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountPositiveI32(I32 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    if (values[i]>0) result++;
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT$Try {8,-1,0,7}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ CountPositiveI32 returns 2 for 4 elements.
+Matches values[0] values[3].
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT$Count zeros instead.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountZeroI32(I32 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    if (values[i]==0) result++;
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT${8,-1,0,7}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ CountZeroI32 returns 1 for 4 elements.
+Matches values[2].
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT$Count odd values instead.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountOddI32(I32 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    if (values[i]%2!=0) result++;
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT${3,-5,2,0}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ CountOddI32 returns 2 for 4 elements.
+Matches values[0] values[1].
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT$Use F64 instead.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Parity needs an integer array. Which integer type do you use?
+$FG,2$You>$FG$ $PT$Count even values instead.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountEvenI32(I32 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    if (values[i]%2==0) result++;
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT${3,-5,2,0}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ CountEvenI32 returns 2 for 4 elements.
+Matches values[2] values[3].
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Count negative numbers in an I64 array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountNegativeI64(I64 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    if (values[i]<0) result++;
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT$Try {-7,2,-6,4,0}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ CountNegativeI64 returns 2 for 5 elements.
+Matches values[0] values[2].
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT${}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ CountNegativeI64 returns 0 for 0 elements.
+The loop never reads the array.
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT$Make it handle an empty array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountNegativeI64(I64 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  if (count<=0) return 0;
+  for (i=0;i<count;i++)
+    if (values[i]<0) result++;
+  return result;
+}
+An empty array returns 0 before the first read. Pass NULL with a count of zero.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT$Try {3,0,2}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ CountNegativeI64 returns 0 for 3 elements.
+No element passed the test.
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT$Try {1+2}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Give up to 16 whole numbers in braces, like {1,0,3}. Each must fit I64 and lie between -9999 and 9999.
+$FG,2$You>$FG$ $PT$Try {123456789}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Give up to 16 whole numbers in braces, like {1,0,3}. Each must fit I64 and lie between -9999 and 9999.
+$FG,2$You>$FG$ $PT$Try {1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Give up to 16 whole numbers in braces, like {1,0,3}. Each must fit I64 and lie between -9999 and 9999.
+$FG,2$You>$FG$ $PT$Count positive and negative entries in that array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which shall I count first, the positive or the negative entries?
+$FG,2$You>$FG$ $PT$Sum negative values in that array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I can sum the whole array or count one kind of entry. Which do you need?
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Sum a U8 array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 SumU8(U8 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    result+=values[i];
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+Keep the result within the I64 range. This function does not check for overflow.
+$FG,2$You>$FG$ $PT${250,8}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ SumU8 returns 258 for 2 elements.
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT${-1,3}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Give up to 16 whole numbers in braces, like {1,0,3}. Each must fit U8 and lie between -9999 and 9999.
+$FG,2$You>$FG$ $PT${256}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Give up to 16 whole numbers in braces, like {1,0,3}. Each must fit U8 and lie between -9999 and 9999.
+$FG,2$You>$FG$ $PT$Product instead.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 ProductU8(U8 *values,I64 count)
+{
+  I64 i;
+  I64 result=1;
+  for (i=0;i<count;i++)
+    result*=values[i];
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+Keep the result within the I64 range. This function does not check for overflow.
+$FG,2$You>$FG$ $PT${3,4,5}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ ProductU8 returns 60 for 3 elements.
+I worked through the values here. I did not run your code.
+$FG,2$You>$FG$ $PT${255,255,255,255,255}
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ The running product is too large for this example. Try smaller values.
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Fix this line I32 top=-14 U8 step=6;
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ End the first declaration with a semicolon before the next type.
+Failing line
+I32 top=-14 U8 step=6;
+Change it to
+I32 top=-14;
+U8 step=6;
+$FG,2$You>$FG$ $PT$What is wrong with U16 n=45 I64 left= -22;?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ End the first declaration with a semicolon before the next type.
+Failing line
+U16 n=45 I64 left= -22;
+Change it to
+U16 n=45;
+I64 left= -22;
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

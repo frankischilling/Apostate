@@ -79,7 +79,9 @@ took longer than the entire control run. Use the comparison for correctness
 only. The heap samples omit other tasks and do not establish peak RAM.
 We stopped an earlier attempt before the second run finished and repeated
 both. The [original one-step and long-sample checks](evidence/VMware/Restart/LONG.DD)
-also produced their previous weights. We have no W541 restart result.
+also produced their previous weights. The [W541](Device2.md#physical-thinkpad-w541)
+later restored a one-step save within a single boot. Both steps matched
+VMware. The cross-boot result above applies to VMware alone.
 
 | Matching files | SHA-256 |
 | --- | --- |

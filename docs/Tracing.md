@@ -28,7 +28,8 @@ in the [four-vCPU guest](Baseline.md) with 4 GiB, SSE2 and Q8 KV.
 It used the [shipped Elijah 1.5M weights and BPE](Replay.md#inputs).
 The two question sets used temperature zero and a limit of 80 tokens.
 Both sets guided earlier changes. The scores help us catch regressions.
-We have no W541 results for this code.
+The [later W541 run](Device2.md#physical-thinkpad-w541) printed the same
+listings. Only the disposable guest ran them.
 
 | Set | Model alone | [Earlier reader](Passages.md) | With exercises | OS | HolyC | KJV | General |
 | --- | --- | --- | --- | ---: | ---: | ---: | ---: |

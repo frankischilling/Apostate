@@ -29,8 +29,8 @@ the exact verse again on request. It missed both questions about Esther.
 A word match alone cannot identify a person. For example, Genesis 25:33
 mentions the buyer by name but refers to the seller as “he”.
 
-There is no W541 result for this revision. Its last [paired run](Seed.md#physical-w541)
-used an earlier reader and the first instruction checkpoint.
+The [later W541 run](Device2.md#physical-thinkpad-w541) matched the
+full verse index and all 50 quotations across both reading scripts.
 
 ## Repeat the test
 
