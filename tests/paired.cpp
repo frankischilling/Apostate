@@ -111,7 +111,8 @@ try {
   for (unsigned char c:prompts) digest=(digest^c)*1099511628211ULL;
   const bool second=digest==0xbb99e8c37e06de43ULL;
   const bool novel=digest==0x94a42579899ae0b7ULL;
-  check(((second || novel) && argc==6) || digest==0xbb7820ae9edca4bfULL,"Check the frozen prompts and control");
+  const bool related=digest==0x12b73c16aab86e97ULL;
+  check(((second || novel || related) && argc==6) || digest==0xbb7820ae9edca4bfULL,"Check the frozen prompts and control");
   std::istringstream questions(prompts);
   const auto a=read(argv[2]),b=read(argv[3]),kjv=read(argv[4]),index=read(argv[5]);
   const auto baseline=argc==7?read(argv[6]):"";
@@ -139,6 +140,19 @@ try {
       ++turns;
       changes+=raw!=local;
       directions+=raw.find("HolyC prompt, type\n")!=raw.npos;
+      if (related) {
+        if (row==9) {
+          const auto expected=verse(kjv,index,41,"Mark",4,13+t);
+          check(local.starts_with(expected+"My reading: ") &&
+                local.find("(KJV)",expected.size())==local.npos,key+" reading or quotation differs");
+        }
+        if (row==11)
+          check(local==" I cannot find that passage in the installed KJV. Check the book, chapter and verse.\n",
+                key+" did not reject a missing verse");
+        if (row==12 && t==1)
+          check(local==verse(kjv,index,2,"Exodus",16,36),key+" quotation differs");
+        continue;
+      }
       if (novel) {
         if (row==9) {
           const auto expected=verse(kjv,index,21,"Ecclesiastes",3,t);
@@ -181,7 +195,8 @@ try {
   check(row==16 && turns==25 && off.doc.empty() && on.doc.empty() && control.empty(),
         "Unexpected turn count or trailing text");
   std::cout<<row<<" conversations, "<<turns<<" turns, "<<changes<<" replies changed\n"
-           <<(novel ? "Matched three KJV quotations and one missing chapter response\n" :
+           <<(related ? "Matched three KJV quotations and one missing verse response\n" :
+             novel ? "Matched three KJV quotations and one missing chapter response\n" :
              context ? "Matched five KJV quotations and one missing reference response\n" :
              second ? "Matched two KJV quotations and one missing verse response\n" :
                        "Matched three KJV quotations and one missing chapter response\n");

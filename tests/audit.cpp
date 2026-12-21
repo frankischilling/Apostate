@@ -314,12 +314,13 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
 
 // Rebuild the training IDs independently. Validate every next-token
 // target and recompute the guest's answer counts from its decisions.
-static void recall(const Bpe &bpe,const fs::path &path)
+static void recall(const Bpe &bpe,const fs::path &path,bool wide)
 {
   std::vector<std::vector<int>> seq;
-  lessons(bpe,"learn/TRAIN.TSV",&seq);
+  lessons(bpe,wide?path/"WIDE.TSV":fs::path("learn/TRAIN.TSV"),&seq,wide);
   const auto raw=read(path/"RECALL.BIN"),log=read(path/"RECALL.DD");
-  check(raw.size()==6989*32 && log.find("Verified RECALL.BIN.")!=log.npos,
+  check(raw.size()==(wide?14949:6989)*32 && log.find("Verified RECALL.BIN.")!=log.npos &&
+        log.find(wide?"training data 43F4B809459FC0D4.":"training data 969898779514AD4F.")!=log.npos,
         "Incomplete recall test");
   struct Counts {
     int hits=0,first=0,exact=0,bad=0;
@@ -353,7 +354,7 @@ static void recall(const Bpe &bpe,const fs::path &path)
       offset+=32;
     }
   }
-  check(replies==128 && offset==raw.size(),"Wrong reply count or trailing bytes");
+  check(replies==(wide?259:128) && offset==raw.size(),"Wrong reply count or trailing bytes");
   int index=0;
   for (const auto &s:score) {
     std::ostringstream row;
@@ -466,7 +467,8 @@ try {
   const bool wide=(argc==3 || argc==4) && std::string(argv[1])=="--wide";
   const bool device=argc==3 && std::string(argv[1])=="--device";
   const bool extended=argc==3 && std::string(argv[1])=="--extended";
-  const bool answers=argc==3 && std::string(argv[1])=="--recall";
+  const bool more=argc==3 && std::string(argv[1])=="--recall-wide";
+  const bool answers=more || (argc==3 && std::string(argv[1])=="--recall");
   const bool resume=argc==4 && std::string(argv[1])=="--resume";
   const bool measure=argc==4 && std::string(argv[1])=="--tokens";
   const bool training=argc==3 && std::string(argv[1])=="--lessons";
@@ -475,7 +477,7 @@ try {
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
   check(argc<=2 || wide || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | --device directory | --extended directory | --recall directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
   if (wide) {
@@ -500,7 +502,7 @@ try {
     return 0;
   }
   if (answers) {
-    recall(bpe,argv[2]);
+    recall(bpe,argv[2],more);
     return 0;
   }
   if (resume) {

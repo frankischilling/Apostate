@@ -75,17 +75,24 @@ Bool ApRecall(ApSet *data,ElijahModel *q,ElijahTrainModel *m)
   return ok;
 }
 
-U0 ApRecallTest()
+U0 ApRecallTest(Bool wide=FALSE)
 {
   I64 size=0,v,line;
   U64 id=ApPairId(,,,&v);
-  U8 *raw;
+  U8 *raw,*path="TRAIN.TSV";
+  I64 expected=13349;
+  U64 key=0x969898779514AD4F;
   ElijahTrainModel m;
   ElijahModel q;
   BpeTok *tok;
   ApSet data;
+  if (wide) {
+    path="WIDE.TSV";
+    expected=28800;
+    key=0x43F4B809459FC0D4;
+  }
   if (!id || v!=2 || mp_cnt<4 || FileFind("RECALL.DD") || FileFind("RECALL.BIN") ||
-      ApId("TRAIN.TSV",13349)!=0x969898779514AD4F) return;
+      ApId(path,expected)!=key) return;
   raw=FileRead("MODEL.BIN",&size);
   if (!ApFiniteModel(raw,size)) {
     Free(raw);
@@ -95,9 +102,9 @@ U0 ApRecallTest()
   WinMax;
   AutoComplete(OFF);
   DocClear(,1);
-  "MODEL.AP v2, F64 weights %X, BPE 438C6D9DA6454555, training data 969898779514AD4F.\n",id;
+  "MODEL.AP v2, F64 weights %X, BPE 438C6D9DA6454555, training data %X.\n",id,key;
   MemSet(&data,0,sizeof(ApSet));
-  raw=FileRead("TRAIN.TSV",&size);
+  raw=FileRead(path,&size);
   tok=CAlloc(sizeof(BpeTok));
   ApStart(4);
   if (BpeLoad(tok,"MODEL.BPE")>=0 && ApReadTurns(&data,tok,raw,size,&line) &&
@@ -115,4 +122,8 @@ U0 ApRecallTest()
   Free(tok);
   ApSave("RECALL.DD");
 }
+#ifdef AP_WIDE_RECALL
+ApRecallTest(TRUE);
+#else
 ApRecallTest;
+#endif

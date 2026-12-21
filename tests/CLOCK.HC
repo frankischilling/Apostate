@@ -49,4 +49,6 @@ U0 ApClockTest()
   if (FileFind("ORIGINAL.DD") && FileFind("FIRST.DD") && FileFind("SECOND.DD"))
     "Saved three clock reports.\n";
 }
+#ifndef AP_PAIR_CLOCK
 ApClockTest;
+#endif
