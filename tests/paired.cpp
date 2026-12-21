@@ -90,8 +90,13 @@ static std::string verse(const std::string &kjv,const std::string &index,
 
 int main(int argc,char **argv)
 try {
-  check(argc==6 || argc==7,"Usage: paired heldout.tsv ALONE.DD LOCAL.DD KJV VERSES.BIN [ELVAL.DD]");
-  std::istringstream questions(read(argv[1]));
+  check(argc==6 || argc==7,"Usage: paired prompts.tsv ALONE.DD LOCAL.DD KJV VERSES.BIN [ELVAL.DD]");
+  const auto prompts=read(argv[1]);
+  std::uint64_t digest=14695981039346656037ULL;
+  for (unsigned char c:prompts) digest=(digest^c)*1099511628211ULL;
+  const bool second=digest==0xbb99e8c37e06de43ULL;
+  check((second && argc==6) || digest==0xbb7820ae9edca4bfULL,"Check the frozen prompts and control");
+  std::istringstream questions(prompts);
   const auto a=read(argv[2]),b=read(argv[3]),kjv=read(argv[4]),index=read(argv[5]);
   const auto baseline=argc==7?read(argv[6]):"";
   Chat off{a},on{b};
@@ -117,12 +122,17 @@ try {
       }
       ++turns;
       changes+=raw!=local;
-      if (row==9) check(local==verse(kjv,index,19,"Psalms",23,3+t),key+" quotation differs");
+      if (row==9 && second && t==1)
+        check(local==verse(kjv,index,16,"Nehemiah",2,2),key+" quotation differs");
+      if (row==9 && !second)
+        check(local==verse(kjv,index,19,"Psalms",23,3+t),key+" quotation differs");
       if (row==11)
         check(local==" I cannot find that passage in the installed KJV. Check the book, chapter and verse.\n",
-              key+" did not reject a missing chapter");
-      if (row==12 && t==1)
-        check(local==verse(kjv,index,20,"Proverbs",15,1),key+" quotation differs");
+              key+" did not reject a missing passage");
+      if (row==12 && t==1) {
+        auto exact=second ? verse(kjv,index,30,"Amos",5,24) : verse(kjv,index,20,"Proverbs",15,1);
+        check(local==exact,key+" quotation differs");
+      }
     }
     off.close();
     on.close();
@@ -130,7 +140,8 @@ try {
   check(row==16 && turns==25 && off.doc.empty() && on.doc.empty() && control.empty(),
         "Unexpected turn count or trailing text");
   std::cout<<row<<" conversations, "<<turns<<" turns, "<<changes<<" replies changed\n"
-           <<"Matched three KJV quotations and one missing chapter response\n";
+           <<(second ? "Matched two KJV quotations and one missing verse response\n" :
+                       "Matched three KJV quotations and one missing chapter response\n");
   if (argc==7) std::cout<<"All model-only replies match ELVAL.DD\n";
 } catch (const std::exception &e) {
   std::cerr<<e.what()<<'\n';

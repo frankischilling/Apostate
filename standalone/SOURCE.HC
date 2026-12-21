@@ -25,7 +25,9 @@ class ApLibrary
 {
   U64 kernel;
   I64 files,symbols,bytes,skipped;
-  ApSource *src,*camera;
+  ApSource *src,*camera,*machine;
+  I64 cpu;
+  Bool launcher;
   ApSymbol *fn;
   Bool tried,photo;
 };
@@ -121,6 +123,8 @@ Bool ApAddSource(ApLibrary *a,U8 *path,I64 kind)
   else {
     if (!StrICmp(s->name,"WebCam.DD") && ApBytes(text,size)==0xDE433647B28FEB65)
       a->camera=s;
+    if (!StrICmp(s->name,"ThinkPad.DD") && ApBytes(text,size)==0x1783026CE93023C8)
+      a->machine=s;
     s->words=MAlloc(size+3);
     q=ApWords(s->words,text);
     a->bytes+=q-s->words+1;
@@ -192,6 +196,8 @@ Bool ApNear(U8 *x,U8 *y)
   if (nx>ny) return !StrICmp(x+1,y);
   return !StrICmp(x,y+1);
 }
+
+#include "LIVE.HC"
 
 Bool ApFilename(U8 *line,U8 *name)
 {
@@ -270,7 +276,14 @@ Bool ApSourceQuery(ApLibrary *a,U8 *line,U8 *w,Bool explicit)
   I64 n=0,i,j,len,best=0,score,ln=0,weight;
   ApSource *s,*hit=NULL;
   ApSymbol *fn;
+  Bool near=StrMatch(" find ",w) || StrMatch(" symbol ",w) ||
+    StrMatch(" command ",w) || StrMatch(" declaration ",w);
   Bool tied=FALSE,example=StrMatch(" example ",w) || StrMatch(" examples ",w);
+  if (StrMatch(" function ",w) && (StrMatch(" write ",w) ||
+      StrMatch(" create ",w) || StrMatch(" give ",w) || StrMatch(" show ",w))) {
+    " I have no verified listing for that request. I can check a declaration or show a supported array operation.\n";
+    return TRUE;
+  }
   if (!ApLibOpen(a)) {
     if (explicit) " I cannot read the installed manuals.\n";
     return explicit;
@@ -297,7 +310,7 @@ Bool ApSourceQuery(ApLibrary *a,U8 *line,U8 *w,Bool explicit)
       fn=&a->fn[i];
       score=0;
       if (!StrICmp(t,fn->name)) score=100;
-      else if (ApNear(t,fn->name)) score=50;
+      else if (near && ApNear(t,fn->name)) score=50;
       if (score && score==best && name && StrCmp(name,fn->name)) tied=TRUE;
       if (score>best) {
         name=fn->name;
@@ -335,7 +348,7 @@ Bool ApSourceQuery(ApLibrary *a,U8 *line,U8 *w,Bool explicit)
       }
     }
   }
-  if (!hit || best<4 || tied) {
+  if (!hit || best<5 || tied) {
     if (explicit) " Which command or filename do you mean?\n";
     return explicit;
   }
@@ -358,6 +371,18 @@ Bool ApHelpQuery(ApLibrary *a,U8 *line)
   Bool ask,mixed=FALSE;
   if (StrLen(line)>255) return FALSE;
   ApWords(words,line);
+  if (ApLimits(words)) {
+    ApClearHelp(a);
+    return TRUE;
+  }
+  if (ApMachine(a,words)) {
+    a->launcher=a->photo=FALSE;
+    return TRUE;
+  }
+  if (ApLauncher(a,words)) {
+    a->photo=FALSE;
+    return TRUE;
+  }
   if (a->photo && (StrMatch(" it ",words) || StrMatch(" photo ",words)) &&
       (StrMatch(" close ",words) || StrMatch(" camera ",words)) && !StrMatch(" bmp ",words)) {
     " DocPhoto reads a saved file. It does not open the camera.\n";

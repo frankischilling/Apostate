@@ -6,6 +6,21 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+[The live help test](Live.md) at
+`76636ff41f966f657fb099b4dcf5f2fb786582e9` used the shipped pair on
+four VMware CPUs. Local help scored 10/25 on the original set and
+2/25 on the [second set](../tests/transfer.tsv). Model-only scores
+remained zero. Ignore the timing comparison from this run. Its guest
+clock readings disagree. Check clock stability before reporting new
+speed measurements.
+
+Next, verify how the reader treats partial phrases and follow-ups.
+Keep both test sets out of training and retrieval. Use new families
+for blind testing after a change based on the failures. Check the live
+CPU estimate on the W541 alongside the desktop display.
+
+## First instruction run
+
 The [first instruction run](Seed.md) trained in UnholyOS on VMware at
 `2f0bc3e380ef561a59be34735793e1f8ed9a66ab`. It used [96 original
 conversations](Instructions.md) and the full YaRN checkpoint. The
@@ -14,8 +29,7 @@ pair has FNV64 `4B2D2F7E59DD66EC` for the F64 file and
 `438C6D9DA6454555` for the tokenizer.
 
 Seed scored 0/25 in F64 and Q8 alone and 4/25 with local features.
-Keep Elijah as the default. Check why ordinary words trigger unrelated
-symbols and why the model invents commands. Expand the data by source
+Keep Elijah as the default. Investigate invented commands. Expand the data by source
 family and measure transfer on fresh questions before scaling.
 
 The combined driver at `87c63436a8b87d76c5dd3b683f7000c1a78be84a`
@@ -136,7 +150,8 @@ of the version 1 comparison.
 `SeedPair` holds the version 2 pair and manifest. `SeedTest` holds the
 first evaluation. `Drift01` and `Drift02` compare logits. `Teacher1`
 holds the F64 answers. `Both1` holds the combined run. `APSEED` and
-`apseed-inputs.sha256` identify the files sent to the W541.
+`apseed-inputs.sha256` identify the files sent to the W541. `Unseen01`
+holds the initial transfer run. `Live02` holds both sets with live help.
 
 ## Source review
 

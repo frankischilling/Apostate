@@ -12,6 +12,9 @@ the original Elijah control byte for byte. The weights stayed the same.
 | General | 6 | 0 | 0 | 0 |
 | Total | 25 | 0 | 0 | 4 |
 
+[The later lookup test](Live.md) reports both this set and a second
+set after changes to processor and launcher help.
+
 ## VMware
 
 The [four-vCPU guest](Baseline.md) ran

@@ -21,8 +21,11 @@ for follow-ups, editing and tests.
 The original model scored **0/25** on the frozen questions on VMware
 and the physical ThinkPad W541. With local features on, both passed
 **4/25**, all Bible questions. [Read the answers and scores](docs/Paired.md).
-Check commands against the installed source. The model often gives
-irrelevant advice.
+A [later VMware test](docs/Live.md) with live CPU readings and better
+source lookup passed **10/25** on those questions. The first set guided
+the changes. On a second set, both versions of the reader passed only
+**2/25**. Check commands against the installed source. The model often
+gives irrelevant advice.
 
 Both machines completed a [short native training run](docs/Baseline.md)
 and produced identical files. To try the result inside UnholyOS, load

@@ -225,6 +225,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "/temp 0 for greedy answers. /len 8 for eight tokens.\n"
       "/cpus for status. /cpus 2 or /cpus all changes the limit and clears model context.\n"
       "/stats shows context use. /quit returns to HolyC.\n";
+      if (lookup) "Ask for CPU load to see the desktop estimate for each processor.\n";
       if (lookup) "/sources lists the installed index. Try find WebCamWindow.\n";
       if (lookup) "Try Psalm 23 or Find KJV \"Jesus wept\". Say next for more.\n";
     } else if (!StrCmp(line,"/cpus") || !StrNCmp(line,"/cpus ",6)) {
@@ -236,7 +237,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       else "I cannot read the installed sources.\n";
     } else if (!StrCmp(line,"/reset")) {
       ApReset(&s);
-      library.photo=FALSE;
+      ApClearHelp(&library);
       MemSet(&lesson,0,sizeof(ApLesson));
       MemSet(&plan,0,sizeof(ApPlan));
       bible.last=bible.through=-1;
@@ -256,13 +257,13 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       if (lookup && ApSchedule(&plan,line)) {
         MemSet(&lesson,0,sizeof(ApLesson));
         bible.last=bible.through=-1;
-        library.photo=FALSE;
+        ApClearHelp(&library);
       } else if (lookup && ApTeach(&lesson,line)) {
         bible.last=bible.through=-1;
-        library.photo=FALSE;
+        ApClearHelp(&library);
       } else {
         MemSet(&lesson,0,sizeof(ApLesson));
-        if (lookup && ApScripture(&bible,line)) library.photo=FALSE;
+        if (lookup && ApScripture(&bible,line)) ApClearHelp(&library);
         else if (lookup && ApHelpQuery(&library,line)) bible.last=bible.through=-1;
         else {
           bible.last=bible.through=-1;
