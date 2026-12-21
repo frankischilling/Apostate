@@ -374,13 +374,14 @@ static void recall(const Bpe &bpe,const fs::path &path,bool wide)
 static void verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
                       const Bytes &prefix,int completed,int steps,int batch,int cores,
                       std::uint64_t dataset=0x969898779514ad4fULL,
-                      std::uint64_t version=0x01325446535041ULL)
+                      std::uint64_t version=0x01325446535041ULL,
+                      std::uint64_t initial=0x7092892d3fe18bb6ULL)
 {
   const auto s=read(dir/(prefix+".RST"));
   auto u=[&](size_t word) { return field<std::uint64_t>(s,8*word); };
   check(s.size()==280 && u(0)==version &&
         u(34)==fnv64(s.substr(0,272)),"Invalid restart record");
-  check(u(1)==0x7092892d3fe18bb6ULL && u(2)==0x438c6d9da6454555ULL &&
+  check(u(1)==initial && u(2)==0x438c6d9da6454555ULL &&
         u(3)==dataset,"Unexpected training inputs");
   check(u(4)==std::uint64_t(steps) && u(5)==std::uint64_t(batch) && u(6)==std::uint64_t(cores) &&
         u(7)==std::uint64_t(std::max(10,steps/10)) && u(8)==5,
@@ -472,6 +473,7 @@ int main(int argc,char **argv)
 try {
   const bool wide=(argc==3 || argc==4) && std::string(argv[1])=="--wide";
   const bool reply=argc==4 && std::string(argv[1])=="--reply";
+  const bool chat_start=argc==4 && std::string(argv[1])=="--chat-start";
   const bool device=argc==3 && std::string(argv[1])=="--device";
   const bool extended=argc==3 && std::string(argv[1])=="--extended";
   const bool more=argc==3 && std::string(argv[1])=="--recall-wide";
@@ -482,12 +484,12 @@ try {
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || wide || reply || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || wide || reply || chat_start || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | --reply WIDE.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
-  if (reply) {
+  if (reply || chat_start) {
     std::vector<std::vector<int>> sequences;
     lessons(bpe,argv[2],&sequences,true);
     std::vector<size_t> lengths;
@@ -505,8 +507,9 @@ try {
     }
     const auto dataset=fnv64(read(argv[2]));
     constexpr auto version=0x02325446535041ULL;
-    verifyRun(lengths,argv[3],"AMID",96,192,15,15,dataset,version);
-    verifyRun(lengths,argv[3],"ANSWER",192,192,15,15,dataset,version);
+    const auto initial=chat_start?0x9ba5e0cb0028adc6ULL:0x7092892d3fe18bb6ULL;
+    verifyRun(lengths,argv[3],chat_start?"WMID":"AMID",96,192,15,15,dataset,version,initial);
+    verifyRun(lengths,argv[3],chat_start?"WARM":"ANSWER",192,192,15,15,dataset,version,initial);
     return 0;
   }
   if (wide) {

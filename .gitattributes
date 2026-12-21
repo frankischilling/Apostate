@@ -8,6 +8,7 @@ tests/transfer.tsv -text
 tests/novel.tsv -text
 tests/related.tsv -text
 tests/reason.tsv -text
+tests/reason2.tsv -text
 standalone/STUDY.TSV -text
 docs/evidence/**/*.TSV -text
 docs/evidence/**/*.DD -text
