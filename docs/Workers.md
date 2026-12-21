@@ -63,8 +63,8 @@ so neither load was cold.
 The model-only answers on both machines matched the original
 `ELVAL.DD` byte for byte. Both scored 0/25. The common SHA-256 was
 `363f4801354a668606e31379fccad9db5edcefdd14bc3dadbf0257dc38d2166b`.
-The KJV reader has separate public tests. The held-out evaluation with
-lookup enabled is still due.
+The KJV reader has separate public tests. The [later replay](Replay.md)
+scored 4/25 with lookup enabled on both machines.
 
 ## Why sample IDs matter
 
@@ -109,8 +109,10 @@ ended in “ti”. The model context stayed at 34 tokens after repeating the
 same limit and after five invalid counts. Switching from one CPU to two
 cleared it. A change during Bible study kept the reading position from
 John 11:35 to 11:36. All 25 default model replies still matched Elijah.
-The W541 has yet to run this interactive control. Leave the default at
-all available CPUs until the hands-on comparison.
+The [W541 run](evidence/W541/Recipe/POOL.DD) also switched worker
+counts and stopped the workers on quit. The [comparison](Replay.md)
+used four CPUs. Chat still defaults to all available CPUs. Measure
+responsiveness alongside other applications before changing that.
 
 ## Repeat the comparison
 

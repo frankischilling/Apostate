@@ -1,0 +1,16 @@
+Shipped F64 weights 9BA5E0CB0028ADC6, BPE 438C6D9DA6454555, context 2048.
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 2494121945 Hz
+Setup 185204332 ticks, resident task heap change 5651664 bytes
+prefill 0, first 2159924 ticks, 50 tokens 18818216 ticks
+prefill 1920, first 979903704 ticks, 50 tokens 35617812 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2103304 ticks, 50 tokens 18856556 ticks
+prefill 1920, first 980044704 ticks, 50 tokens 35623180 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2098116 ticks, 50 tokens 18822608 ticks
+prefill 1920, first 979910060 ticks, 50 tokens 35625036 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2095756 ticks, 50 tokens 18841476 ticks
+prefill 1920, first 979944300 ticks, 50 tokens 35665712 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+

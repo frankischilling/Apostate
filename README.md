@@ -19,7 +19,7 @@ for follow-ups, editing and tests.
 ## What works so far
 
 The original model scored **0/25** on the frozen questions on VMware
-and the physical ThinkPad W541. With local features on, VMware passed
+and the physical ThinkPad W541. With local features on, both passed
 **4/25**, all Bible questions. [Read the answers and scores](docs/Paired.md).
 Check commands against the installed source. The model often gives
 irrelevant advice.
@@ -31,7 +31,9 @@ folder. Then run `ExeFile("OPEN.HC");` to start a new chat.
 
 [Full training on VMware](docs/Recipe.md) reproduced Elijah's weights
 and tokenizer byte for byte. [Both copies](docs/Replay.md) gave the same
-answers. We have yet to choose a replacement checkpoint. Apostate
+answers on both machines. With four CPUs and a short prompt, the
+reproduced model generated 5,687 tokens/s on VMware and 6,662 on the
+W541 without printing. We have yet to choose a replacement checkpoint. Apostate
 remains a standalone experiment. The [7M and 15M designs](docs/Sizes.md)
 are memory estimates. Neither has trained yet.
 
