@@ -52,3 +52,4 @@ docs/evidence/*/Seed/POOL.DD whitespace=-blank-at-eol
 # A '+' and a tab preserve blank lines inside a HolyC listing.
 tests/DIALOG.TSV -text whitespace=-blank-at-eol
 learn/*.TSV -text
+docs/evidence/VMware/Order/*.DD whitespace=-blank-at-eol

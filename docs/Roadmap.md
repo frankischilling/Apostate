@@ -47,7 +47,9 @@ when both machines use the same files.
    [Reply-only training](ReplyTraining.md) improved training recall.
    It gave no reliable answers on 25 new reasoning turns without lookup.
    Count [corrections in chat](Conversation.md) separately from the
-   model's answers. Check what remains after a reset.
+   model's answers. Check what remains after a reset. The [comparison
+   tests](Ordering.md) cover 25 local turns about stated premises,
+   conflicts, corrections and missing information. Repeat on the W541.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.
    Measure cold load, first token, sustained speed, peak RAM, disk size and
    [Escape latency](Escape.md) at short and long contexts. Vary worker counts. Check typing,

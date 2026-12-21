@@ -37,6 +37,15 @@ up to eight [short facts](docs/Conversation.md) in this task. It
 forgets them when you use `/reset` or `/quit`. The terminal may still
 show the earlier text.
 
+## Compare things you name
+
+Try `A train is faster than a bicycle. A bicycle is faster than walking.`
+Follow up with `Which is slowest?` Say `Actually, walking is faster than
+the bicycle. Which is slowest?` to revise a comparison. The same
+feature handles weight, height, arrival, finishing and compass
+directions. Include the comparisons Apostate needs to answer. Use
+`/reset` to clear them. See [examples and limits](docs/Ordering.md).
+
 ## Leave CPUs free
 
 Type `/cpus` to check the current limit and how many CPUs the last model
