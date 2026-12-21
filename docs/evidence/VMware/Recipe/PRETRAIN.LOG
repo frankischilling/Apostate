@@ -1,0 +1,237 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+Starting original 215 steps
+in 'WatchTrain'
+$FG,3$training bpe vocab=1024 on 4164671 bytes...$FG$
+$FG,2$saved elijah_bpe.bin$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/215 | loss 6.9645 | lr 0.00071 | 714 tok/s | 10.8s
+
+mpleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/215 | loss 6.9645 | lr 0.00071 | 714 tok/s | 10.8s
+step    5/215 | loss 6.9118 | lr 0.00429 | 710 tok/s | 64.9s
+
+215 | loss 6.9645 | lr 0.00071 | 714 tok/s | 10.8s
+step    5/215 | loss 6.9118 | lr 0.00429 | 710 tok/s | 64.9s
+step   10/215 | loss 6.5955 | lr 0.00786 | 682 tok/s | 123.9s
+
+15 | loss 6.9118 | lr 0.00429 | 710 tok/s | 64.9s
+step   10/215 | loss 6.5955 | lr 0.00786 | 682 tok/s | 123.9s
+step   15/215 | loss 6.1268 | lr 0.01143 | 668 tok/s | 183.8s
+
+5 | loss 6.5955 | lr 0.00786 | 682 tok/s | 123.9s
+step   15/215 | loss 6.1268 | lr 0.01143 | 668 tok/s | 183.8s
+step   20/215 | loss 5.9377 | lr 0.01500 | 663 tok/s | 243.4s
+
+5 | loss 6.1268 | lr 0.01143 | 668 tok/s | 183.8s
+step   20/215 | loss 5.9377 | lr 0.01500 | 663 tok/s | 243.4s
+step   25/215 | loss 5.8157 | lr 0.01499 | 659 tok/s | 303.0s
+
+5 | loss 5.9377 | lr 0.01500 | 663 tok/s | 243.4s
+step   25/215 | loss 5.8157 | lr 0.01499 | 659 tok/s | 303.0s
+step   30/215 | loss 5.4880 | lr 0.01493 | 648 tok/s | 367.4s
+
+5 | loss 5.8157 | lr 0.01499 | 659 tok/s | 303.0s
+step   30/215 | loss 5.4880 | lr 0.01493 | 648 tok/s | 367.4s
+step   35/215 | loss 5.2293 | lr 0.01483 | 639 tok/s | 432.4s
+
+5 | loss 5.4880 | lr 0.01493 | 648 tok/s | 367.4s
+step   35/215 | loss 5.2293 | lr 0.01483 | 639 tok/s | 432.4s
+step   40/215 | loss 4.9299 | lr 0.01468 | 636 tok/s | 495.4s
+
+5 | loss 5.2293 | lr 0.01483 | 639 tok/s | 432.4s
+step   40/215 | loss 4.9299 | lr 0.01468 | 636 tok/s | 495.4s
+step   45/215 | loss 4.7022 | lr 0.01450 | 633 tok/s | 557.8s
+
+5 | loss 4.9299 | lr 0.01468 | 636 tok/s | 495.4s
+step   45/215 | loss 4.7022 | lr 0.01450 | 633 tok/s | 557.8s
+step   50/215 | loss 4.5836 | lr 0.01427 | 621 tok/s | 631.0s
+
+5 | loss 4.7022 | lr 0.01450 | 633 tok/s | 557.8s
+step   50/215 | loss 4.5836 | lr 0.01427 | 621 tok/s | 631.0s
+step   55/215 | loss 4.4168 | lr 0.01400 | 575 tok/s | 747.5s
+
+5 | loss 4.5836 | lr 0.01427 | 621 tok/s | 631.0s
+step   55/215 | loss 4.4168 | lr 0.01400 | 575 tok/s | 747.5s
+step   60/215 | loss 4.2669 | lr 0.01370 | 567 tok/s | 826.7s
+
+5 | loss 4.4168 | lr 0.01400 | 575 tok/s | 747.5s
+step   60/215 | loss 4.2669 | lr 0.01370 | 567 tok/s | 826.7s
+step   65/215 | loss 4.2288 | lr 0.01336 | 561 tok/s | 903.5s
+
+ | loss 4.2669 | lr 0.01370 | 567 tok/s | 826.7s
+step   65/215 | loss 4.2288 | lr 0.01336 | 561 tok/s | 903.5s
+step   70/215 | loss 4.1078 | lr 0.01298 | 545 tok/s | 1000.6s
+
+| loss 4.2288 | lr 0.01336 | 561 tok/s | 903.5s
+step   70/215 | loss 4.1078 | lr 0.01298 | 545 tok/s | 1000.6s
+step   75/215 | loss 4.0758 | lr 0.01258 | 549 tok/s | 1063.2s
+
+ loss 4.1078 | lr 0.01298 | 545 tok/s | 1000.6s
+step   75/215 | loss 4.0758 | lr 0.01258 | 549 tok/s | 1063.2s
+step   80/215 | loss 4.0325 | lr 0.01215 | 555 tok/s | 1121.9s
+
+ loss 4.0758 | lr 0.01258 | 549 tok/s | 1063.2s
+step   80/215 | loss 4.0325 | lr 0.01215 | 555 tok/s | 1121.9s
+step   85/215 | loss 3.9284 | lr 0.01169 | 559 tok/s | 1180.7s
+
+ loss 4.0325 | lr 0.01215 | 555 tok/s | 1121.9s
+step   85/215 | loss 3.9284 | lr 0.01169 | 559 tok/s | 1180.7s
+step   90/215 | loss 3.8235 | lr 0.01121 | 561 tok/s | 1244.7s
+
+ loss 3.9284 | lr 0.01169 | 559 tok/s | 1180.7s
+step   90/215 | loss 3.8235 | lr 0.01121 | 561 tok/s | 1244.7s
+step   95/215 | loss 3.7795 | lr 0.01071 | 559 tok/s | 1318.3s
+
+ loss 3.8235 | lr 0.01121 | 561 tok/s | 1244.7s
+step   95/215 | loss 3.7795 | lr 0.01071 | 559 tok/s | 1318.3s
+step  100/215 | loss 3.7880 | lr 0.01019 | 557 tok/s | 1393.0s
+
+ loss 3.7795 | lr 0.01071 | 559 tok/s | 1318.3s
+step  100/215 | loss 3.7880 | lr 0.01019 | 557 tok/s | 1393.0s
+step  105/215 | loss 3.6733 | lr 0.00966 | 542 tok/s | 1501.3s
+
+ loss 3.7880 | lr 0.01019 | 557 tok/s | 1393.0s
+step  105/215 | loss 3.6733 | lr 0.00966 | 542 tok/s | 1501.3s
+step  110/215 | loss 3.6778 | lr 0.00912 | 543 tok/s | 1570.4s
+
+ loss 3.6733 | lr 0.00966 | 542 tok/s | 1501.3s
+step  110/215 | loss 3.6778 | lr 0.00912 | 543 tok/s | 1570.4s
+step  115/215 | loss 3.5999 | lr 0.00858 | 543 tok/s | 1640.2s
+
+ loss 3.6778 | lr 0.00912 | 543 tok/s | 1570.4s
+step  115/215 | loss 3.5999 | lr 0.00858 | 543 tok/s | 1640.2s
+step  120/215 | loss 3.5727 | lr 0.00803 | 546 tok/s | 1702.4s
+
+ loss 3.5999 | lr 0.00858 | 543 tok/s | 1640.2s
+step  120/215 | loss 3.5727 | lr 0.00803 | 546 tok/s | 1702.4s
+step  125/215 | loss 3.4053 | lr 0.00749 | 546 tok/s | 1773.4s
+
+ loss 3.5727 | lr 0.00803 | 546 tok/s | 1702.4s
+step  125/215 | loss 3.4053 | lr 0.00749 | 546 tok/s | 1773.4s
+step  130/215 | loss 3.4214 | lr 0.00695 | 545 tok/s | 1846.4s
+
+ loss 3.4053 | lr 0.00749 | 546 tok/s | 1773.4s
+step  130/215 | loss 3.4214 | lr 0.00695 | 545 tok/s | 1846.4s
+step  135/215 | loss 3.4061 | lr 0.00642 | 546 tok/s | 1914.0s
+
+ loss 3.4214 | lr 0.00695 | 545 tok/s | 1846.4s
+step  135/215 | loss 3.4061 | lr 0.00642 | 546 tok/s | 1914.0s
+step  140/215 | loss 3.3789 | lr 0.00590 | 546 tok/s | 1983.1s
+
+ loss 3.4061 | lr 0.00642 | 546 tok/s | 1914.0s
+step  140/215 | loss 3.3789 | lr 0.00590 | 546 tok/s | 1983.1s
+step  145/215 | loss 3.3660 | lr 0.00539 | 549 tok/s | 2043.1s
+
+ loss 3.3789 | lr 0.00590 | 546 tok/s | 1983.1s
+step  145/215 | loss 3.3660 | lr 0.00539 | 549 tok/s | 2043.1s
+step  150/215 | loss 3.2700 | lr 0.00491 | 553 tok/s | 2098.9s
+
+ loss 3.3660 | lr 0.00539 | 549 tok/s | 2043.1s
+step  150/215 | loss 3.2700 | lr 0.00491 | 553 tok/s | 2098.9s
+step  155/215 | loss 3.3323 | lr 0.00444 | 555 tok/s | 2159.9s
+
+ loss 3.2700 | lr 0.00491 | 553 tok/s | 2098.9s
+step  155/215 | loss 3.3323 | lr 0.00444 | 555 tok/s | 2159.9s
+step  160/215 | loss 3.2621 | lr 0.00400 | 556 tok/s | 2223.3s
+
+ loss 3.3323 | lr 0.00444 | 555 tok/s | 2159.9s
+step  160/215 | loss 3.2621 | lr 0.00400 | 556 tok/s | 2223.3s
+step  165/215 | loss 3.2409 | lr 0.00359 | 556 tok/s | 2293.0s
+
+ loss 3.2621 | lr 0.00400 | 556 tok/s | 2223.3s
+step  165/215 | loss 3.2409 | lr 0.00359 | 556 tok/s | 2293.0s
+step  170/215 | loss 3.2470 | lr 0.00321 | 557 tok/s | 2355.8s
+
+ loss 3.2409 | lr 0.00359 | 556 tok/s | 2293.0s
+step  170/215 | loss 3.2470 | lr 0.00321 | 557 tok/s | 2355.8s
+step  175/215 | loss 3.2555 | lr 0.00287 | 559 tok/s | 2416.7s
+
+ loss 3.2470 | lr 0.00321 | 557 tok/s | 2355.8s
+step  175/215 | loss 3.2555 | lr 0.00287 | 559 tok/s | 2416.7s
+step  180/215 | loss 3.3061 | lr 0.00256 | 562 tok/s | 2473.3s
+
+ loss 3.2555 | lr 0.00287 | 559 tok/s | 2416.7s
+step  180/215 | loss 3.3061 | lr 0.00256 | 562 tok/s | 2473.3s
+step  185/215 | loss 3.1358 | lr 0.00228 | 564 tok/s | 2530.7s
+
+ loss 3.3061 | lr 0.00256 | 562 tok/s | 2473.3s
+step  185/215 | loss 3.1358 | lr 0.00228 | 564 tok/s | 2530.7s
+step  190/215 | loss 3.2157 | lr 0.00205 | 564 tok/s | 2601.3s
+
+ loss 3.1358 | lr 0.00228 | 564 tok/s | 2530.7s
+step  190/215 | loss 3.2157 | lr 0.00205 | 564 tok/s | 2601.3s
+step  195/215 | loss 3.1705 | lr 0.00185 | 559 tok/s | 2693.0s
+
+ loss 3.2157 | lr 0.00205 | 564 tok/s | 2601.3s
+step  195/215 | loss 3.1705 | lr 0.00185 | 559 tok/s | 2693.0s
+step  200/215 | loss 3.1848 | lr 0.00170 | 555 tok/s | 2782.8s
+
+ loss 3.1705 | lr 0.00185 | 559 tok/s | 2693.0s
+step  200/215 | loss 3.1848 | lr 0.00170 | 555 tok/s | 2782.8s
+step  205/215 | loss 3.1403 | lr 0.00159 | 555 tok/s | 2851.2s
+
+ loss 3.1848 | lr 0.00170 | 555 tok/s | 2782.8s
+step  205/215 | loss 3.1403 | lr 0.00159 | 555 tok/s | 2851.2s
+step  210/215 | loss 3.1550 | lr 0.00152 | 556 tok/s | 2913.8s
+
+ loss 3.1403 | lr 0.00159 | 555 tok/s | 2851.2s
+step  210/215 | loss 3.1550 | lr 0.00152 | 556 tok/s | 2913.8s
+step  214/215 | loss 3.1483 | lr 0.00150 | 555 tok/s | 2973.5s
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/215 | loss 6.9645 | lr 0.00071 | 714 tok/s | 10.8s
+step    5/215 | loss 6.9118 | lr 0.00429 | 710 tok/s | 64.9s
+step   10/215 | loss 6.5955 | lr 0.00786 | 682 tok/s | 123.9s
+step   15/215 | loss 6.1268 | lr 0.01143 | 668 tok/s | 183.8s
+step   20/215 | loss 5.9377 | lr 0.01500 | 663 tok/s | 243.4s
+step   25/215 | loss 5.8157 | lr 0.01499 | 659 tok/s | 303.0s
+step   30/215 | loss 5.4880 | lr 0.01493 | 648 tok/s | 367.4s
+step   35/215 | loss 5.2293 | lr 0.01483 | 639 tok/s | 432.4s
+step   40/215 | loss 4.9299 | lr 0.01468 | 636 tok/s | 495.4s
+step   45/215 | loss 4.7022 | lr 0.01450 | 633 tok/s | 557.8s
+step   50/215 | loss 4.5836 | lr 0.01427 | 621 tok/s | 631.0s
+step   55/215 | loss 4.4168 | lr 0.01400 | 575 tok/s | 747.5s
+step   60/215 | loss 4.2669 | lr 0.01370 | 567 tok/s | 826.7s
+step   65/215 | loss 4.2288 | lr 0.01336 | 561 tok/s | 903.5s
+step   70/215 | loss 4.1078 | lr 0.01298 | 545 tok/s | 1000.6s
+step   75/215 | loss 4.0758 | lr 0.01258 | 549 tok/s | 1063.2s
+step   80/215 | loss 4.0325 | lr 0.01215 | 555 tok/s | 1121.9s
+step   85/215 | loss 3.9284 | lr 0.01169 | 559 tok/s | 1180.7s
+step   90/215 | loss 3.8235 | lr 0.01121 | 561 tok/s | 1244.7s
+step   95/215 | loss 3.7795 | lr 0.01071 | 559 tok/s | 1318.3s
+step  100/215 | loss 3.7880 | lr 0.01019 | 557 tok/s | 1393.0s
+step  105/215 | loss 3.6733 | lr 0.00966 | 542 tok/s | 1501.3s
+step  110/215 | loss 3.6778 | lr 0.00912 | 543 tok/s | 1570.4s
+step  115/215 | loss 3.5999 | lr 0.00858 | 543 tok/s | 1640.2s
+step  120/215 | loss 3.5727 | lr 0.00803 | 546 tok/s | 1702.4s
+step  125/215 | loss 3.4053 | lr 0.00749 | 546 tok/s | 1773.4s
+step  130/215 | loss 3.4214 | lr 0.00695 | 545 tok/s | 1846.4s
+step  135/215 | loss 3.4061 | lr 0.00642 | 546 tok/s | 1914.0s
+step  140/215 | loss 3.3789 | lr 0.00590 | 546 tok/s | 1983.1s
+step  145/215 | loss 3.3660 | lr 0.00539 | 549 tok/s | 2043.1s
+step  150/215 | loss 3.2700 | lr 0.00491 | 553 tok/s | 2098.9s
+step  155/215 | loss 3.3323 | lr 0.00444 | 555 tok/s | 2159.9s
+step  160/215 | loss 3.2621 | lr 0.00400 | 556 tok/s | 2223.3s
+step  165/215 | loss 3.2409 | lr 0.00359 | 556 tok/s | 2293.0s
+step  170/215 | loss 3.2470 | lr 0.00321 | 557 tok/s | 2355.8s
+step  175/215 | loss 3.2555 | lr 0.00287 | 559 tok/s | 2416.7s
+step  180/215 | loss 3.3061 | lr 0.00256 | 562 tok/s | 2473.3s
+step  185/215 | loss 3.1358 | lr 0.00228 | 564 tok/s | 2530.7s
+step  190/215 | loss 3.2157 | lr 0.00205 | 564 tok/s | 2601.3s
+step  195/215 | loss 3.1705 | lr 0.00185 | 559 tok/s | 2693.0s
+step  200/215 | loss 3.1848 | lr 0.00170 | 555 tok/s | 2782.8s
+step  205/215 | loss 3.1403 | lr 0.00159 | 555 tok/s | 2851.2s
+step  210/215 | loss 3.1550 | lr 0.00152 | 556 tok/s | 2913.8s
+step  214/215 | loss 3.1483 | lr 0.00150 | 555 tok/s | 2973.5s
+$FG,2$saved elijah.bin (2973.7s total)$FG$
+Pretrain returned
+P1 done
+loss 3.1550 | lr 0.00152 | 556 tok/s | 2913.8s
+step  214/215 | loss 3.1483 | lr 0.00150 | 555 tok/s | 2973.5s
+$FG,2$saved elijah.bin (2973.7s total)$FG$
+2978.842267s
+E:/>$PT$

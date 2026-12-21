@@ -152,7 +152,9 @@ the original model-only evaluation. It does not retrain the model.
 Use another empty working folder with the same sources, license and
 training data. Omit the two shipped files in `weights/`. The full recipe
 writes to those names. Follow [Elijah's training instructions](TRAINING.md)
-for the exact three commands. In UnholyOS, change to the working folder
+for the exact three commands. See [the full recipe log](docs/Recipe.md)
+for the pretraining results, file checks and handoff between stages.
+In UnholyOS, change to the working folder
 and load the trainer with `#include "SFT.HC";`. Use 15 CPUs for stages 1
 and 3. Stage 2 requests six. Check the reported worker count. The trainer
 silently caps it to the available CPUs and batch size.
