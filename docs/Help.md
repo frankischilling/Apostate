@@ -10,6 +10,9 @@ the declaration. Try `Show file WebCam.DD` for a guide or
 commands as text. Type one yourself at the Home prompt when you want to
 use it.
 
+[Live help](Live.md) also reads the current processor load and checks
+the camera launcher before telling you how to open its source.
+
 ## What the reader uses
 
 * The kernel fingerprint identifies the installed `::/Kernel.BIN.C`.
@@ -22,7 +25,7 @@ use it.
   the two named camera launchers before suggesting them.
 * A filename or exported symbol usually beats a text match. The reader
   can suggest a symbol with one missing, extra, exchanged or mistyped
-  letter. A weak or tied search may ask for a command or filename.
+  letter when you ask to find a command, symbol or declaration. A weak or tied search may ask for a command or filename.
   Ordinary model replies can still be wrong.
 * The reader checks the camera guide's bytes before giving its commands.
   Those instructions describe UnholyOS. The source for the viewer is

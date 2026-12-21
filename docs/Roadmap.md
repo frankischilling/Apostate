@@ -60,7 +60,9 @@ column. A fabricated citation, command or observation fails the turn.
 Keep the raw replies, build IDs, sampling settings and per-skill totals for
 original Elijah, the new model alone and the same model with lookup. Use
 temperature zero for paired tests. Score reasoning with retrieval disabled.
-Once failures guide tuning, reserve new families for the next blind test.
+The [second set](../tests/transfer.tsv) adds 25 turns. [Live help](Live.md)
+reports both sets. Once failures guide tuning, reserve new families for
+the next blind test.
 
 Public checks cover opening booth.bmp and renaming it Sight.BMP, music with
 the bordered webcam viewer, an I64 array sum and an empty array, 1 Kings

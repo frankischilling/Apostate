@@ -44,6 +44,11 @@ Try `/sources` to see which kernel and files the reader found. Ask
 to inspect the installed source. [The source guide](docs/Help.md)
 covers spelling suggestions, limits and the VMware checks.
 
+Try `CPU usage now` and then `Refresh it` for per-processor readings.
+`How many cores are online?` gives the logical processor count. Read
+[the live help guide](docs/Live.md) for the difference between a recent
+load estimate and a two-second CPU test.
+
 ## Try a HolyC exercise
 
 Ask for a function that sums an I64 array. Ask how to handle an empty
