@@ -29,7 +29,7 @@ when both machines use the same files.
    typo matches. Verify every returned link and command on that build.
    Use the installed numbered KJV. Check book boundaries, abbreviations,
    ranges, [phrase search and follow-ups](Passages.md) and invalid verses. Require exact quotations and a
-   separate interpretation. Run safe HolyC exercises only in a disposable VM.
+   separate interpretation. Run [safe HolyC exercises](Tracing.md) only in a disposable VM.
 5. **Teach all four skills.** Record source, author and redistribution terms
    for each input. Split by source or problem family before making variants.
    Deduplicate and exclude private files, user chats and test material.

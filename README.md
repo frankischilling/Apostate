@@ -21,7 +21,7 @@ for follow-ups, editing and tests.
 The original model scored **0/25** on the frozen questions on VMware
 and the physical ThinkPad W541. With local features on, both passed
 **4/25**, all Bible questions. [Read the answers and scores](docs/Paired.md).
-On VMware, the [latest reader](docs/Passages.md) passed **12/25**
+On VMware, the [reader and HolyC exercises](docs/Tracing.md) passed **15/25**
 on that set and **5/25** on a second set. Both sets guided the
 changes. The model still gives irrelevant advice and invents commands.
 Check them against the installed source.
@@ -45,7 +45,7 @@ The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has traine
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
 * [VMware and ThinkPad measurements](docs/Workers.md)
-* [Installed help](docs/Help.md), [HolyC exercises](docs/Exercises.md)
+* [Installed help](docs/Help.md), [HolyC exercises](docs/Exercises.md), [array examples](docs/Tracing.md)
   and [Bible study](docs/Scripture.md)
 * [Pause and resume fine-tuning](docs/Restart.md)
 * [Instruction data](docs/Instructions.md), [longer conversations](docs/LongSamples.md),
