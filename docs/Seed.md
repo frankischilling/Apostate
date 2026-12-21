@@ -7,6 +7,9 @@ Do not rely on either model for a command or a quotation.
 
 ## Run it in UnholyOS
 
+For either test below on current main, copy `learn/RESUME.HC` alongside
+`LONG.HC`. The historical commits below predate [restart support](Restart.md).
+
 Use commit `2f0bc3e380ef561a59be34735793e1f8ed9a66ab`. Follow the
 [training disk instructions](Recipe.md) with 15 CPUs and 4 GiB of RAM.
 Use the output of the full YaRN stage and the original BPE. Keep the
@@ -53,7 +56,7 @@ the new examples.
 | `MODEL.AP`, version 2 | `868a6f7981c8061458f84614d124a798f67e1d310f7b5ed39e6653d846eae834` |
 
 The 1,509,696 F64 weights passed the finite-value check. Preserve
-`SEED.BIN` and its BPE together. Each new training call starts over
+`SEED.BIN` and its BPE together. Each call to `ApFineTune` starts over
 with a fresh schedule and random streams. For a [standalone copy](Models.md)
 in a new folder with both files, use
 

@@ -210,8 +210,11 @@ model-only test. Keep the original files.
 
 For your own conversations with multiline code, follow the [longer
 training guide](docs/LongSamples.md). It uses a separate trainer and
-version 2 of the checkpoint manifest. The commands below reproduce the
-original Elijah model.
+version 2 of the checkpoint manifest. To break a run into shorter
+sessions, use [the restart instructions](docs/Restart.md). They explain
+which three files to keep and how to check your next update.
+
+The commands below reproduce the original Elijah model.
 
 Use another empty working folder with the same sources, license and
 training data. Omit the two shipped files in `weights/`. The full recipe
