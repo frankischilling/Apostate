@@ -54,4 +54,6 @@ U0 ApReplay()
   "Found %d of 14 reports. Keep this folder for verification.\n",n;
 }
 
+#ifndef AP_SEED
 ApReplay;
+#endif

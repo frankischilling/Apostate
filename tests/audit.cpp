@@ -173,6 +173,103 @@ std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int
   return total;
 }
 
+// Check the published instruction run separately from the original Q&A.
+static std::string words(const std::string &s)
+{
+  std::string out;
+  for (unsigned char c:s) {
+    if (c>='A' && c<='Z') c+=32;
+    if ((c>='a' && c<='z') || (c>='0' && c<='9')) out+=c;
+    else if (!out.empty() && out.back()!=' ') out+=' ';
+  }
+  if (!out.empty() && out.back()==' ') out.pop_back();
+  return out;
+}
+
+static void lessons(const Bpe &bpe,const fs::path &path)
+{
+  const auto data=read(path),all=" "+words(data)+" ",listings=read("learn/CHECKS.HC");
+  std::istringstream tests(read("tests/heldout.tsv",0xbb7820ae9edca4bfULL));
+  std::string line,skill,question,follow;
+  std::getline(tests,line);
+  while (std::getline(tests,line)) {
+    std::istringstream row(line);
+    check(bool(std::getline(row,skill,'\t') && std::getline(row,question,'\t') &&
+               std::getline(row,follow,'\t')),"Missing prompt");
+    for (auto &prompt:{question,follow}) if (prompt!="-")
+      check(all.find(" "+words(prompt)+" ")==all.npos,"Test prompt in training text");
+  }
+  std::istringstream families(read("learn/FAMILIES.TSV"));
+  std::map<std::string,std::string> split;
+  std::vector<std::string> domain;
+  const std::array<std::string,4> skills{"os","holyc","kjv","general"};
+  std::getline(families,line);
+  while (std::getline(families,line)) {
+    std::string group,topic,source,terms;
+    size_t first,last;
+    std::istringstream row(line);
+    check(bool(row>>group>>first>>last>>skill>>topic) && row.get()=='\t' &&
+          std::getline(row,source,'\t') && std::getline(row,terms) &&
+          !source.empty() && terms=="Apostate","Incomplete source or terms");
+    check(split.emplace(topic,group).second,"Repeated problem family");
+    if (group=="train") {
+      check(first==domain.size()+1 && last>=first && last<=96,"Bad training partition");
+      for (size_t i=first;i<=last;i++) {
+        check(skill==skills[(i-1)/24],"Unexpected skill");
+        domain.push_back(skill);
+      }
+    } else check(group=="test" || group=="exclude","Unknown partition");
+  }
+  check(domain.size()==96,"Incomplete training map");
+  std::istringstream rows(data);
+  std::map<std::string,size_t> seen;
+  std::vector<size_t> lengths;
+  size_t turns=0,over=0,targets=0,multi=0,code=0;
+  std::vector<std::string> messages;
+  auto close=[&]() {
+    check(!messages.empty() && !(messages.size()%2) && lengths.size()<domain.size(),
+          "Incomplete conversation");
+    check(seen.emplace(words(messages[0]),lengths.size()).second,"Repeated initial question");
+    size_t n=0;
+    for (size_t i=0;i<messages.size();i++) {
+      auto &msg=messages[i];
+      check(!msg.empty() && msg.size()<=8192,"Bad message size");
+      for (unsigned char c:msg)
+        check(c=='\n' || c=='\t' || (c>=32 && c<=126),"Non-ASCII input or reserved ID");
+      n+=bpe.count(msg)+1+(i%2);
+    }
+    if (lengths.size()>=24 && lengths.size()<36) {
+      check(listings.find(messages[1]+"\n")!=listings.npos,"Untested HolyC listing");
+      ++code;
+    }
+    check(n<=512,"Example exceeds the new limit");
+    lengths.push_back(n);
+    turns+=messages.size()/2;
+    multi+=messages.size()>2;
+    over+=n>128;
+    targets+=n-1;
+    messages.clear();
+  };
+  while (std::getline(rows,line)) {
+    if (line.empty()) { close(); continue; }
+    check(line.size()>=2 && line[1]=='\t',"Missing role tab");
+    if (line[0]=='+') {
+      check(!messages.empty(),"Orphan continuation");
+      messages.back()+="\n"+line.substr(2);
+    } else {
+      check(line[0]==(messages.size()%2?'A':'U'),"Unexpected role");
+      messages.push_back(line.substr(2));
+    }
+  }
+  if (!messages.empty()) close();
+  check(lengths.size()==96 && turns==128 && code==12,"Different instruction set");
+  std::cout<<lengths.size()<<" conversations, "<<turns<<" turns, "<<multi<<" multi-turn, "
+           <<code<<" listings, "<<over<<" over 128 tokens, longest "
+           <<*std::max_element(lengths.begin(),lengths.end())<<", "<<targets<<" targets in one pass\n";
+  for (int steps:{1,96})
+    std::cout<<steps<<" updates on 15 CPUs: "<<sampled(lengths,steps,15,15)<<" targets\n";
+}
+
 // Recreate both conversations without parsing the guest's TSV fixture.
 static void frames(const Bpe &bpe,const Bytes &data)
 {
@@ -224,14 +321,19 @@ static void manifest(const char *path,const Bytes &model,const Bytes &bpe,bool f
 int main(int argc,char **argv)
 try {
   const bool measure=argc==4 && std::string(argv[1])=="--tokens";
+  const bool training=argc==3 && std::string(argv[1])=="--lessons";
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (training) {
+    lessons(bpe,argv[2]);
+    return 0;
+  }
   if (verify) {
     frames(bpe,read(argv[2]));
     return 0;

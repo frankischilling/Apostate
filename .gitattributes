@@ -13,6 +13,12 @@ docs/evidence/VMware/POOL.DD whitespace=-blank-at-eol
 # The byte sweep prints a tab immediately before the newline.
 docs/evidence/VMware/Pair/BYTES.DD whitespace=-blank-at-eol
 docs/evidence/*/Recipe/BYTES.DD whitespace=-blank-at-eol
+docs/evidence/*/Seed/BYTES.DD whitespace=-blank-at-eol
+# Native chat records the space after the last token.
+docs/evidence/*/Seed/WINDOW.DD whitespace=-blank-at-eol
+docs/evidence/*/Seed/REOPEN.DD whitespace=-blank-at-eol
+docs/evidence/*/Seed/FULL.DD whitespace=-blank-at-eol
+docs/evidence/*/Seed/TRAIN.LOG whitespace=cr-at-eol
 docs/evidence/*/Recipe/POOL.DD whitespace=-blank-at-eol
 # A '+' and a tab preserve blank lines inside a HolyC listing.
 tests/DIALOG.TSV -text whitespace=-blank-at-eol

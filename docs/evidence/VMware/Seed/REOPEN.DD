@@ -1,0 +1,20 @@
+MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.049s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 4B2D2F7E59DD66EC. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$It . What does 
+$FG,2$You>$FG$ $PT$/cpus
+$PT$$FG$$BG$CPU limit 4 of 4. Last model reply used 4.
+Workers stopped.
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+0.099684s ans=0x12AB0ADA0=5011189152
+E:/SeedTest>$PT$
