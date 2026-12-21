@@ -53,3 +53,4 @@ docs/evidence/*/Seed/POOL.DD whitespace=-blank-at-eol
 tests/DIALOG.TSV -text whitespace=-blank-at-eol
 learn/*.TSV -text
 docs/evidence/VMware/Order/*.DD whitespace=-blank-at-eol
+tests/reason3.tsv -text
