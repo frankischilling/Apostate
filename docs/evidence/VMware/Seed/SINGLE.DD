@@ -1,0 +1,4 @@
+Fine-tune 96 samples, longest 166 tokens, batch 4 on 4 CPUs.
+Step 0/1, loss 6.1614, 340 targets, 1.74s, task heap high 317959480.
+Saved SINGLE.BIN, FNV64 865BAE9A58024966.
+

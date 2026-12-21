@@ -193,6 +193,11 @@ the original model-only evaluation. It does not retrain the model.
 
 ## Retrain and resume
 
+To repeat the first Apostate fine-tune, see [the instruction run](docs/Seed.md).
+It includes the exact checkpoint, [training text](docs/Instructions.md),
+settings and a separate test on four CPUs. Its answers still fail the
+model-only test. Keep the original files.
+
 For your own conversations with multiline code, follow the [longer
 training guide](docs/LongSamples.md). It uses a separate trainer and
 version 2 of the checkpoint manifest. The commands below reproduce the

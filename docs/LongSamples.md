@@ -67,7 +67,8 @@ input hashes, settings and final weights. Use new paths for another run.
 On 21 December 2026 the four-vCPU [VMware guest](Baseline.md) ran
 `8702b3f6c320604892fdae419dac6356500c2271` with the original BPE and
 the short trial's `LONG.BIN`. The following examples are fixtures.
-Keep them out of the instruction dataset.
+Keep them out of the instruction dataset. The [first instruction
+run](Seed.md) uses different examples and the full YaRN weights.
 
 * [Two conversations](evidence/VMware/FRAMES.DD) produced 450 targets.
   Both initial and follow-up prompts matched the training IDs. The

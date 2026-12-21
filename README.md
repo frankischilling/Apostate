@@ -33,15 +33,19 @@ folder. Then run `ExeFile("OPEN.HC");` to start a new chat.
 and tokenizer byte for byte. [Both copies](docs/Replay.md) gave the same
 answers on both machines. With four CPUs and a short prompt, the
 reproduced model generated 5,687 tokens/s on VMware and 6,662 on the
-W541 without printing. We have yet to choose a replacement checkpoint. Apostate
-remains a standalone experiment. The [7M and 15M designs](docs/Sizes.md)
-are memory estimates. Neither has trained yet.
+W541 without printing.
+
+The [first Apostate fine-tune](docs/Seed.md) used 96 new conversations.
+On VMware it scored 0/25 alone in both full precision and Q8. Lookup
+still scored 4/25. We kept Elijah as the default. The [7M and 15M
+designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
 * [VMware and ThinkPad measurements](docs/Workers.md)
 * [Installed help](docs/Help.md), [HolyC exercises](docs/Exercises.md)
   and [Bible study](docs/Scripture.md)
-* [Training on longer conversations](docs/LongSamples.md), [token costs](docs/TokenCost.md)
+* [Instruction data](docs/Instructions.md), [longer conversations](docs/LongSamples.md),
+  [token costs](docs/TokenCost.md)
   and [checkpoint tests](docs/Models.md)
 
 ## Elijah
