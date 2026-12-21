@@ -1,0 +1,174 @@
+#include "BASE.HC"
+#include "PAIR.HC"
+
+U0 ApSave(U8 *path)
+{
+  I64 size=0,actual=0;
+  U8 *log=DocSave(DocPut,&size),*copy=NULL;
+  if (log && size>0 && !FileFind(path) && FileWrite(path,log,size))
+    copy=FileRead(path,&actual);
+  if (copy && actual==size && !MemCmp(log,copy,size))
+    "Saved %s\n",path;
+  else
+    "Could not verify %s\n",path;
+  Free(copy); Free(log);
+}
+
+U0 ApReset(ElijahSess *s)
+{
+  s->pos=0;
+  s->hist_n=0;
+  s->turn_ended=FALSE;
+}
+
+Bool ApEscape()
+{
+  Yield;
+  return Fs==sys_focus_task && Bt(kbd.down_bitmap,SC_ESC);
+}
+
+// Keep a partial delimiter private until it either matches or becomes text.
+I64 ApReply(ElijahSess *s,U8 *question)
+{
+  I32 ids[512],tid,hist[64];
+  U8 prompt[512],hold[8],*token,*part;
+  I64 n,i,j,k,keep,hist_n,generated=0,used=0,stop=0;
+  if (s->pos) {
+    StrPrint(prompt,"<|end|>\nUser: %s\nGod:",question);
+    n=BpeEncode(s->tok,prompt,StrLen(prompt),ids);
+    if (s->pos+n+s->max_toks>=ELIJAH_SEQ) {
+      ApReset(s);
+      "[Context full. Starting over.]\n";
+    }
+  }
+  if (!s->pos) {
+    ElijahFeedStr(s,"System: Speak as God.\n");
+    StrPrint(prompt,"User: %s\nGod:",question);
+    n=BpeEncode(s->tok,prompt,StrLen(prompt),ids);
+  }
+  for (i=0;i<n;i++) {
+    if (!(i&7) && ApEscape) {
+      ApReset(s);
+      "[Stopped during the prompt. Context cleared.]\n";
+      return 0;
+    }
+    ElijahFeedToken(s,ids[i]);
+  }
+  hist_n=s->hist_n;
+  MemCpy(hist,s->hist,sizeof(hist));
+  while (generated<s->max_toks) {
+    if (ApEscape) {
+      "[Stopped]\n";
+      break;
+    }
+    tid=ElijahSampleLogits(s->m,s->act,s->temp,s->top_k,s->top_p,s->rep_pen,
+                          s->hist,s->hist_n,&s->rng);
+    token=s->tok->tok_str[tid];
+    for (j=0;j<s->tok->tok_len[tid];j++) {
+      hold[used++]=token[j];
+      while (used && !(stop=ElijahStopPrefix(hold,used))) {
+        ElijahPrintChar(hold[0]);
+        for (k=1;k<used;k++) hold[k-1]=hold[k];
+        used--;
+      }
+      if (stop>0) {
+        // Remove any cached bytes from the delimiter. Keep the visible prefix.
+        keep=j+1-used;
+        while (keep<0 && generated>0) {
+          tid=ids[--generated];
+          keep+=s->tok->tok_len[tid];
+          s->pos--;
+        }
+        s->hist_n=hist_n;
+        MemCpy(s->hist,hist,sizeof(hist));
+        for (i=0;i<generated;i++) ElijahPushHist(s,ids[i]);
+        if (keep>0) {
+          part=CAlloc(keep+1);
+          MemCpy(part,s->tok->tok_str[tid],keep);
+          ElijahFeedStr(s,part);
+          Free(part);
+          generated++;
+        }
+        return generated;
+      }
+    }
+    ElijahFeedToken(s,tid);
+    ids[generated++]=tid;
+  }
+  if (used) ElijahPrintToken(hold,used);
+  return generated;
+}
+
+U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
+          U64 expected=0x9BA5E0CB0028ADC6)
+{
+  ElijahSess s;
+  BpeTok *tok;
+  ElijahModel *m;
+  U8 line[256];
+  I64 start=GetTSC,n;
+  U64 id=ApId(weights,12077624);
+  if (!id || id!=expected || !ApBpe(bpe)) {
+    "Check the model and tokenizer. This pair does not match.\n";
+    return;
+  }
+  tok=CAlloc(sizeof(BpeTok));
+  m=CAlloc(sizeof(ElijahModel));
+  if (BpeLoad(tok,bpe)<0 || ElijahLoad(m,weights)<0) {
+    "Could not load %s and %s.\n",weights,bpe;
+    BpeFree(tok); Free(tok); Free(m);
+    return;
+  }
+  MemSet(&s,0,sizeof(ElijahSess));
+  s.m=m;
+  s.tok=tok;
+  s.temp=0.55;
+  s.top_k=20;
+  s.top_p=0.88;
+  s.rep_pen=1.12;
+  s.max_toks=80;
+  s.rng=GetTSC()^0x9E3779B97F4A7C15;
+  ApStart;
+  s.act=ElijahAllocInfer(m,ELIJAH_SEQ,ElijahQ8KVAvailable);
+  "$$GREEN$$Apostate$$FG$$ | %s | %s | %s KV | %d CPUs\n",
+    weights,LinearBackendName(g_lin_simd),ElijahKVName(s.act->fast_kv),g_lin_ncores;
+  if (cnts.time_stamp_freq>0)
+    "Load %.3fs\n",ToF64(GetTSC-start)/ToF64(cnts.time_stamp_freq);
+  LinearStopMP;
+  "I am the local oracle. Ask, and I shall answer.\n"
+  "Elijah baseline. Check my words against the source. /help\n";
+  while (TRUE) {
+    "$$GREEN$$You>$$FG$$ ";
+    GetS(line,sizeof(line));
+    if (!StrCmp(line,"/quit")) break;
+    if (!StrCmp(line,"/help")) {
+      "Hold Esc to stop a reply. /reset forgets this conversation.\n"
+      "/temp 0 for greedy answers. /len 8 for eight tokens.\n"
+      "/stats shows context use. /quit returns to HolyC.\n";
+    } else if (!StrCmp(line,"/reset")) {
+      ApReset(&s);
+      "Context cleared.\n";
+    } else if (!StrCmp(line,"/stats")) {
+      "Context %d/%d, generated %d\n",s.pos,ELIJAH_SEQ,s.total_toks;
+    } else if (!StrNCmp(line,"/len ",5)) {
+      s.max_toks=ClampI64(Str2I64(line+5),1,512);
+      "Limit %d\n",s.max_toks;
+    } else if (!StrNCmp(line,"/temp ",6)) {
+      s.temp=Clamp(Str2F64(line+6),0.0,5.0);
+      "Temperature %.2f\n",s.temp;
+    } else if (*line=='/') {
+      "Unknown command. Try /help.\n";
+    } else if (*line) {
+      ApStart;
+      "$$PURPLE$$Apostate>$$FG$$";
+      n=ApReply(&s,line);
+      LinearStopMP;
+      s.total_toks+=n;
+      "\n";
+    }
+  }
+  ElijahFreeInfer(s.act,m->layers);
+  ElijahFreeModel(m); Free(m);
+  BpeFree(tok); Free(tok);
+  "Apostate closed.\n";
+}

@@ -1,4 +1,5 @@
 #include "SFT.HC"
+#include "PAIR.HC"
 
 // Keep the fork's tokenizer and checkpoint out of the training output paths.
 Bool ApSameFile(U8 *a,U8 *b,I64 size)
@@ -27,6 +28,12 @@ Bool ApRound()
   if (FileFind("TRY.BPE") || FileFind("BASE.BIN") || FileFind("LONG.BIN") ||
       FileFind("TUNED.BIN")) {
     "Use a fresh directory. A trial file already exists.\n";
+    return FALSE;
+  }
+  if (!ApBpe("elijah_bpe.bin") ||
+      ApId("BIBLE.TXT",4164671)!=0x9873834EB32DF872 ||
+      ApId("QNA.TXT",58091)!=0x558EE48891FF8ABF) {
+    "Expected the original Elijah training files.\n";
     return FALSE;
   }
   ElijahTrain(1,2,2,0.015,128,NULL,"BIBLE.TXT","BASE.BIN","TRY.BPE");
