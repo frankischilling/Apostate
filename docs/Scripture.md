@@ -1,5 +1,7 @@
 # Scripture in standalone chat
 
+For follow-ups and partial phrase matches, see [the later test](Passages.md).
+
 On 21 December 2026, VMware ran Apostate at
 `6d77abc3a98d53db78c7bea3b568e7af66c61d3c`. The guest read the installed
 KJV and printed 41 verses. All 41 matched the source byte for byte.

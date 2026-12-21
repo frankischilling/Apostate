@@ -256,11 +256,14 @@ I64 ApHowMany(U8 *words)
   return 1;
 }
 
+#include "CLUES.HC"
+
 Bool ApScripture(ApBible *b,U8 *line)
 {
   U8 words[260],copy[256],*q,*end,*quote;
   I64 i,j,n;
   Bool scripture,prior,after,topic;
+  U8 *wanted=NULL;
   ApNote *note;
   if (StrLen(line)>255) return FALSE;
   ApWords(words,line);
@@ -275,9 +278,10 @@ Bool ApScripture(ApBible *b,U8 *line)
       else " I have no cross-reference for this passage.\n";
       return TRUE;
     }
+    if (ApRepeatVerse(b,words)) return TRUE;
     prior=StrMatch(" before ",words) || StrMatch(" previous ",words) || StrMatch(" preceding ",words);
     after=StrMatch(" after ",words) || StrMatch(" next ",words) || StrMatch(" following ",words);
-    if ((prior || after) && (scripture || !StrCmp(words," next ") ||
+    if ((prior || after) && (scripture || ApPageWords(words) || !StrCmp(words," next ") ||
         !StrCmp(words," previous ") || StrMatch(" it ",words))) {
       n=ApHowMany(words);
       if (!StrCmp(words," next ") && b->pending>b->through) {
@@ -288,7 +292,8 @@ Bool ApScripture(ApBible *b,U8 *line)
       else ApPassage(b,b->through+1,b->through+n);
       return TRUE;
     }
-    if (!StrCmp(words," explain it ") || !StrCmp(words," explain ") ||
+    if ((StrMatch(" explain ",words)==words && (scripture || StrMatch(" contrast ",words) || StrMatch(" passage ",words))) ||
+        !StrCmp(words," explain it ") || !StrCmp(words," explain ") ||
         !StrCmp(words," explain the scene ")) {
       if (ApStudy(b,b->last)) ApPassage(b,b->last,b->through);
       else " I have no study note here. Shall we read the previous verse?\n";
@@ -298,6 +303,14 @@ Bool ApScripture(ApBible *b,U8 *line)
   if (!StrCmp(words," next ") || !StrCmp(words," previous ")) {
     " Which passage shall I continue?\n";
     return TRUE;
+  }
+  if (StrMatch(" who ",words)==words && !StrFirstOcc(line,"\"")) {
+    i=ApFindClues(b,words);
+    if (i>=0) {
+      " I found one verse containing those clues.\n";
+      ApPassage(b,i,i);
+      return TRUE;
+    }
   }
   topic=StrMatch(" who was ",words)==words || StrMatch(" who is ",words)==words ||
         StrMatch(" tell me about ",words)==words;
@@ -323,18 +336,32 @@ Bool ApScripture(ApBible *b,U8 *line)
     }
     if (topic && !scripture) return FALSE;
   }
+  if (!end) {
+    wanted=StrMatch(" the words ",words);
+    if (wanted) wanted+=10;
+    else {
+      wanted=StrMatch(" the phrase ",words);
+      if (wanted) wanted+=11;
+    }
+  }
   q=words;
+  if (wanted && wanted[1]) q=wanted;
   n=0;
-  for (i=1;words[i];i++) if (words[i]==' ') n++;
-  while (*q && (n>=3 || end && n>0)) {
+  for (i=1;q[i];i++) if (q[i]==' ') n++;
+  while (*q && (n>=3 || (end || wanted && q==wanted) && n>0)) {
     i=ApPhrase(b,q);
     if (i>=0) {
       j=ApPhrase(b,q,i+1);
       if (j<0) {
+        if (wanted && q!=wanted)
+          " The full wording differs. I found only the ending of your phrase.\n";
         ApPassage(b,i,i);
         return TRUE;
       }
-      if (scripture || end) {
+      if (scripture || end || wanted) {
+        b->last=b->through=-1;
+        if (wanted && q!=wanted)
+          " The full wording differs. More than one verse has that ending.\n";
         " I find those words in %s %d:%d and %s %d:%d. Which passage do you mean?\n",
           ApBookName(b->v[i].book),b->v[i].chapter,b->v[i].number,
           ApBookName(b->v[j].book),b->v[j].chapter,b->v[j].number;
@@ -346,6 +373,11 @@ Bool ApScripture(ApBible *b,U8 *line)
     q=StrFirstOcc(q+1," ");
     if (!q) break;
     n--;
+  }
+  if ((end && scripture) || wanted) {
+    b->last=b->through=-1;
+    " I cannot find that wording in a single KJV verse. Try fewer words.\n";
+    return TRUE;
   }
   if (scripture) " Give me a book and chapter, or put a few words of the passage in quotes.\n";
   return scripture;

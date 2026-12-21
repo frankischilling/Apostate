@@ -29,7 +29,7 @@ struct Marker {
 
 using Passages=std::map<std::array<U64,3>,std::string_view>;
 
-static void transcript(const char *path,const Passages &kjv)
+static void transcript(const char *path,const Passages &kjv,bool context=false)
 {
   std::ifstream file(path,std::ios::binary);
   if (!file) throw std::runtime_error("Missing READ.DD");
@@ -61,30 +61,51 @@ static void transcript(const char *path,const Passages &kjv)
     }
     if (note && !reply.starts_with("My reading: ")) throw std::runtime_error("Missing interpretation");
   };
-  passage(11,"1 Kings",19,12,12,true);
-  passage(11,"1 Kings",19,10,11,true);
-  expect(missing);
-  passage(43,"John",11,35,35,true);
-  passage(62,"1 John",1,1,2);
-  passage(43,"John",11,35,35);
-  expect("I find those words in Genesis 1:1 and Judges 7:19.");
-  passage(1,"Genesis",1,1,1);
-  expect(missing);
-  passage(19,"Psalms",23,1,6);
-  passage(66,"Revelation",22,21,21);
-  expect(missing);
-  expect(missing);
-  expect(missing);
-  passage(43,"John",3,16,16);
-  expect("Please give one verse or a range within one chapter.");
-  expect("Which book do you mean?");
-  passage(43,"John",3,1,8);
-  passage(43,"John",3,9,9);
-  passage(42,"Luke",10,30,37,true);
-  passage(42,"Luke",10,25,29);
-  passage(2,"Exodus",1,2,4);
-  expect("Which passage shall I continue?");
-  expect("the word of eth in ti");
+  if (context) {
+    passage(32,"Jonah",1,3,3);
+    passage(32,"Jonah",1,4,5);
+    passage(32,"Jonah",1,3,3);
+    passage(32,"Jonah",1,3,3);
+    expect("Which chapter and verse do you mean in that book?");
+    expect("The full wording differs. More than one verse has that ending.\n"
+           " I find those words in Matthew 14:32 and Mark 4:37.");
+    expect("I cannot find that wording in a single KJV verse.");
+    expect("Which passage shall I continue?");
+    const std::string intro="I found one verse containing those clues.\n Genesis 25:33 (KJV)\n";
+    expect(intro+std::string(kjv.at({0,25,33}))+"\n");
+    reply={};
+    ++quotes;
+    passage(20,"Proverbs",27,17,17,true);
+    passage(20,"Proverbs",27,17,17,true);
+    passage(66,"Revelation",22,21,21);
+    expect(missing);
+    expect("Which passage shall I continue?");
+  } else {
+    passage(11,"1 Kings",19,12,12,true);
+    passage(11,"1 Kings",19,10,11,true);
+    expect(missing);
+    passage(43,"John",11,35,35,true);
+    passage(62,"1 John",1,1,2);
+    passage(43,"John",11,35,35);
+    expect("I find those words in Genesis 1:1 and Judges 7:19.");
+    passage(1,"Genesis",1,1,1);
+    expect(missing);
+    passage(19,"Psalms",23,1,6);
+    passage(66,"Revelation",22,21,21);
+    expect(missing);
+    expect(missing);
+    expect(missing);
+    passage(43,"John",3,16,16);
+    expect("Please give one verse or a range within one chapter.");
+    expect("Which book do you mean?");
+    passage(43,"John",3,1,8);
+    passage(43,"John",3,9,9);
+    passage(42,"Luke",10,30,37,true);
+    passage(42,"Luke",10,25,29);
+    passage(2,"Exodus",1,2,4);
+    expect("Which passage shall I continue?");
+    expect("the word of eth in ti");
+  }
   if (text.find(prompt,pos)!=text.npos || text.find("(KJV)",pos)!=text.npos ||
       text.find("Apostate closed.",pos)==text.npos)
     throw std::runtime_error("Unexpected transcript ending");
@@ -94,7 +115,7 @@ static void transcript(const char *path,const Passages &kjv)
 int main(int argc,char **argv)
 try {
   static_assert(std::endian::native==std::endian::little);
-  if (argc!=3 && argc!=4) throw std::runtime_error("Usage: verses expanded-kjv VERSES.BIN [READ.DD]");
+  if (argc<3 || argc>5) throw std::runtime_error("Usage: verses expanded-kjv VERSES.BIN [READ.DD [CONTEXT.DD]]");
   std::ifstream in(argv[1],std::ios::binary),rows(argv[2],std::ios::binary);
   if (!in || !rows) throw std::runtime_error("Missing KJV or guest export");
   const std::string text(std::istreambuf_iterator<char>{in},{});
@@ -142,7 +163,8 @@ try {
   }
   if (rows.peek()!=std::char_traits<char>::eof()) throw std::runtime_error("Extra guest rows");
   std::cout<<"Matched "<<index.size()<<" verses, "<<chapters<<" chapters and "<<books<<" books\n";
-  if (argc==4) transcript(argv[3],kjv);
+  if (argc>=4) transcript(argv[3],kjv);
+  if (argc==5) transcript(argv[4],kjv,true);
 } catch (const std::exception &e) {
   std::cerr<<e.what()<<'\n';
   return 1;
