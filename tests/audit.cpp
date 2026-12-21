@@ -189,11 +189,11 @@ static std::string words(const std::string &s)
 }
 
 static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
-                                   std::vector<std::vector<int>> *sequences=nullptr,bool wide=false)
+                                   std::vector<std::vector<int>> *sequences=nullptr,bool wide=false,bool mixed=false)
 {
   const auto data=read(path),all=" "+words(data)+" ",listings=read("learn/CHECKS.HC");
   const auto more=wide?read("learn/MORE.HC"):Bytes{};
-  const size_t count=wide?192:96;
+  const size_t count=mixed?384:(wide?192:96);
   std::string line,skill,question,follow;
   auto exclude=[&](const fs::path &source,std::uint64_t id) {
     std::istringstream tests(read(source,id));
@@ -216,13 +216,21 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
   exclude("tests/transfer.tsv",0xbb99e8c37e06de43ULL);
   exclude("tests/novel.tsv",0x94a42579899ae0b7ULL);
   exclude("tests/related.tsv",0x12b73c16aab86e97ULL);
+  if (mixed) {
+    exclude("tests/reason.tsv",0x30c5116af36a93eeULL);
+    exclude("tests/reason2.tsv",0x9a89f64b1d114c94ULL);
+    exclude("tests/ordering.tsv",0x40c0eea05a15db96ULL);
+    exclude("tests/reason3.tsv",0x3a3dd5c199f3945dULL);
+  }
   auto map=read("learn/FAMILIES.TSV");
-  if (wide) {
-    const auto extra=read("learn/MOREMAP.TSV");
+  auto appendMap=[&](const fs::path &source) {
+    const auto extra=read(source);
     check(map.ends_with('\n') && extra.starts_with(map.substr(0,map.find('\n')+1)),
           "Missing family header or newline");
     map+=extra.substr(extra.find('\n')+1);
-  }
+  };
+  if (wide) appendMap("learn/MOREMAP.TSV");
+  if (mixed) appendMap("learn/MIXMAP.TSV");
   std::istringstream families(map);
   std::map<std::string,std::string> split;
   std::vector<std::string> domain;
@@ -239,7 +247,7 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
     if (group=="train") {
       check(first==domain.size()+1 && last>=first && last<=count,"Bad training partition");
       for (size_t i=first;i<=last;i++) {
-        check(skill==skills[((i-1)/24)%skills.size()],"Unexpected skill");
+        check(skill==(i>192?"general":skills[((i-1)/24)%skills.size()]),"Unexpected skill");
         domain.push_back(skill);
       }
     } else check(group=="test" || group=="exclude","Unknown partition");
@@ -298,11 +306,14 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
     }
   }
   if (!messages.empty()) close();
-  check(lengths.size()==count && turns==(wide?259u:128u) && code==(wide?20u:12u),
+  check(lengths.size()==count && turns==(mixed?515u:(wide?259u:128u)) && code==(wide?20u:12u),
         "Different instruction set");
-  if (wide)
-    check(data==read("learn/TRAIN.TSV",0x969898779514ad4fULL)+"\n"+
-                read("learn/MORE.TSV",0x0963e6e4c1ea1256ULL),"Different combined file");
+  if (wide) {
+    const auto combined=read("learn/TRAIN.TSV",0x969898779514ad4fULL)+"\n"+
+      read("learn/MORE.TSV",0x0963e6e4c1ea1256ULL);
+    check(mixed?data.starts_with(combined+"\n") && fnv64(data)==0xe6a975ce8f6a2f13ULL:
+                data==combined,"Different combined file");
+  }
   std::cout<<lengths.size()<<" conversations, "<<turns<<" turns, "<<multi<<" multi-turn, "
            <<code<<" listings, "<<over<<" over 128 tokens, longest "
            <<*std::max_element(lengths.begin(),lengths.end())<<", "<<targets<<" targets in one pass\n";
@@ -474,6 +485,7 @@ try {
   const bool wide=(argc==3 || argc==4) && std::string(argv[1])=="--wide";
   const bool reply=argc==4 && std::string(argv[1])=="--reply";
   const bool chat_start=argc==4 && std::string(argv[1])=="--chat-start";
+  const bool mixed=argc==4 && std::string(argv[1])=="--mix";
   const bool device=argc==3 && std::string(argv[1])=="--device";
   const bool extended=argc==3 && std::string(argv[1])=="--extended";
   const bool more=argc==3 && std::string(argv[1])=="--recall-wide";
@@ -484,14 +496,14 @@ try {
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || wide || reply || chat_start || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || wide || reply || chat_start || mixed || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
-  if (reply || chat_start) {
+  if (reply || chat_start || mixed) {
     std::vector<std::vector<int>> sequences;
-    lessons(bpe,argv[2],&sequences,true);
+    lessons(bpe,argv[2],&sequences,true,mixed);
     std::vector<size_t> lengths;
     for (const auto &ids:sequences) {
       bool in_reply=false;
@@ -507,9 +519,11 @@ try {
     }
     const auto dataset=fnv64(read(argv[2]));
     constexpr auto version=0x02325446535041ULL;
-    const auto initial=chat_start?0x9ba5e0cb0028adc6ULL:0x7092892d3fe18bb6ULL;
-    verifyRun(lengths,argv[3],chat_start?"WMID":"AMID",96,192,15,15,dataset,version,initial);
-    verifyRun(lengths,argv[3],chat_start?"WARM":"ANSWER",192,192,15,15,dataset,version,initial);
+    const auto initial=reply?0x7092892d3fe18bb6ULL:0x9ba5e0cb0028adc6ULL;
+    verifyRun(lengths,argv[3],mixed?"MIXMID":(reply?"AMID":"WMID"),
+              96,192,15,15,dataset,version,initial);
+    verifyRun(lengths,argv[3],mixed?"MIX":(reply?"ANSWER":"WARM"),
+              192,192,15,15,dataset,version,initial);
     return 0;
   }
   if (wide) {

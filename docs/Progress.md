@@ -6,6 +6,14 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [mixed lesson run](MixedLessons.md) finished 192 updates and resumed
+at 96 on VMware. The candidate scored 0/75 on its own and 31/75 with
+local features. It missed all 25 new transfer turns. Its Q8 recall on
+the original lessons dropped to 85/259. Keep Elijah as the default.
+Use fresh problem families and measure retained skills on the next
+training trial. The W541 comparison build and measured typing check
+remain open.
+
 The [comparison check](Ordering.md) on VMware at
 `8fa344174cd31cf10a63b8b211a42f5db8259335` passed 25/25 turns with
 local help and 0/25 with the shipped model alone. The mixed score rose

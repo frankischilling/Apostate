@@ -46,6 +46,9 @@ when both machines use the same files.
    Local help raised those scores to 24/75 and 4/25.
    [Reply-only training](ReplyTraining.md) improved training recall.
    It gave no reliable answers on 25 new reasoning turns without lookup.
+   The [384-conversation run](MixedLessons.md) missed all new transfer
+   questions and lowered recall of the earlier lessons at the same
+   update count. Keep Elijah while testing a different training mix.
    Count [corrections in chat](Conversation.md) separately from the
    model's answers. Check what remains after a reset. The [comparison
    tests](Ordering.md) cover 25 local turns about stated premises,

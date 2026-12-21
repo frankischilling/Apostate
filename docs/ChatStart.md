@@ -55,7 +55,9 @@ Q8 with penalty 1.12. The YaRN-start run repeated 170. On new questions
 it offered `Dir;` for a geometry question and failed to give the revised
 time on a slow clock. The stronger training recall gave no improvement
 on the test questions. We kept Elijah as the default pair and did not
-run the experimental checkpoint on the W541.
+run the experimental checkpoint on the W541. The [next run](MixedLessons.md)
+kept the chat start and added 192 lessons. Recall on the original lessons
+fell, and the new transfer questions remained unanswered.
 
 | VMware pair | Short first sample | Short tokens/s | Long first sample | Long tokens/s |
 | --- | ---: | ---: | ---: | ---: |

@@ -53,7 +53,9 @@ even on a separate set about the new lessons.
 Training on [reply tokens alone](docs/ReplyTraining.md) helped the model
 repeat its lessons. [Starting from Elijah's chat weights](docs/ChatStart.md)
 improved recall again, but neither checkpoint handled fresh reasoning
-questions. The default remains Elijah.
+questions. [Another 192 lessons](docs/MixedLessons.md) made the model
+recall fewer original replies and gave no gain on new questions.
+The default remains Elijah.
 The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)

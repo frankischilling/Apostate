@@ -1,0 +1,17 @@
+skill	question	follow_up	criterion
+general	I filled one basin to 19 litres and another to 27. I poured five litres from the second into the first. Which holds more now?	Give me both new amounts.	First basin, 24 litres versus 22. Follow-up gives 24 and 22 in the right order.
+general	A run took 52 seconds on the clock, but it included a 9-second wait. Another took 46 seconds without a wait. Which run had less moving time?	How much less?	First run, 43 versus 46. Difference is three seconds.
+general	My crate can carry at most 18 kg. The tools weigh 12 kg and the straps weigh 2 kg. Can I add a 5 kg block?	What is the largest block I could add?	No, it would total 19 kg. At most 4 kg.
+general	At three successive checks the tank read 41, 36 and 31 litres. If that same drop happens twice more, what will it read?	Can these readings prove why the level dropped?	21 litres, then say the cause cannot be determined from the readings.
+general	Jules brought 16 plates. Four are cracked and five sound plates are already on tables. How many sound plates are still in the stack?	Actually, one of the five on the tables was cracked. How many sound plates are in the stack now?	First gives seven. Second gives eight.
+general	The yellow cart weighed 8 kg empty and weighs 21 kg loaded. The white cart weighed 6 kg empty and weighs 20 kg loaded. Which carries the larger load?	Does the same cart weigh more when loaded?	White carries 14 kg versus yellow's 13. No, the loaded yellow cart weighs 21 kg.
+general	A doorman says he heard the back latch click. He did not see the back door. Can the log say he saw it close?	How should I record the observation?	No. Say he heard the latch click and did not see the door close.
+general	Put a short sign for the spare parts shelf in the north room.	Move the sign to the west room and keep the shelf description.	First sign identifies the spare parts shelf in the north room. Second preserves it and gives the west room.
+general	During an hour, we packed 31 envelopes and opened 12 of those again. The log also lists 5 envelopes packed yesterday. How many of today's envelopes stayed packed?	What if we reclose two of the open envelopes now?	19 at first, then 21.
+general	My alarm is at 7:01. A class starts 13 minutes after that. What time does class start?	-	7:14.
+general	Sol placed 11th out of 24. Tern placed 9th out of 24. Who placed higher?	-	Tern.
+general	A carpenter set two identical planks together and marked one 42 cm from its left end. Can I infer where the mark is on the other plank?	-	No mark on the second plank has been stated.
+general	Two receipt totals are equal, but one includes a 4-dollar delivery charge and the other has free delivery. Which receipt has the smaller subtotal before delivery?	-	The receipt with the 4-dollar delivery charge.
+general	A jug holds between 6 and 10 cups. A kettle holds exactly 8 cups. Which one holds more?	-	The given range leaves the ordering unresolved.
+general	The top three runners had times of 21, 21 and 22 seconds. Is there a unique fastest time holder?	-	No, two runners tied at 21 seconds.
+general	A hall has 33 chairs. Eight were taken away on Monday and eleven were returned on Tuesday. Are there more chairs than at the start?	-	Yes. There are 36, three more than 33.
