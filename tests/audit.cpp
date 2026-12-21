@@ -373,11 +373,12 @@ static void recall(const Bpe &bpe,const fs::path &path,bool wide)
 // Check the saved schedule and replay each worker's sample draws.
 static void verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
                       const Bytes &prefix,int completed,int steps,int batch,int cores,
-                      std::uint64_t dataset=0x969898779514ad4fULL)
+                      std::uint64_t dataset=0x969898779514ad4fULL,
+                      std::uint64_t version=0x01325446535041ULL)
 {
   const auto s=read(dir/(prefix+".RST"));
   auto u=[&](size_t word) { return field<std::uint64_t>(s,8*word); };
-  check(s.size()==280 && u(0)==0x01325446535041ULL &&
+  check(s.size()==280 && u(0)==version &&
         u(34)==fnv64(s.substr(0,272)),"Invalid restart record");
   check(u(1)==0x7092892d3fe18bb6ULL && u(2)==0x438c6d9da6454555ULL &&
         u(3)==dataset,"Unexpected training inputs");
@@ -470,6 +471,7 @@ static void manifest(const char *path,const Bytes &model,const Bytes &bpe,bool f
 int main(int argc,char **argv)
 try {
   const bool wide=(argc==3 || argc==4) && std::string(argv[1])=="--wide";
+  const bool reply=argc==4 && std::string(argv[1])=="--reply";
   const bool device=argc==3 && std::string(argv[1])=="--device";
   const bool extended=argc==3 && std::string(argv[1])=="--extended";
   const bool more=argc==3 && std::string(argv[1])=="--recall-wide";
@@ -480,11 +482,33 @@ try {
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || wide || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || wide || reply || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | --reply WIDE.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (reply) {
+    std::vector<std::vector<int>> sequences;
+    lessons(bpe,argv[2],&sequences,true);
+    std::vector<size_t> lengths;
+    for (const auto &ids:sequences) {
+      bool in_reply=false;
+      // sampled() subtracts one when converting each sequence size to targets.
+      size_t length=1;
+      for (int token:ids) {
+        if (in_reply) ++length;
+        if (token==2) in_reply=true;
+        if (token==3) in_reply=false;
+      }
+      check(length>1 && !in_reply,"Invalid reply framing");
+      lengths.push_back(length);
+    }
+    const auto dataset=fnv64(read(argv[2]));
+    constexpr auto version=0x02325446535041ULL;
+    verifyRun(lengths,argv[3],"AMID",96,192,15,15,dataset,version);
+    verifyRun(lengths,argv[3],"ANSWER",192,192,15,15,dataset,version);
+    return 0;
+  }
   if (wide) {
     const auto lengths=lessons(bpe,argv[2],nullptr,true);
     if (argc==4) {

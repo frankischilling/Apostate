@@ -1,0 +1,26 @@
+Escape test, F64 weights 9BA5E0CB0028ADC6, BPE 438C6D9DA6454555
+Kernel C90195EE2EEC2DB5, SSE2, HolyQuant Q8 KV, 4 CPUs
+Before 1866750708 ticks in 0.748425 seconds
+Prefill 0, target 0, prompt ends 26
+[Stopped during the prompt. Context cleared.]
+Escape at 0, position 0, generated 0, history 0
+7076 ticks to stop, 14344 through worker shutdown
+Prefill 0, target 28, prompt ends 26
+ the w
+[Stopped]
+Escape at 28, position 28, generated 2, history 28
+8868 ticks to stop, 16660 through worker shutdown
+Prefill 1920, target 1921, prompt ends 1940
+[Stopped during the prompt. Context cleared.]
+Escape at 1928, position 0, generated 0, history 0
+11536 ticks to stop, 19776 through worker shutdown
+Prefill 1920, target 1942, prompt ends 1940
+ three 
+[Stopped]
+Escape at 1942, position 1942, generated 2, history 22
+8828 ticks to stop, 18588 through worker shutdown
+Follow-up after Escape
+ they was lighteous the fir
+After 1867785988 ticks in 0.748842 seconds
+Passed four stops and a follow-up. Workers stopped.
+

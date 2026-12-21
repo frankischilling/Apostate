@@ -1,0 +1,109 @@
+--- a/train/TRAINMOD.HC
++++ b/train/TRAINMOD.HC
+@@ -456,7 +456,7 @@
+ F64 ElijahTrainFwdBwd(ElijahTrainModel *m, ElijahTrainModel *grad, ElijahTrainAct *a, I32 *toks, I32 *tgts, I64 T, I64 train_mode, I64 zero_grad) {
+   I64 D = m->dim, HD = m->head_dim, QH = m->q_heads, KVH = m->kv_heads;
+   I64 G = QH / KVH, MH = m->mlp_hid, V = m->vocab;
+-  I64 l, t, h, s, i, kvh, tid;
++  I64 l, t, h, s, i, kvh, tid,scored=0;
+   I32 tgt;
+   F64 hd_r = Sqrt(ToF64(HD));
+   F64 scale = 1.0 / hd_r;
+@@ -550,26 +550,31 @@
+   TrainLinearFwd(a->logits, a->xb, m->tok_emb, T, D, V);
+ 
+   loss = 0.0;
+-  invT = 1.0 / ToF64(T);
++  for (t = 0; t < T; t++) if (tgts[t]>=0) scored++;
++  if (!scored) return 0.0;
++  invT = 1.0 / ToF64(scored);
+   for (t = 0; t < T; t++) {
++    tgt=tgts[t];
+     lt = a->logits + t * V;
+     dlt = a->dlogits + t * V;
+-    maxv = -1000000000.0;
+-    for (i = 0; i < V; i++) if (lt[i] > maxv) maxv = lt[i];
+-    sum = 0.0;
+-    for (i = 0; i < V; i++) {
+-      e = Exp(lt[i] - maxv);
+-      dlt[i] = e;
+-      sum += e;
+-    }
+-    invs = 1.0 / sum;
+-    tgt = tgts[t];
+-    ptgt = dlt[tgt] * invs;
+-    if (ptgt < 0.000000000001) ptgt = 0.000000000001;
+-    loss -= Ln(ptgt);
+-    if (train_mode) {
+-      for (i = 0; i < V; i++) dlt[i] = dlt[i] * invs * invT;
+-      dlt[tgt] -= invT;
++    if (tgt<0) ZeroF64(dlt,V);
++    else {
++      maxv = -1000000000.0;
++      for (i = 0; i < V; i++) if (lt[i] > maxv) maxv = lt[i];
++      sum = 0.0;
++      for (i = 0; i < V; i++) {
++        e = Exp(lt[i] - maxv);
++        dlt[i] = e;
++        sum += e;
++      }
++      invs = 1.0 / sum;
++      ptgt = dlt[tgt] * invs;
++      if (ptgt < 0.000000000001) ptgt = 0.000000000001;
++      loss -= Ln(ptgt);
++      if (train_mode) {
++        for (i = 0; i < V; i++) dlt[i] = dlt[i] * invs * invT;
++        dlt[tgt] -= invT;
++      }
+     }
+   }
+   loss *= invT;
+--- a/learn/LONG.HC
++++ b/learn/LONG.HC
+@@ -10,7 +10,9 @@
+ 
+ U0 ApTrainBatch(SftWorkerArg *w)
+ {
+-  I64 j;
++  I64 j,k,tid,scored;
++  I32 targets[AP_FT_LIMIT];
++  Bool answer;
+   U64 count=ap_batch_set->count,index;
+   ApExample *row;
+   ElijahZeroTrainModel(w->grad);
+@@ -19,10 +21,22 @@
+   for (j=w->tid;j<w->batch;j+=w->num_threads) {
+     index=XorShift64(&w->rng)%count;
+     row=&ap_batch_set->rows[index];
++    answer=FALSE;
++    scored=0;
++    for (k=0;k<row->n-1;k++) {
++      tid=row->ids[k+1];
++      targets[k]=-1;
++      if (answer) {
++        targets[k]=tid;
++        scored++;
++      }
++      if (tid==AP_SAY) answer=TRUE;
++      if (tid==AP_END) answer=FALSE;
++    }
+     w->loss_sum+=ElijahTrainFwdBwd(w->model,w->grad,w->act,
+-                                    row->ids,row->ids+1,row->n-1,1,0);
++                                    row->ids,targets,row->n-1,1,0);
+     w->count++;
+-    w->toks_done+=row->n-1;
++    w->toks_done+=scored;
+   }
+ }
+ 
+--- a/learn/RESUME.HC
++++ b/learn/RESUME.HC
+@@ -65,7 +65,7 @@
+       cores<1 || cores>mp_cnt || cores>ELIJAH_MAX_CORES || batch<cores ||
+       batch>1000000 || steps>1000000000 || !(peak>0.0 && peak<=1.0)) return FALSE;
+   ApSetOpt(&opt,steps,peak);
+-  plan->version=0x01325446535041;
++  plan->version=0x02325446535041;
+   plan->initial=initial;
+   plan->bpe=0x438C6D9DA6454555;
+   plan->data=data;

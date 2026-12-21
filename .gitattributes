@@ -7,6 +7,7 @@ tests/heldout.tsv -text
 tests/transfer.tsv -text
 tests/novel.tsv -text
 tests/related.tsv -text
+tests/reason.tsv -text
 standalone/STUDY.TSV -text
 docs/evidence/**/*.TSV -text
 docs/evidence/**/*.DD -text
@@ -33,6 +34,10 @@ docs/evidence/VMware/Wide/Rel04/RAW.DD whitespace=-blank-at-eol
 docs/evidence/W541/Wide/HELP.DD whitespace=-blank-at-eol
 # Keep spaces printed immediately before Escape stopped a reply.
 docs/evidence/VMware/Escape/*.DD whitespace=-blank-at-eol
+docs/evidence/W541/Escape/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/Reply/**/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/Reply/TRAIN.LOG whitespace=cr-at-eol
+learn/experiments/*.patch whitespace=-blank-at-eol
 docs/evidence/W541/Wide/RAW.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Wide/TRAIN.LOG whitespace=cr-at-eol
 docs/evidence/*/Recipe/POOL.DD whitespace=-blank-at-eol

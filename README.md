@@ -49,6 +49,9 @@ the examples but gave no gain on the test questions.
 [Doubling the conversations](docs/Breadth.md) to 192 also left the
 VMware scores unchanged. Wide missed every question on its own,
 even on a separate set about the new lessons.
+Training on [reply tokens alone](docs/ReplyTraining.md) helped the model
+repeat its lessons. It still failed all 25 new reasoning turns without
+local help. The default remains Elijah.
 The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
