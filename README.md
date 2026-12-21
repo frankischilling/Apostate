@@ -60,7 +60,9 @@ recall fewer original replies and gave no gain on new questions.
 The default remains Elijah.
 A [short 7M rehearsal](docs/Workspace.md) fit in the 4 GiB guest after
 the Terry workspace was reduced. Its model replies still failed the
-smoke test. The [15M layout](docs/Sizes.md) remains an estimate.
+smoke test. The [SSE2 trainer trial](docs/TrainingSpeed.md) cut two 7M
+updates from 117.1 to 35.2 guest seconds through the save. The [15M layout](docs/Sizes.md)
+remains an estimate.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
 * [VMware and ThinkPad measurements](docs/Workers.md) and the

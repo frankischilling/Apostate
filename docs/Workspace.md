@@ -89,6 +89,11 @@ and standalone load. It gives no evidence of better answers. The 7M
 checkpoint ran only in VMware. The shipped 1.5M Elijah pair stays the
 default.
 
+The [later SSE2 trial](TrainingSpeed.md) timed the gradient work and
+cut the two 7M pretraining updates to 35.2 guest seconds through the
+save. Its table includes a fresh scalar control, whose checkpoint
+matched this run byte for byte.
+
 ## Repeat
 
 Make separate copies of the sources. Leave one with the original

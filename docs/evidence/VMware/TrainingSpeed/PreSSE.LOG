@@ -1,0 +1,51 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+
+, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+$FG,3$resumed INIT.BIN$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+Timing step 0: gradient 15.661 reduction 0.054 Terry 1.785 guest seconds.
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+Timing step 0: gradient 15.661 reduction 0.054 Terry 1.785 guest seconds.
+step    0/2 | loss 6.9823 | lr 0.00150 | 439 tok/s | 17.5s
+Timing step 1: gradient 14.807 reduction 0.050 Terry 1.869 guest seconds.
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+Timing step 0: gradient 15.661 reduction 0.054 Terry 1.785 guest seconds.
+step    0/2 | loss 6.9823 | lr 0.00150 | 439 tok/s | 17.5s
+Timing step 1: gradient 14.807 reduction 0.050 Terry 1.869 guest seconds.
+step    1/2 | loss 6.9736 | lr 0.00300 | 448 tok/s | 34.3s
+$FG,2$saved PRE.BIN (35.2s total)$FG$
+Sampled owner heap peak 2308164184 bytes
+P1 done
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+Timing step 0: gradient 15.661 reduction 0.054 Terry 1.785 guest seconds.
+step    0/2 | loss 6.9823 | lr 0.00150 | 439 tok/s | 17.5s
+Timing step 1: gradient 14.807 reduction 0.050 Terry 1.869 guest seconds.
+step    1/2 | loss 6.9736 | lr 0.00300 | 448 tok/s | 34.3s
+$FG,2$saved PRE.BIN (35.2s total)$FG$
+Sampled owner heap peak 2308164184 bytes
+42.388488s
+E:/>$PT$

@@ -276,6 +276,8 @@ The [mixed lesson run](docs/MixedLessons.md) shows how to generate the
 384-conversation set, train it and verify both restart records.
 The [workspace trial](docs/Workspace.md) reproduces the compact Terry
 run and the 7M smoke test in a separate source copy.
+The [SSE2 training experiment](docs/TrainingSpeed.md) shows how to
+test faster matrix loops in a separate copy of the native trainer.
 
 For your own conversations with multiline code, follow the [longer
 training guide](docs/LongSamples.md). It uses a separate trainer and

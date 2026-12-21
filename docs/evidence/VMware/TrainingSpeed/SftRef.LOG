@@ -1,0 +1,38 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+$FG,1$SFT encoded 337 samples (from 337 pairs) | cores=15 | batch=30$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 774 tok/s | 3.0s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 774 tok/s | 3.0s
+sft step    5/8 | loss 3.7272 | lr 0.00180 | 778 tok/s | 17.9s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 774 tok/s | 3.0s
+sft step    5/8 | loss 3.7272 | lr 0.00180 | 778 tok/s | 17.9s
+sft step    7/8 | loss 3.1602 | lr 0.00240 | 766 tok/s | 23.9s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 774 tok/s | 3.0s
+sft step    5/8 | loss 3.7272 | lr 0.00180 | 778 tok/s | 17.9s
+sft step    7/8 | loss 3.1602 | lr 0.00240 | 766 tok/s | 23.9s
+$FG,2$saved SFT8.BIN (24.1s total)$FG$
+Sampled owner heap peak 670826984 bytes
+P1 done
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/8 | loss 4.4524 | lr 0.00030 | 774 tok/s | 3.0s
+sft step    5/8 | loss 3.7272 | lr 0.00180 | 778 tok/s | 17.9s
+sft step    7/8 | loss 3.1602 | lr 0.00240 | 766 tok/s | 23.9s
+$FG,2$saved SFT8.BIN (24.1s total)$FG$
+Sampled owner heap peak 670826984 bytes
+25.799558s
+E:/>$PT$

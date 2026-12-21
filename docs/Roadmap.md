@@ -66,7 +66,9 @@ when both machines use the same files.
    and 15M parameters only if data quality and measured training cost support
    those runs. The [compact workspace trial](Workspace.md) fits the 7M
    shape in 4 GiB for short training and establishes its initial runtime
-   cost. [The size check](Sizes.md) records the long-context estimates.
+   cost. The [SSE2 trial](TrainingSpeed.md) measured a 3.33× speedup on
+   two 7M updates. Compare a fully trained checkpoint on both machines.
+   [The size check](Sizes.md) records the long-context estimates.
    Keep the
    smallest model that ties on quality and usability.
 

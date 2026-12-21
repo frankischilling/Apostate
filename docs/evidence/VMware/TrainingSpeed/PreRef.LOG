@@ -1,0 +1,43 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+$FG,3$resumed INIT.BIN$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+Timing step 0: gradient 60.964 reduction 0.077 Terry 2.084 guest seconds.
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+Timing step 0: gradient 60.964 reduction 0.077 Terry 2.084 guest seconds.
+step    0/2 | loss 6.9823 | lr 0.00150 | 122 tok/s | 63.1s
+Timing step 1: gradient 51.067 reduction 0.055 Terry 1.928 guest seconds.
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+Timing step 0: gradient 60.964 reduction 0.077 Terry 2.084 guest seconds.
+step    0/2 | loss 6.9823 | lr 0.00150 | 122 tok/s | 63.1s
+Timing step 1: gradient 51.067 reduction 0.055 Terry 1.928 guest seconds.
+step    1/2 | loss 6.9736 | lr 0.00300 | 132 tok/s | 116.2s
+$FG,2$saved PRE.BIN (117.1s total)$FG$
+Sampled owner heap peak 2308141968 bytes
+P1 done
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+Timing step 0: gradient 60.964 reduction 0.077 Terry 2.084 guest seconds.
+step    0/2 | loss 6.9823 | lr 0.00150 | 122 tok/s | 63.1s
+Timing step 1: gradient 51.067 reduction 0.055 Terry 1.928 guest seconds.
+step    1/2 | loss 6.9736 | lr 0.00300 | 132 tok/s | 116.2s
+$FG,2$saved PRE.BIN (117.1s total)$FG$
+Sampled owner heap peak 2308141968 bytes
+128.173063s
+E:/>$PT$
