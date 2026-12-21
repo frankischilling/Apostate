@@ -10,7 +10,7 @@ reader. They do not measure a gain in the model's held-out score.
 | System | What ran | Result |
 | --- | --- | --- |
 | VMware | Four vCPUs, 4 GiB, SSE2, Q8 KV. Same IDE image and boot method as [the baseline](Baseline.md). The training VM was also running. | The independent reader agreed on all 31,102 verses in 1,189 chapters and 66 books. All 24 replies matched the scripted checks. |
-| Physical W541 | The compressed Bible matched by SHA-256. | This revision still needs a native run. The earlier chat and training trial used a different commit. |
+| Physical W541 | The compressed Bible matched by SHA-256. | The [next revision](Workers.md) passed all 24 checks and the full index comparison on the W541. |
 
 The model and tokenizer are unchanged. Their SHA-256 values are
 

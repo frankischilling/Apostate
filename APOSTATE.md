@@ -130,6 +130,23 @@ fresh terminal in the same directory. It checks the SIMD ceiling and runs
 the original benchmarks. See [the test report](docs/Baseline.md) for the
 difference between those timings and the tick counter in `TEST.HC`.
 
+## Compare worker counts and check answers
+
+Use a fresh copy of the standalone folder. Add `DEVICE.HC`, `EVAL.HC`,
+`VERSES.HC` and `READ.HC` from `tests/`. Copy `tests/heldout.tsv` into
+the folder as `HELDOUT.TSV`. Keep this evaluation file out of the training
+folder. At the prompt inside the test folder, run
+
+```c
+ExeFile("DEVICE.HC");
+```
+
+Wait for the prompt to return. Save `WORKERS.DD`, `READ.DD`, `VERSES.BIN`
+and `ELVAL.DD`. The final reminder lists the filenames even if a step
+failed. Check that all four exist. [The worker report](docs/Workers.md)
+explains how to verify them. The driver uses the shipped checkpoint and
+the original model-only evaluation. It does not retrain the model.
+
 ## Retrain and resume
 
 Use another empty working folder with the same sources, license and

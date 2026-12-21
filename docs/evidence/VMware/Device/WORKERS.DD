@@ -1,0 +1,43 @@
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 1 CPUs, TSC 3208546231 Hz
+Setup 5912725715 ticks, resident task heap change 5651664 bytes
+prefill 0, first 35222026 ticks, 50 tokens 186446940 ticks
+prefill 1920, first 7070036209 ticks, 50 tokens 198940975 ticks
+Token traces 532E7C443C0F2FDA 7AF2E510B66696A7
+prefill 0, first 5343354 ticks, 50 tokens 43595030 ticks
+prefill 1920, first 4567182696 ticks, 50 tokens 160167509 ticks
+Token traces 532E7C443C0F2FDA 7AF2E510B66696A7
+prefill 0, first 8371015 ticks, 50 tokens 42451236 ticks
+prefill 1920, first 4548564788 ticks, 50 tokens 171961273 ticks
+Token traces 532E7C443C0F2FDA 7AF2E510B66696A7
+prefill 0, first 6368682 ticks, 50 tokens 50418861 ticks
+prefill 1920, first 5096961977 ticks, 50 tokens 246960120 ticks
+Token traces 532E7C443C0F2FDA 7AF2E510B66696A7
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 2 CPUs, TSC 3143003316 Hz
+Setup 341804680 ticks, resident task heap change 5651664 bytes
+prefill 0, first 2806062 ticks, 50 tokens 45350055 ticks
+prefill 1920, first 3049873580 ticks, 50 tokens 127533135 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2378649 ticks, 50 tokens 60928765 ticks
+prefill 1920, first 2963977749 ticks, 50 tokens 146664421 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 6506042 ticks, 50 tokens 81392662 ticks
+prefill 1920, first 2797801488 ticks, 50 tokens 123161881 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 228802 ticks, 50 tokens 58049899 ticks
+prefill 1920, first 3515348080 ticks, 50 tokens 87662243 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 2931915213 Hz
+Setup 374141478 ticks, resident task heap change 5651664 bytes
+prefill 0, first 2 ticks, 50 tokens 32745114 ticks
+prefill 1920, first 3260728515 ticks, 50 tokens 197425974 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2861032 ticks, 50 tokens 82646551 ticks
+prefill 1920, first 4255407460 ticks, 50 tokens 96759583 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 6513034 ticks, 50 tokens 101044336 ticks
+prefill 1920, first 4119220667 ticks, 50 tokens 110390298 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 3322012 ticks, 50 tokens 49668918 ticks
+prefill 1920, first 3242245676 ticks, 50 tokens 78341401 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+
