@@ -1,0 +1,16 @@
+MODEL.AP v1, F64 weights 9BA5E0CB0028ADC6, BPE 438C6D9DA6454555, context 2048.
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3174328247 Hz
+Setup 501098701 ticks, resident task heap change 5651664 bytes
+prefill 0, first 2799740 ticks, 50 tokens 35919765 ticks
+prefill 1920, first 2566487161 ticks, 50 tokens 134023754 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 4189419 ticks, 50 tokens 56813741 ticks
+prefill 1920, first 2143252612 ticks, 50 tokens 53314690 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2934432 ticks, 50 tokens 43865625 ticks
+prefill 1920, first 2158226151 ticks, 50 tokens 52239704 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2835636 ticks, 50 tokens 44111628 ticks
+prefill 1920, first 1952055682 ticks, 50 tokens 76645685 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+

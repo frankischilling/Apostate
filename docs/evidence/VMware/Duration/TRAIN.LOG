@@ -1,0 +1,264 @@
+UnholyOS: loading Adam source /Adam/AExts.HC
+UnholyOS: loading Adam source /Adam/AMath.HC
+UnholyOS: loading Adam source /Adam/Training.HC
+UnholyOS: loading Adam source /Adam/AMem.HC
+UnholyOS: loading Adam source /Adam/TaskRep.HC
+UnholyOS: loading Adam source /Adam/AMathODE.HC
+UnholyOS: loading Adam source /Adam/Gr/GrInitA.HC
+UnholyOS: loading Adam source /Adam/Gr/Gr.HH
+UnholyOS: loading Adam source /Adam/Gr/GrExt.HC
+UnholyOS: loading Adam source /Adam/Gr/GrGlbls.HC
+UnholyOS: loading Adam source /Adam/Gr/GrTextBase.HC
+UnholyOS: loading Adam source /Adam/Gr/GrAsm.HC
+UnholyOS: loading Adam source /Adam/Gr/GrPalette.HC
+UnholyOS: loading Adam source /Adam/Gr/GrDC.HC
+UnholyOS: loading Adam source /Adam/Gr/GrInitB.HC
+UnholyOS: loading Adam source /Adam/Gr/GrMath.HC
+UnholyOS: loading Adam source /Adam/Gr/GrBitMap.HC
+UnholyOS: loading Adam source /Adam/Gr/GrPrimatives.HC
+UnholyOS: loading Adam source /Adam/Gr/GrComposites.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteNew.HC
+UnholyOS: loading Adam source /Adam/Gr/GrSpritePlot.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteMesh.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteBitMap.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteCode.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteSideBar.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteEd.HC
+UnholyOS: loading Adam source /Adam/Gr/SpriteMain.HC
+UnholyOS: Adam source ready, table 0x000000013298b428, code bytes 0x00000000001c93c8, data bytes 0x0000000000551be8, retained code 0x000000013224aaa0
+UnholyOS: kernel entered in 64-bit mode
+P1 guest ready
+P1 mounted
+P1 disk ready
+Starting Twice01
+$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,25"$ 'data' in 'WatchTrain'
+
+:E:/LAB.HC,25"$ 'data' in 'WatchTrain'
+Fine-tune 96 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 0/192, loss 6.0576, 1069 targets, 4.68s, task heap high 877635176.
+
+tokens, batch 15 on 15 CPUs.
+Step 0/192, loss 6.0576, 1069 targets, 4.68s, task heap high 877635176.
+Step 5/192, loss 5.9368, 6658 targets, 21.91s, task heap high 877635472.
+
+task heap high 877635176.
+Step 5/192, loss 5.9368, 6658 targets, 21.91s, task heap high 877635472.
+Step 10/192, loss 5.2084, 12539 targets, 35.12s, task heap high 877635776.
+
+sk heap high 877635472.
+Step 10/192, loss 5.2084, 12539 targets, 35.12s, task heap high 877635776.
+Step 15/192, loss 4.2483, 17758 targets, 46.49s, task heap high 877636080.
+
+sk heap high 877635776.
+Step 15/192, loss 4.2483, 17758 targets, 46.49s, task heap high 877636080.
+Step 20/192, loss 3.6766, 23032 targets, 59.44s, task heap high 877636384.
+
+sk heap high 877636080.
+Step 20/192, loss 3.6766, 23032 targets, 59.44s, task heap high 877636384.
+Step 25/192, loss 2.8199, 28559 targets, 71.42s, task heap high 877636688.
+
+sk heap high 877636384.
+Step 25/192, loss 2.8199, 28559 targets, 71.42s, task heap high 877636688.
+Step 30/192, loss 2.4879, 34126 targets, 84.22s, task heap high 877636992.
+
+sk heap high 877636688.
+Step 30/192, loss 2.4879, 34126 targets, 84.22s, task heap high 877636992.
+Step 35/192, loss 2.4098, 39761 targets, 96.67s, task heap high 877637296.
+
+k heap high 877636992.
+Step 35/192, loss 2.4098, 39761 targets, 96.67s, task heap high 877637296.
+Step 40/192, loss 1.4476, 44957 targets, 109.81s, task heap high 877637600.
+
+ heap high 877637296.
+Step 40/192, loss 1.4476, 44957 targets, 109.81s, task heap high 877637600.
+Step 45/192, loss 1.6101, 50286 targets, 120.65s, task heap high 877637904.
+
+ heap high 877637600.
+Step 45/192, loss 1.6101, 50286 targets, 120.65s, task heap high 877637904.
+Step 50/192, loss 1.1329, 55505 targets, 132.40s, task heap high 877638208.
+
+ heap high 877637904.
+Step 50/192, loss 1.1329, 55505 targets, 132.40s, task heap high 877638208.
+Step 55/192, loss 0.9270, 60740 targets, 144.08s, task heap high 877638512.
+
+ heap high 877638208.
+Step 55/192, loss 0.9270, 60740 targets, 144.08s, task heap high 877638512.
+Step 60/192, loss 1.2753, 66033 targets, 156.20s, task heap high 877638816.
+
+ heap high 877638512.
+Step 60/192, loss 1.2753, 66033 targets, 156.20s, task heap high 877638816.
+Step 65/192, loss 0.6034, 71026 targets, 166.48s, task heap high 877639120.
+
+ heap high 877638816.
+Step 65/192, loss 0.6034, 71026 targets, 166.48s, task heap high 877639120.
+Step 70/192, loss 0.6471, 76445 targets, 179.38s, task heap high 877639424.
+
+ heap high 877639120.
+Step 70/192, loss 0.6471, 76445 targets, 179.38s, task heap high 877639424.
+Step 75/192, loss 0.5577, 81844 targets, 191.30s, task heap high 877639728.
+
+ heap high 877639424.
+Step 75/192, loss 0.5577, 81844 targets, 191.30s, task heap high 877639728.
+Step 80/192, loss 0.3582, 87154 targets, 202.26s, task heap high 877640032.
+
+ heap high 877639728.
+Step 80/192, loss 0.3582, 87154 targets, 202.26s, task heap high 877640032.
+Step 85/192, loss 0.3641, 92725 targets, 215.31s, task heap high 877640336.
+
+ heap high 877640032.
+Step 85/192, loss 0.3641, 92725 targets, 215.31s, task heap high 877640336.
+Step 90/192, loss 0.3512, 97678 targets, 225.07s, task heap high 877640640.
+
+heap high 877640336.
+Step 90/192, loss 0.3512, 97678 targets, 225.07s, task heap high 877640640.
+Step 95/192, loss 0.2994, 103079 targets, 235.84s, task heap high 877640944.
+
+.84s, task heap high 877640944.
+Saved MID.BIN, FNV64 75C2F0F700E3F2F8.
+Restored 96 updates and 103079 targets.
+Fine-tune 96 samples, longest 166 tokens, batch 15 on 15 CPUs.
+
+ed 96 updates and 103079 targets.
+Fine-tune 96 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 100/192, loss 0.3036, 109119 targets, 11.53s, task heap high 877642064.
+
+atch 15 on 15 CPUs.
+Step 100/192, loss 0.3036, 109119 targets, 11.53s, task heap high 877642064.
+Step 105/192, loss 0.2101, 114905 targets, 22.96s, task heap high 877642368.
+
+eap high 877642064.
+Step 105/192, loss 0.2101, 114905 targets, 22.96s, task heap high 877642368.
+Step 110/192, loss 0.2544, 120170 targets, 33.40s, task heap high 877642672.
+
+eap high 877642368.
+Step 110/192, loss 0.2544, 120170 targets, 33.40s, task heap high 877642672.
+Step 115/192, loss 0.1587, 125157 targets, 44.22s, task heap high 877642976.
+
+eap high 877642672.
+Step 115/192, loss 0.1587, 125157 targets, 44.22s, task heap high 877642976.
+Step 120/192, loss 0.1644, 130922 targets, 55.89s, task heap high 877643280.
+
+eap high 877642976.
+Step 120/192, loss 0.1644, 130922 targets, 55.89s, task heap high 877643280.
+Step 125/192, loss 0.1694, 136113 targets, 66.06s, task heap high 877643584.
+
+eap high 877643280.
+Step 125/192, loss 0.1694, 136113 targets, 66.06s, task heap high 877643584.
+Step 130/192, loss 0.1086, 141367 targets, 76.94s, task heap high 877643888.
+
+eap high 877643584.
+Step 130/192, loss 0.1086, 141367 targets, 76.94s, task heap high 877643888.
+Step 135/192, loss 0.1407, 146781 targets, 93.51s, task heap high 877644192.
+
+ap high 877643888.
+Step 135/192, loss 0.1407, 146781 targets, 93.51s, task heap high 877644192.
+Step 140/192, loss 0.1063, 152240 targets, 109.59s, task heap high 877644496.
+
+p high 877644192.
+Step 140/192, loss 0.1063, 152240 targets, 109.59s, task heap high 877644496.
+Step 145/192, loss 0.1131, 157760 targets, 123.85s, task heap high 877644800.
+
+p high 877644496.
+Step 145/192, loss 0.1131, 157760 targets, 123.85s, task heap high 877644800.
+Step 150/192, loss 0.1017, 162780 targets, 136.63s, task heap high 877645104.
+
+p high 877644800.
+Step 150/192, loss 0.1017, 162780 targets, 136.63s, task heap high 877645104.
+Step 155/192, loss 0.1321, 168459 targets, 150.30s, task heap high 877645408.
+
+p high 877645104.
+Step 155/192, loss 0.1321, 168459 targets, 150.30s, task heap high 877645408.
+Step 160/192, loss 0.1045, 173763 targets, 162.05s, task heap high 877645712.
+
+p high 877645408.
+Step 160/192, loss 0.1045, 173763 targets, 162.05s, task heap high 877645712.
+Step 165/192, loss 0.0950, 179269 targets, 182.29s, task heap high 877646016.
+
+p high 877645712.
+Step 165/192, loss 0.0950, 179269 targets, 182.29s, task heap high 877646016.
+Step 170/192, loss 0.0886, 185030 targets, 210.87s, task heap high 877646320.
+
+p high 877646016.
+Step 170/192, loss 0.0886, 185030 targets, 210.87s, task heap high 877646320.
+Step 175/192, loss 0.0974, 190256 targets, 242.96s, task heap high 877646624.
+
+p high 877646320.
+Step 175/192, loss 0.0974, 190256 targets, 242.96s, task heap high 877646624.
+Step 180/192, loss 0.0866, 195805 targets, 259.06s, task heap high 877646928.
+
+p high 877646624.
+Step 180/192, loss 0.0866, 195805 targets, 259.06s, task heap high 877646928.
+Step 185/192, loss 0.1002, 200781 targets, 271.44s, task heap high 877647232.
+
+p high 877646928.
+Step 185/192, loss 0.1002, 200781 targets, 271.44s, task heap high 877647232.
+Step 190/192, loss 0.0864, 206389 targets, 286.38s, task heap high 877647536.
+
+p high 877647232.
+Step 190/192, loss 0.0864, 206389 targets, 286.38s, task heap high 877647536.
+Step 191/192, loss 0.0874, 207395 targets, 289.56s, task heap high 877647840.
+
+$FG,2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,25"$ 'data' in 'WatchTrain'
+Fine-tune 96 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 0/192, loss 6.0576, 1069 targets, 4.68s, task heap high 877635176.
+Step 5/192, loss 5.9368, 6658 targets, 21.91s, task heap high 877635472.
+Step 10/192, loss 5.2084, 12539 targets, 35.12s, task heap high 877635776.
+Step 15/192, loss 4.2483, 17758 targets, 46.49s, task heap high 877636080.
+Step 20/192, loss 3.6766, 23032 targets, 59.44s, task heap high 877636384.
+Step 25/192, loss 2.8199, 28559 targets, 71.42s, task heap high 877636688.
+Step 30/192, loss 2.4879, 34126 targets, 84.22s, task heap high 877636992.
+Step 35/192, loss 2.4098, 39761 targets, 96.67s, task heap high 877637296.
+Step 40/192, loss 1.4476, 44957 targets, 109.81s, task heap high 877637600.
+Step 45/192, loss 1.6101, 50286 targets, 120.65s, task heap high 877637904.
+Step 50/192, loss 1.1329, 55505 targets, 132.40s, task heap high 877638208.
+Step 55/192, loss 0.9270, 60740 targets, 144.08s, task heap high 877638512.
+Step 60/192, loss 1.2753, 66033 targets, 156.20s, task heap high 877638816.
+Step 65/192, loss 0.6034, 71026 targets, 166.48s, task heap high 877639120.
+Step 70/192, loss 0.6471, 76445 targets, 179.38s, task heap high 877639424.
+Step 75/192, loss 0.5577, 81844 targets, 191.30s, task heap high 877639728.
+Step 80/192, loss 0.3582, 87154 targets, 202.26s, task heap high 877640032.
+Step 85/192, loss 0.3641, 92725 targets, 215.31s, task heap high 877640336.
+Step 90/192, loss 0.3512, 97678 targets, 225.07s, task heap high 877640640.
+Step 95/192, loss 0.2994, 103079 targets, 235.84s, task heap high 877640944.
+Saved MID.BIN, FNV64 75C2F0F700E3F2F8.
+Restored 96 updates and 103079 targets.
+Fine-tune 96 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 100/192, loss 0.3036, 109119 targets, 11.53s, task heap high 877642064.
+Step 105/192, loss 0.2101, 114905 targets, 22.96s, task heap high 877642368.
+Step 110/192, loss 0.2544, 120170 targets, 33.40s, task heap high 877642672.
+Step 115/192, loss 0.1587, 125157 targets, 44.22s, task heap high 877642976.
+Step 120/192, loss 0.1644, 130922 targets, 55.89s, task heap high 877643280.
+Step 125/192, loss 0.1694, 136113 targets, 66.06s, task heap high 877643584.
+Step 130/192, loss 0.1086, 141367 targets, 76.94s, task heap high 877643888.
+Step 135/192, loss 0.1407, 146781 targets, 93.51s, task heap high 877644192.
+Step 140/192, loss 0.1063, 152240 targets, 109.59s, task heap high 877644496.
+Step 145/192, loss 0.1131, 157760 targets, 123.85s, task heap high 877644800.
+Step 150/192, loss 0.1017, 162780 targets, 136.63s, task heap high 877645104.
+Step 155/192, loss 0.1321, 168459 targets, 150.30s, task heap high 877645408.
+Step 160/192, loss 0.1045, 173763 targets, 162.05s, task heap high 877645712.
+Step 165/192, loss 0.0950, 179269 targets, 182.29s, task heap high 877646016.
+Step 170/192, loss 0.0886, 185030 targets, 210.87s, task heap high 877646320.
+Step 175/192, loss 0.0974, 190256 targets, 242.96s, task heap high 877646624.
+Step 180/192, loss 0.0866, 195805 targets, 259.06s, task heap high 877646928.
+Step 185/192, loss 0.1002, 200781 targets, 271.44s, task heap high 877647232.
+Step 190/192, loss 0.0864, 206389 targets, 286.38s, task heap high 877647536.
+Step 191/192, loss 0.0874, 207395 targets, 289.56s, task heap high 877647840.
+Saved TWICE.BIN, FNV64 922EDDFF0B520255.
+Sampled trainer task heap peak 877648400 bytes
+Twice01 returned
+P1 done
+, loss 0.0874, 207395 targets, 289.56s, task heap high 877647840.
+Saved TWICE.BIN, FNV64 922EDDFF0B520255.
+Sampled trainer task heap peak 877648400 bytes
+532.012656s
+E:/>$PT$

@@ -1,0 +1,10 @@
+MODEL.AP v2, F64 weights 4B2D2F7E59DD66EC, BPE 438C6D9DA6454555, training data 969898779514AD4F.
+SSE2, HolyQuant Q8 KV, 4 CPUs. 96 conversations, 6989 targets.
+Reply tokens include the end marker. Each prefix uses the reference text.
+Paths 0-3 are F64, F64 with penalty, Q8, Q8 with penalty.
+Path 0, tokens 3780/4353, starts 75/128, complete 15/128.
+Path 1, tokens 3754/4353, starts 73/128, complete 13/128.
+Path 2, tokens 3766/4353, starts 78/128, complete 15/128.
+Path 3, tokens 3732/4353, starts 74/128, complete 14/128.
+Verified RECALL.BIN.
+

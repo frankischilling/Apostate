@@ -346,37 +346,42 @@ static void recall(const Bpe &bpe,const fs::path &path)
   }
 }
 
+// Check the saved schedule and replay each worker's sample draws.
+static void verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
+                      const Bytes &prefix,int completed,int steps,int batch,int cores)
+{
+  const auto s=read(dir/(prefix+".RST"));
+  auto u=[&](size_t word) { return field<std::uint64_t>(s,8*word); };
+  check(s.size()==280 && u(0)==0x01325446535041ULL &&
+        u(34)==fnv64(s.substr(0,272)),"Invalid restart record");
+  check(u(1)==0x7092892d3fe18bb6ULL && u(2)==0x438c6d9da6454555ULL &&
+        u(3)==0x969898779514ad4fULL,"Unexpected training inputs");
+  check(u(4)==std::uint64_t(steps) && u(5)==std::uint64_t(batch) && u(6)==std::uint64_t(cores) &&
+        u(7)==std::uint64_t(std::max(10,steps/10)) && u(8)==5,
+        "Different schedule or worker assignment");
+  // This HolyC compiler rounds several decimal literals differently
+  // from C++. Check the exact bits observed on the first boot.
+  const std::array<std::uint64_t,5> settings{
+    0x3f689374bc6a7efaULL,0x3fee666666666668ULL,0x3fee666666666668ULL,
+    0x3f847ae147ae147cULL,0x3fc999999999999aULL};
+  for (size_t i=0;i<settings.size();i++)
+    check(u(9+i)==settings[i],"Different optimizer parameters");
+  std::array<std::uint64_t,16> rng{};
+  const auto total=sampled(lengths,completed,batch,cores,&rng);
+  check(u(14)==std::uint64_t(completed) && u(15)==total,"Wrong step or target count");
+  for (size_t i=0;i<rng.size();i++) check(u(18+i)==rng[i],"Different worker state");
+  check(u(16) && u(17) && u(16)!=u(17),"Missing or repeated model identifier");
+  weights(dir/(prefix+".BIN"),u(16));
+  weights(dir/(prefix+".MOM"),u(17));
+  std::cout<<prefix<<" matched "<<completed<<" updates, "<<total<<" targets and "<<cores<<" streams\n";
+}
+
 // Validate the fixed PAUSE.HC and CONTINUE.HC experiment on two boots.
 static void restart(const std::vector<size_t> &lengths,const fs::path &first,const fs::path &second)
 {
-  auto verify=[&](const fs::path &dir,const Bytes &prefix,int completed) {
-    const auto s=read(dir/(prefix+".RST"));
-    auto u=[&](size_t word) { return field<std::uint64_t>(s,8*word); };
-    check(s.size()==280 && u(0)==0x01325446535041ULL &&
-          u(34)==fnv64(s.substr(0,272)),"Invalid restart record");
-    check(u(1)==0x7092892d3fe18bb6ULL && u(2)==0x438c6d9da6454555ULL &&
-          u(3)==0x969898779514ad4fULL,"Unexpected training inputs");
-    check(u(4)==12 && u(5)==5 && u(6)==4 && u(7)==10 && u(8)==5,
-          "Different schedule or worker assignment");
-    // This HolyC compiler rounds several decimal literals differently
-    // from C++. Check the exact bits observed on the first boot.
-    const std::array<std::uint64_t,5> settings{
-      0x3f689374bc6a7efaULL,0x3fee666666666668ULL,0x3fee666666666668ULL,
-      0x3f847ae147ae147cULL,0x3fc999999999999aULL};
-    for (size_t i=0;i<settings.size();i++)
-      check(u(9+i)==settings[i],"Different optimizer parameters");
-    std::array<std::uint64_t,16> rng{};
-    const auto total=sampled(lengths,completed,5,4,&rng);
-    check(u(14)==std::uint64_t(completed) && u(15)==total,"Wrong step or target count");
-    for (size_t i=0;i<rng.size();i++) check(u(18+i)==rng[i],"Different worker state");
-    check(u(16) && u(17) && u(16)!=u(17),"Missing or repeated model identifier");
-    weights(dir/(prefix+".BIN"),u(16));
-    weights(dir/(prefix+".MOM"),u(17));
-    std::cout<<prefix<<" matched "<<completed<<" updates, "<<total<<" targets and four streams\n";
-  };
-  verify(first,"PART",11);
-  verify(first,"WHOLE",12);
-  verify(second,"NEXT",12);
+  verifyRun(lengths,first,"PART",11,12,5,4);
+  verifyRun(lengths,first,"WHOLE",12,12,5,4);
+  verifyRun(lengths,second,"NEXT",12,12,5,4);
   for (Bytes ext:{".BIN",".MOM",".RST"}) {
     check(read(first/("PART"+ext))==read(second/("PART"+ext)),"Changed restart input");
     check(read(first/("WHOLE"+ext))==read(second/("NEXT"+ext)),"Restart differs on "+ext);
@@ -439,6 +444,7 @@ static void manifest(const char *path,const Bytes &model,const Bytes &bpe,bool f
 
 int main(int argc,char **argv)
 try {
+  const bool extended=argc==3 && std::string(argv[1])=="--extended";
   const bool answers=argc==3 && std::string(argv[1])=="--recall";
   const bool resume=argc==4 && std::string(argv[1])=="--resume";
   const bool measure=argc==4 && std::string(argv[1])=="--tokens";
@@ -446,11 +452,17 @@ try {
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --recall directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --extended directory | --recall directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (extended) {
+    const auto lengths=lessons(bpe,"learn/TRAIN.TSV");
+    verifyRun(lengths,argv[2],"MID",96,192,15,15);
+    verifyRun(lengths,argv[2],"TWICE",192,192,15,15);
+    return 0;
+  }
   if (answers) {
     recall(bpe,argv[2]);
     return 0;

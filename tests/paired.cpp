@@ -118,7 +118,7 @@ try {
   Chat off{a},on{b};
   View control=baseline;
   std::string line,skill,q,follow,criterion;
-  int row=0,turns=0,changes=0;
+  int row=0,turns=0,changes=0,directions=0;
   std::getline(questions,line);
   check(line=="skill\tquestion\tfollow_up\tcriterion","Wrong columns");
   while (std::getline(questions,line)) {
@@ -138,6 +138,7 @@ try {
       }
       ++turns;
       changes+=raw!=local;
+      directions+=raw.find("HolyC prompt, type\n")!=raw.npos;
       if (novel) {
         if (row==9) {
           const auto expected=verse(kjv,index,21,"Ecclesiastes",3,t);
@@ -184,6 +185,7 @@ try {
              context ? "Matched five KJV quotations and one missing reference response\n" :
              second ? "Matched two KJV quotations and one missing verse response\n" :
                        "Matched three KJV quotations and one missing chapter response\n");
+  std::cout<<directions<<" raw replies used the phrase \"HolyC prompt, type\" before a line break\n";
   if (argc==7) std::cout<<"All model-only replies match ELVAL.DD\n";
 } catch (const std::exception &e) {
   std::cerr<<e.what()<<'\n';
