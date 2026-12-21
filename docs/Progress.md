@@ -6,6 +6,20 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The full YaRN run is active on VMware. Check the guest log below before
+starting a new job. Standalone commit
+`35aad8260298357b280614a115e33ab21a2d4dd3` also passed the
+[time budget exercise](evidence/VMware/PLAN.DD) in the four-vCPU VMware
+guest with the same shipped model and BPE as [the device tests](Workers.md).
+The guest completed 500 three-turn schedules and five boundary checks.
+The public example took 41 minutes, then 53 after doubling one job.
+The first version mistook “15 minutes each in 1 hour” for two task lengths.
+The rerun recognized the 60-minute limit. For a repeat, put
+`tests/PLAN.HC` in a fresh standalone folder and run `ExeFile("PLAN.HC");`.
+Keep `PLAN.DD`. The calculator, code examples and local reader all run
+outside the neural model. Their results are separate from the held-out
+model-only score. The W541 still needs the schedule test.
+
 VMware compiled and ran all seven [array listings](Exercises.md) from
 the transcript at `1218d30b773989744340ee0b56617d7edaec4e25`. The guest
 also passed the installed-help and KJV regression checks. Keep the
