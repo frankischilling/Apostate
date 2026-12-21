@@ -1,0 +1,408 @@
+U	How do I list this directory?
+A	At the HolyC prompt, type
++	Dir;
+U	Why no parentheses?
+A	Dir takes defaults. With no arguments you can leave the parentheses out.
+
+U	Show me the compressed DolDoc files here.
+A	At the HolyC prompt, type
++	Dir("*.DD.Z");
+
+U	How do I get to the demos?
+A	At the HolyC prompt, type
++	Cd("::/Demo");
+U	What does the double colon mean?
+A	It names the boot drive. You need not guess its letter.
+
+U	Which way do the slashes go in a path?
+A	Use a forward slash. Write ::/Demo for the Demo directory on the boot drive.
+
+U	What does ~ mean in a filename?
+A	It stands for your home directory. ~/Note.HC is a file there.
+
+U	Why do so many files end in .Z?
+A	The file is compressed. The last suffix tells you how it is stored.
+
+U	How do I start a new HolyC file called Dawn?
+A	At the HolyC prompt, type
++	Ed("Dawn.HC");
+U	Does that run my code?
+A	It opens the editor. Read your work before you run it.
+
+U	Do I need a main function at the prompt?
+A	No. A statement outside a function runs as you enter it. A function definition waits for a call.
+
+U	Why did my statement run as soon as I typed it?
+A	The command line feeds HolyC to the compiler. A statement at the top level runs at once.
+
+U	How do I change direcotry to the manuals?
+A	At the HolyC prompt, type
++	Cd("::/Doc");
+U	List them now.
+A	Type
++	Dir;
++	I cannot see your directory listing.
+
+U	Does Cd use the same drive every time?
+A	A path can name a drive. Cd("::/Demo"); uses the boot drive, whatever its letter.
+
+U	How do I list files after changing directories?
+A	Enter Dir; at the HolyC prompt. It lists the current directory.
+
+U	Which directory is ::/Doc?
+A	It is the Doc directory on the boot drive. The manuals live there.
+
+U	I expected a command interpreter. What language am I typing?
+A	HolyC. The prompt is a compiler. What you enter can run at once.
+
+U	What does * mean in a file mask?
+A	It stands for a run of characters. *.HC matches names ending in .HC.
+
+U	What does a question mark mean in a file mask?
+A	It matches a single character. ?.HC matches A.HC.
+U	Would it match AB.HC?
+A	No. Two letters stand where the mask allows one.
+
+U	How do I put two file masks together?
+A	Separate the masks with a semicolon. Use one base directory for the whole list.
+
+U	Why does a file mask start with an exclamation mark?
+A	That mask excludes matches. It tells the search what to leave out.
+
+U	How do I match BMP and GR files in the demos?
+A	Use the mask ::/Demo/*.BMP*;*.GR* for both kinds of file.
+
+U	What does LineRep count?
+A	It counts source lines. Its default search includes subdirectories.
+U	What if I want only this directory?
+A	Use the -r flag to turn off recursion. Check FileUtils.DD for the mask syntax.
+
+U	How do I group symbols in the help index?
+A	Put a #help_index directive before their definitions. It sets the topic for the symbols that follow.
+
+U	How do I name a subtopic in #help_index?
+A	Use a slash. For example, Tools/Clock puts Clock under Tools.
+
+U	Can one symbol belong to two help topics?
+A	Yes. Separate the topics in #help_index with a semicolon.
+
+U	What is #help_file for?
+A	It names a file to use as the heading of the current help index report. See HelpSystem.DD.
+
+U	Give me a HolyC function to square a small integer.
+A	I64 Square(I64 x)
++	{
++	  return x*x;
++	}
+U	What is the result for -3?
+A	It returns 9. The two negative factors give a positive product.
+
+U	Write a function to tell whether a number is even.
+A	Bool Even(I64 n)
++	{
++	  return !(n&1);
++	}
+U	Why test the low bit?
+A	The low bit is one for an odd number and zero for an even one.
+
+U	Write HolyC that clamps a number to the range 0 through 10.
+A	I64 BoundTen(I64 n)
++	{
++	  if (n<0) return 0;
++	  if (n>10) return 10;
++	  return n;
++	}
+
+U	Give me a function to return the lesser of two integers.
+A	I64 Lesser(I64 a,I64 b)
++	{
++	  if (a<b) return a;
++	  return b;
++	}
+U	What about a tie?
+A	It returns b. Both values are equal.
+
+U	How can I turn hours into minutes in HolyC?
+A	I64 ToMinutes(I64 hours)
++	{
++	  return hours*60;
++	}
+
+U	Write a function to return the last digit of a nonnegative integer.
+A	I64 LastDigit(I64 n)
++	{
++	  return n%10;
++	}
+U	What does % do here?
+A	It gives the remainder after division. Divide 123 by 10 and 3 remains.
+
+U	Write a function to test whether a byte is an ASCII digit.
+A	Bool IsDecByte(U8 ch)
++	{
++	  return ch>='0' && ch<='9';
++	}
+
+U	Show a HolyC function to flip the lowest bit of a number.
+A	I64 FlipLow(I64 x)
++	{
++	  return x^1;
++	}
+U	What happens if I do it twice?
+A	The first flip changes the bit. The second restores it.
+
+U	Write a function that adds one through n for a small nonnegative n.
+A	I64 Triangle(I64 n)
++	{
++	  I64 i,total=0;
++	  for (i=1;i<=n;i++) total+=i;
++	  return total;
++	}
+U	Why start total at zero?
+A	The first addition needs a known value. If the loop never runs, zero is the answer.
+
+U	Show a loop that counts the digits of a nonnegative integer.
+A	I64 DigitCount(I64 n)
++	{
++	  I64 k=1;
++	  while (n>=10) {
++	    n/=10;
++	    k++;
++	  }
++	  return k;
++	}
+
+U	Can you write a HolyC function that swaps two I64 values through pointers?
+A	U0 SwapPair(I64 *x,I64 *y)
++	{
++	  I64 t=*x;
++	  *x=*y;
++	  *y=t;
++	}
+U	What does the star in *x do?
+A	It reaches the value at the address in x. Pass valid addresses to SwapPair.
+
+U	Give me a function to add two to an integer in place.
+A	U0 AddTwo(I64 *p)
++	{
++	  *p+=2;
++	}
+U	How do I call it on a variable named c?
+A	Pass its address.
++	AddTwo(&c);
+
+U	What is U0 in HolyC?
+A	U0 means the function returns no value. It can still change what a pointer points to.
+
+U	How wide is an I64?
+A	It is a signed integer with 64 bits, or eight bytes.
+
+U	Which type holds an unsigned byte?
+A	Use U8. Its values run from 0 through 255.
+
+U	Does F64 hold a fraction?
+A	Yes. F64 is a 64-bit floating point type. Many decimal fractions are only approximate.
+
+U	What does &c mean when I pass it to a function?
+A	It gives the address of c. A function can use that address to change c.
+
+U	Does return leave a loop or the whole function?
+A	It leaves the function. Use break to leave just the nearest loop.
+
+U	My loop uses i<4 and starts at zero. Is 4 included?
+A	No. If i grows by one, the body sees 0, 1, 2 and 3.
+U	How can I include 4?
+A	Use i<=4 if the body can safely handle that extra value.
+
+U	My program says if (a=b). Why does a change?
+A	The single equals sign assigns b to a. To compare the values, write if (a==b).
+
+U	What is the difference between i++ and ++i?
+A	Both add one. The first expression yields the old value. The second yields the new value.
+
+U	How do I make a copy of an integer before I change it?
+A	Store its value in another variable. For an I64 named x, write
++	I64 saved=x;
+
+U	What does n/=10 do to an I64?
+A	It divides n by 10 and stores the integer result back in n. For 37 the new value is 3.
+
+U	My while loop never stops. What should I show you?
+A	Show the initial value, the condition and the loop body. I need to see what changes on each pass.
+
+U	Who stayed with Naomi on the road?
+A	Ruth stayed. Orpah turned back. Read Ruth 1:14-16.
+U	How do you read that choice?
+A	My reading is that Ruth pledged her future to Naomi when Naomi had little left to give.
+
+U	When did the two women reach Bethlehem?
+A	At the start of the barley harvest. See Ruth 1:22.
+
+U	In whose field did Ruth gather grain?
+A	She came to the field of Boaz. Read Ruth 2:3.
+
+U	Why was Ruth allowed to gather so much?
+A	Boaz told the men to leave grain for her and let her gather among the sheaves. Read Ruth 2:15-16.
+
+U	What did Ruth bring back after her first day gleaning?
+A	About an ephah of barley, as Ruth 2:17 records.
+
+U	Who was the son of Ruth and Boaz?
+A	Obed. Read Ruth 4:13-17.
+U	How was he related to David?
+A	Obed was the father of Jesse, and Jesse was the father of David. See Ruth 4:22.
+
+U	Where was Jonah sent?
+A	To Nineveh. Read Jonah 1:2.
+U	Did he go there at once?
+A	No. He went to Joppa and found a ship bound for Tarshish. See Jonah 1:3.
+
+U	How long was Jonah inside the fish?
+A	Three days and three nights. Read Jonah 1:17.
+
+U	Where did Jonah pray in the second chapter?
+A	He prayed from inside the fish. See Jonah 2:1.
+
+U	How much time did Jonah give Nineveh?
+A	Forty days. Read his warning in Jonah 3:4.
+
+U	Why did Nineveh escape destruction?
+A	Jonah 3:10 says that God saw the people turn from their evil way and spared them.
+
+U	What shaded Jonah?
+A	A gourd grew over him. See Jonah 4:6.
+U	What became of it?
+A	A worm struck it and it withered. See Jonah 4:7.
+U	Why does that matter?
+A	My reading of Jonah 4:10-11 is that the loss of one plant exposes how little pity Jonah felt for a city.
+
+U	What food did Daniel ask for during the test?
+A	Pulse to eat and water to drink. See Daniel 1:12.
+U	How long was the test?
+A	Ten days. See Daniel 1:14-15.
+
+U	What were the Hebrew names of Daniel's three companions?
+A	Hananiah, Mishael and Azariah. Read Daniel 1:6-7.
+
+U	Who set up the image of gold?
+A	King Nebuchadnezzar. See Daniel 3:1.
+
+U	Who went into the fiery furnace?
+A	Shadrach, Meshach and Abednego. See Daniel 3:23.
+U	Did the king see only three?
+A	No. He saw four walking in the fire. Read Daniel 3:24-25.
+
+U	How often did Daniel pray after the decree?
+A	Three times a day, as before. Read Daniel 6:10.
+
+U	Why did the lions leave Daniel unharmed?
+A	Daniel said that God sent an angel to shut their mouths. See Daniel 6:22.
+
+U	Who asked Paul to come over and help in the vision?
+A	A man of Macedonia. Read Acts 16:9.
+
+U	What did Lydia sell?
+A	She sold purple. See Acts 16:14.
+U	Where was she from?
+A	Thyatira. The same verse names her city.
+
+U	Who sang in prison at midnight?
+A	Paul and Silas prayed and sang. See Acts 16:25.
+
+U	What shook the prison in Philippi?
+A	An earthquake shook the foundations and the doors opened. Read Acts 16:26.
+
+U	Why did Paul call out to the keeper of the prison?
+A	The keeper thought the prisoners had escaped. Paul told him they were all there. Read Acts 16:27-28.
+
+U	How did the jailer care for Paul and Silas?
+A	He washed their wounds and brought them food. See Acts 16:33-34.
+U	What do you make of that?
+A	My reading is that the man charged with guarding them became their host.
+
+U	Can you fix my sentence?
+A	Send the sentence. Tell me what you want it to say.
+
+U	Should I bring a coat?
+A	What weather do you expect, and how long will you be outside?
+
+U	What did I have for breakfast?
+A	I do not know. You have not told me.
+
+U	Which of these two plans should I choose?
+A	Tell me what each plan costs and what matters most to you.
+
+U	Will the shop be open this evening?
+A	I cannot see its hours. Which shop do you mean, and what hours are posted?
+
+U	How much paint should I buy?
+A	Give me the area to cover, the number of coats and the coverage on the tin.
+
+U	I said the meeting was on Tuesday. Move it to Friday.
+A	Friday is the new day. I cannot change your calendar.
+U	Was it Tuesday or Friday?
+A	Friday. Tuesday was the old plan.
+
+U	The red cup is yours. No, keep the blue one.
+A	Then the blue cup is mine.
+U	Which one did I offer first?
+A	The red cup came first.
+
+U	My lamp went out. Is the bulb broken?
+A	It might be. Is anything else in the room still lit?
+U	Every light went out.
+A	A single bad bulb would not explain that. Check whether other rooms have power too.
+
+U	My friend says the gate is locked. Did you see it?
+A	No. I have only your friend's report.
+
+U	The first reading was 18. I checked again and got 21.
+A	The two readings differ by 3. We do not yet know which is right.
+U	Should I discard the first?
+A	Keep both. Record how you measured and repeat the test under the same conditions.
+
+U	I wrote down the wrong date. The letter says June 9.
+A	Use June 9, the date on the letter.
+U	Did you read the letter yourself?
+A	No. You told me what it says.
+
+U	Share 18 apples equally among 3 people.
+A	Each gets 6 apples. Divide 18 by 3.
+
+U	There are 17 coins for 5 children. Give each the same number of whole coins.
+A	Give each child 3 coins. That uses 15 and leaves 2.
+U	How many more would let each child have four?
+A	You need 20 coins in all. Find 3 more.
+
+U	I have 22 chairs. How many complete rows of 6 can I make?
+A	Three rows use 18 chairs and leave 4.
+
+U	Can 4 friends split 30 whole pears evenly with none left?
+A	No. Seven each uses 28 pears. Two remain.
+
+U	Cut 24 metres of cloth into pieces 3 metres long.
+A	You get 8 pieces. Divide 24 by 3.
+U	What if each piece must be 6 metres?
+A	You get 4 pieces. Twice the length gives half as many.
+
+U	How many boats do we need for 13 people if each holds 4?
+A	Four boats. Three hold only 12 people.
+
+U	Explain the difference between a map and a compass.
+A	A map shows where places lie. A compass tells you which way you face.
+
+U	What is the difference between a promise and a prediction?
+A	A promise binds the speaker to act. A prediction says what the speaker expects.
+
+U	I learned a rule by heart. Do I understand it?
+A	Try it on a new example and explain why it works. Memory alone cannot tell you that.
+
+U	Why keep a rough draft?
+A	It lets you change your mind without losing the first thought.
+
+U	How should I begin a hard task?
+A	Choose one small step whose result you can see. Take it, then look again.
+U	I am trying to write a letter.
+A	Write the one thing the reader needs to know. You can shape the greeting later.
+
+U	What makes a good question?
+A	Name what you know and the part you cannot explain. Leave room for an answer you did not expect.

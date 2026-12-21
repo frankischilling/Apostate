@@ -1,0 +1,20 @@
+split	first	last	skill	family	source	terms
+train	1	14	os	navigation	CmdLineOverview.DD	Apostate
+train	15	20	os	file-masks	FileUtils.DD	Apostate
+train	21	24	os	help-index	HelpSystem.DD	Apostate
+train	25	36	holyc	scalar-functions	learn/CHECKS.HC	Apostate
+train	37	48	holyc	values-and-flow	learn/CHECKS.HC	Apostate
+train	49	54	kjv	gleaning	Ruth 1-4	Apostate
+train	55	60	kjv	flight-and-mercy	Jonah 1-4	Apostate
+train	61	66	kjv	captivity	Daniel 1-6	Apostate
+train	67	72	kjv	prison-and-release	Acts 16	Apostate
+train	73	78	general	clarification	Original dialogue	Apostate
+train	79	84	general	revision-and-evidence	Original dialogue	Apostate
+train	85	90	general	fair-division	Original dialogue	Apostate
+train	91	96	general	everyday-analogies	Original dialogue	Apostate
+test	1	4	os	load-camera-errors-history	tests/heldout.tsv	Apostate
+test	5	8	holyc	arrays-delimiters-heap-dollars	tests/heldout.tsv	Apostate
+test	9	12	kjv	psalms-kings-jude-proverbs	tests/heldout.tsv	Apostate
+test	13	16	general	inventory-order-location-travel	tests/heldout.tsv	Apostate
+exclude	0	0	all	public-exercises	docs/Roadmap.md	Apostate
+exclude	0	0	all	reverse-bytes-and-markers	tests/DIALOG.TSV	Apostate
