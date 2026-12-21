@@ -90,6 +90,14 @@ Use `/reset` to clear both the reading position and the chat history.
 See [the KJV test report](docs/Scripture.md) for how to edit the notes,
 verify the installed edition and run the same checks on another machine.
 
+## Compare the three models
+
+[The combined test](docs/Device2.md) runs in a separate writable
+folder with all three checkpoints. It saves 25 outputs, including
+timings, the answers from Twice and two short training saves. In
+the test folder enter `ExeFile("DEVICE2.HC");`. Keep the folder
+until you have checked the results.
+
 ## Prepare a standalone copy
 
 Use a fresh folder on a writable FAT32 volume. Put these files side by side.

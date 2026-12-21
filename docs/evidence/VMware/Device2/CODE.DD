@@ -1,0 +1,131 @@
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.032s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$Write a HolyC function that sums an I64 array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 SumI64(I64 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    result+=values[i];
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+Keep the result within the I64 range. This function does not check for overflow.
+$FG,2$You>$FG$ $PT$Make it handle an empty array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 SumI64(I64 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  if (count<=0) return 0;
+  for (i=0;i<count;i++)
+    result+=values[i];
+  return result;
+}
+An empty array returns 0 before the first read. Pass NULL with a count of zero.
+For a positive count, values must point to that many elements. The caller owns the array.
+Keep the result within the I64 range. This function does not check for overflow.
+$FG,2$You>$FG$ $PT$Explain it.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ The array starts at values[0]. values[i] reads element i.
+The loop visits indices 0 through count minus one, then returns the accumulated result.
+$FG,2$You>$FG$ $PT$Who owns the array?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ The caller owns values. If the caller allocated it, free it once after the last use.
+Never pass a local array to Free.
+$FG,2$You>$FG$ $PT$What if the count is in bytes?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Pass the element count. Convert a byte size with bytes/sizeof(I64) only for whole elements.
+$FG,2$You>$FG$ $PT$Use F64 instead.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+F64 SumF64(F64 *values,I64 count)
+{
+  I64 i;
+  F64 result=0.0;
+  if (count<=0) return 0.0;
+  for (i=0;i<count;i++)
+    result+=values[i];
+  return result;
+}
+An empty array returns 0.0 before the first read. Pass NULL with a count of zero.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT$Make it a product instead.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+F64 ProductF64(F64 *values,I64 count)
+{
+  I64 i;
+  F64 result=1.0;
+  if (count<=0) return 1.0;
+  for (i=0;i<count;i++)
+    result*=values[i];
+  return result;
+}
+An empty array returns 1.0 before the first read. Pass NULL with a count of zero.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT$Use I32 instead.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 ProductI32(I32 *values,I64 count)
+{
+  I64 i;
+  I64 result=1;
+  if (count<=0) return 1;
+  for (i=0;i<count;i++)
+    result*=values[i];
+  return result;
+}
+An empty array returns 1 before the first read. Pass NULL with a count of zero.
+For a positive count, values must point to that many elements. The caller owns the array.
+Keep the result within the I64 range. This function does not check for overflow.
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Count the nonzero elements of an array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ What type of element does your array hold?
+$FG,2$You>$FG$ $PT$U8
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountNonzeroU8(U8 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  for (i=0;i<count;i++)
+    if (values[i]!=0) result++;
+  return result;
+}
+Pass the number of elements as count. The loop skips an empty array.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT$Make it handle an empty array.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Put this function in your .HC file.
+I64 CountNonzeroU8(U8 *values,I64 count)
+{
+  I64 i;
+  I64 result=0;
+  if (count<=0) return 0;
+  for (i=0;i<count;i++)
+    if (values[i]!=0) result++;
+  return result;
+}
+An empty array returns 0 before the first read. Pass NULL with a count of zero.
+For a positive count, values must point to that many elements. The caller owns the array.
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Missing expression at the brace in I64 a[3]={7,-2,11};
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ This build rejects the opening brace in a local array initializer.
+Failing line
+I64 a[3]={7,-2,11};
+Inside the function, declare the array first. Then assign each element.
+I64 a[3];
+a[0]=7;
+a[1]=-2;
+a[2]=11;
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ the word of eth in ti
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

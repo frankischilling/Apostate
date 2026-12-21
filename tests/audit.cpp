@@ -444,6 +444,7 @@ static void manifest(const char *path,const Bytes &model,const Bytes &bpe,bool f
 
 int main(int argc,char **argv)
 try {
+  const bool device=argc==3 && std::string(argv[1])=="--device";
   const bool extended=argc==3 && std::string(argv[1])=="--extended";
   const bool answers=argc==3 && std::string(argv[1])=="--recall";
   const bool resume=argc==4 && std::string(argv[1])=="--resume";
@@ -452,11 +453,17 @@ try {
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --extended directory | --recall directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --device directory | --extended directory | --recall directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (device) {
+    const auto lengths=lessons(bpe,"learn/TRAIN.TSV");
+    verifyRun(lengths,argv[2],"ONE",1,2,4,4);
+    verifyRun(lengths,argv[2],"TWO",2,2,4,4);
+    return 0;
+  }
   if (extended) {
     const auto lengths=lessons(bpe,"learn/TRAIN.TSV");
     verifyRun(lengths,argv[2],"MID",96,192,15,15);

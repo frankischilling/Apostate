@@ -23,6 +23,7 @@ docs/evidence/*/Seed/FULL.DD whitespace=-blank-at-eol
 docs/evidence/*/Seed/TRAIN.LOG whitespace=cr-at-eol
 docs/evidence/*/Duration/TRAIN.LOG whitespace=cr-at-eol
 docs/evidence/*/Duration/Twice/ALONE.DD whitespace=-blank-at-eol
+docs/evidence/*/Device2/ALONE.DD whitespace=-blank-at-eol
 docs/evidence/*/Recipe/POOL.DD whitespace=-blank-at-eol
 docs/evidence/*/Seed/POOL.DD whitespace=-blank-at-eol
 # A '+' and a tab preserve blank lines inside a HolyC listing.
