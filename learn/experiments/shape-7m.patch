@@ -1,0 +1,22 @@
+--- a/src/core/ELIJAH.HC
++++ b/src/core/ELIJAH.HC
+@@ -2,13 +2,13 @@
+ #define ELIJAH_HH
+ 
+ #define ELIJAH_VOCAB     1024
+-#define ELIJAH_LAYERS    7
+-#define ELIJAH_DIM       128
+-#define ELIJAH_Q_HEADS   4
+-#define ELIJAH_KV_HEADS  2
++#define ELIJAH_LAYERS    9
++#define ELIJAH_DIM       256
++#define ELIJAH_Q_HEADS   8
++#define ELIJAH_KV_HEADS  4
+ #define ELIJAH_HEAD_DIM  32
+-#define ELIJAH_KV_DIM    64
+-#define ELIJAH_MLP_HID   384
++#define ELIJAH_KV_DIM    128
++#define ELIJAH_MLP_HID   768
+ #define ELIJAH_SEQ       2048
+ #define ELIJAH_ORIG_SEQ  128
+ #define ELIJAH_MAX_CORES 16

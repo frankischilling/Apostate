@@ -1,5 +1,20 @@
 #ifndef AP_PAIR
 #define AP_PAIR
+#include "ELIJAH.HC"
+
+I64 ApWeightBytes()
+{
+  I64 d=ELIJAH_DIM;
+  I64 layer=2*d*d+2*ELIJAH_KV_DIM*d+3*ELIJAH_MLP_HID*d+2*d+2*ELIJAH_HEAD_DIM;
+  return 7*sizeof(I64)+(ELIJAH_VOCAB*d+d+ELIJAH_LAYERS*layer)*sizeof(F64);
+}
+
+Bool ApWeightHeader(U64 *words,I64 bytes)
+{
+  return words && bytes==ApWeightBytes && words[0]==0x484A494C45 &&
+    words[1]==ELIJAH_VOCAB && words[2]==ELIJAH_LAYERS && words[3]==ELIJAH_DIM &&
+    words[4]==ELIJAH_Q_HEADS && words[5]==ELIJAH_KV_HEADS && words[6]==ELIJAH_MLP_HID;
+}
 
 // FNV-1a identifies the bytes in this experiment. Keep SHA-256 in the run log.
 U64 ApHash(U8 *buf,I64 size)
@@ -20,6 +35,16 @@ U64 ApId(U8 *path,I64 expected)
   return h;
 }
 
+U64 ApWeightId(U8 *path)
+{
+  I64 bytes=0;
+  U8 *buf=FileRead(path,&bytes);
+  U64 id=0;
+  if (ApWeightHeader(buf,bytes)) id=ApHash(buf,bytes);
+  Free(buf);
+  return id;
+}
+
 Bool ApBpe(U8 *path)
 {
   return ApId(path,9232)==0x438C6D9DA6454555;
@@ -38,7 +63,7 @@ U64 ApPairId(U8 *manifest="MODEL.AP",U8 *weights="MODEL.BIN",U8 *bpe="MODEL.BPE"
   if (version) *version=0;
   if ((v1 || v2) &&
       fields[1] && fields[2]==0x438C6D9DA6454555 && fields[3]==2048 &&
-      ApBpe(bpe) && ApId(weights,12077624)==fields[1]) {
+      ApBpe(bpe) && ApWeightId(weights)==fields[1]) {
     id=fields[1];
     if (version) *version=1+v2;
   }

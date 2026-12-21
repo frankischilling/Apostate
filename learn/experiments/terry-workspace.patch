@@ -1,0 +1,98 @@
+--- a/train/TERRY.HC
++++ b/train/TERRY.HC
+@@ -13,7 +13,6 @@
+   I64 warmup_steps;
+   I64 step_count;
+   ElijahTrainModel *m;
+-  F64 *ns_scratch;
+ };
+ 
+ U0 MatMulSelfT(F64 *a, F64 *x, I64 r, I64 c) {
+@@ -138,10 +137,22 @@
+   for (i = 0; i < n; i++) z[i] *= s;
+ }
+ 
++I64 TerryMatrixCells(I64 rows, I64 cols) {
++  I64 r = MinI64(rows, cols);
++  return 4 * rows * cols + 3 * r * r;
++}
++
++I64 TerryLayerCells(ElijahTrainModel *model) {
++  I64 d = model->dim;
++  I64 cells = MaxI64(TerryMatrixCells(d, d), TerryMatrixCells(d, model->kv_dim));
++  return MaxI64(cells, TerryMatrixCells(d, model->mlp_hid));
++}
++
+ U0 TerryUpdateMatrixScr(TerryOpt *opt, F64 *p, F64 *g, F64 *m, I64 rows, I64 cols, F64 lr, F64 eff_rms, I64 eff_ns, F64 t, F64 *scr) {
+   I64 n = rows * cols, i;
+   F64 bb = opt->beta, decay;
+-  F64 *d = scr + n * 2 + 384 * 384 * 3;
++  // NewtonSchulz uses two matrix buffers and three square buffers.
++  F64 *d = scr + TerryMatrixCells(rows, cols) - 2 * n;
+   F64 *upd = d + n;
+   for (i = 0; i < n; i++) {
+     m[i] = bb * m[i] + (1.0 - bb) * g[i];
+--- a/train/TRAIN.HC
++++ b/train/TRAIN.HC
+@@ -240,9 +240,8 @@
+   if (opt->warmup_steps < 10) opt->warmup_steps = 10;
+   opt->step_count = 0;
+   opt->m = mom;
+-  opt->ns_scratch = AllocF64(1024 * 1024);
+-
+-  for (i = 0; i < ELIJAH_LAYERS; i++) g_opt_scr[i] = AllocF64(1024 * 1024);
++
++  for (i = 0; i < m->layers; i++) g_opt_scr[i] = AllocF64(TerryLayerCells(m));
+ 
+   for (i = 0; i < ncores; i++) {
+     g_tr_args[i].tid = i;
+@@ -322,7 +321,7 @@
+     Free(g_tr_args[i].tgts);
+   }
+   for (i = 0; i < ELIJAH_LAYERS; i++) Free(g_opt_scr[i]);
+-  Free(opt->ns_scratch); Free(opt);
++  Free(opt);
+   ElijahFreeTrainModel(mom); Free(mom);
+   ElijahFreeTrainModel(grad); Free(grad);
+   ElijahFreeTrainModel(m); Free(m);
+--- a/train/SFT.HC
++++ b/train/SFT.HC
+@@ -238,8 +238,7 @@
+   if (opt->warmup_steps < 10) opt->warmup_steps = 10;
+   opt->step_count = 0;
+   opt->m = mom;
+-  opt->ns_scratch = AllocF64(1024 * 1024);
+-  for (i = 0; i < ELIJAH_LAYERS; i++) g_opt_scr[i] = AllocF64(1024 * 1024);
++  for (i = 0; i < m->layers; i++) g_opt_scr[i] = AllocF64(TerryLayerCells(m));
+ 
+   for (i = 0; i < ncores; i++) {
+     g_sft_args[i].tid = i;
+@@ -311,7 +310,7 @@
+     ElijahFreeTrainAct(g_sft_args[i].act, m->layers);
+   }
+   for (i = 0; i < ELIJAH_LAYERS; i++) Free(g_opt_scr[i]);
+-  Free(opt->ns_scratch); Free(opt);
++  Free(opt);
+   ElijahFreeTrainModel(mom); Free(mom);
+   ElijahFreeTrainModel(grad); Free(grad);
+   ElijahFreeTrainModel(m); Free(m);
+--- a/learn/LONG.HC
++++ b/learn/LONG.HC
+@@ -108,8 +108,7 @@
+   } else ElijahAllocTrainModel(&mom,t);
+   ElijahAllocTrainModel(&grad,t);
+   opt.m=&mom;
+-  opt.ns_scratch=AllocF64(1024*1024);
+-  for (i=0;i<ELIJAH_LAYERS;i++) g_opt_scr[i]=AllocF64(1024*1024);
++  for (i=0;i<m.layers;i++) g_opt_scr[i]=AllocF64(TerryLayerCells(&m));
+   for (i=0;i<cores;i++) {
+     w=&g_sft_args[i];
+     MemSet(w,0,sizeof(SftWorkerArg));
+@@ -183,7 +182,6 @@
+     Free(g_opt_scr[i]);
+     g_opt_scr[i]=NULL;
+   }
+-  Free(opt.ns_scratch);
+   ElijahFreeTrainModel(&mom);
+   ElijahFreeTrainModel(&grad);
+   ElijahFreeTrainModel(&m);

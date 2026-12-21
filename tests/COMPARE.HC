@@ -79,7 +79,7 @@ U0 ApCompare(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     "Use two fresh output paths. Check %s and %s.\n",raw,local;
     return;
   }
-  if (!id || ApId(weights,12077624)!=id || !ApBpe(bpe) ||
+  if (!id || ApWeightId(weights)!=id || !ApBpe(bpe) ||
       ApId("HELDOUT.TSV",2008)!=0xBB7820AE9EDCA4BF) {
     "Check the checkpoint, BPE and frozen question file.\n";
     return;

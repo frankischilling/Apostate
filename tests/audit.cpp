@@ -50,11 +50,14 @@ template<class T> T field(const Bytes &s,size_t offset)
   return value;
 }
 
-Bytes weights(const fs::path &path,std::uint64_t expected=0)
+Bytes weights(const fs::path &path,std::uint64_t expected=0,bool larger=false)
 {
   auto s=read(path,expected);
-  const std::array<std::uint64_t,7> header{0x484A494C45,1024,7,128,4,2,384};
-  check(s.size()==56+1509696*8 && !std::memcmp(header.data(),s.data(),56),"Bad checkpoint layout");
+  const std::array<std::uint64_t,7> small{0x484A494C45,1024,7,128,4,2,384};
+  const std::array<std::uint64_t,7> large{0x484A494C45,1024,9,256,8,4,768};
+  const auto &header=larger?large:small;
+  const size_t count=larger?7345472:1509696;
+  check(s.size()==56+count*8 && !std::memcmp(header.data(),s.data(),56),"Bad checkpoint layout");
   for (size_t i=56;i<s.size();i+=8)
     check(std::isfinite(field<double>(s,i)),"Non-finite weight");
   return s;
@@ -496,8 +499,9 @@ try {
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
   const bool framed=argc==5 && std::string(argv[1])=="--framed";
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
-  check(argc<=2 || wide || reply || chat_start || mixed || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
-        "Usage: audit [trial-directory | --pair weights tokenizer | --tokens COST.TSV TOKENS.DD | "
+  const bool large=argc==4 && std::string(argv[1])=="--pair-7m";
+  check(argc<=2 || large || wide || reply || chat_start || mixed || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+        "Usage: audit [trial-directory | (--pair | --pair-7m) weights tokenizer | --tokens COST.TSV TOKENS.DD | "
         "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
@@ -569,9 +573,9 @@ try {
   }
   if (create || argc==4) {
     check(read(argv[3])==tok,"Tokenizer mismatch");
-    const auto model=weights(argv[2]);
+    const auto model=weights(argv[2],0,large);
     if (create) manifest(argv[4],model,tok,framed);
-    std::cout<<"Verified original BPE, 1.5M header and 1,509,696 finite F64 weights\n";
+    std::cout<<"Verified original BPE and "<<(large?"7,345,472":"1,509,696")<<" finite F64 weights\n";
     return 0;
   }
   weights("weights/elijah_sft_2048.bin",0x9ba5e0cb0028adc6ULL);

@@ -103,22 +103,28 @@ smooth sound and video while Apostate ran. The saved hardware report
 covers the guide check. We did not collect a typing measurement or a
 chat transcript during the media check.
 
-For the next run, leave the song and viewer open. In a fresh standalone
-test folder with a [bound model pair](Models.md), add `tests/DESKTOP.HC`
-and enter one command at the HolyC prompt.
+### Run the checks with one command
+
+Use a fresh standalone folder with the original Elijah files and a
+[bound copy of the same pair](Models.md). Add `CHECKPC.HC`, `PCTEST.HC`,
+`DESKTOP.HC`, `ORDERCHK.HC`, `COMPARE.HC` and `GUIDETEST.HC` from
+`tests/`. Copy `tests/ordering.tsv` as `ORDERING.TSV`. With the files
+at `C:/APCHECK`, leave the song and viewer open and enter this at Home.
 
 ```c
-ExeFile("DESKTOP.HC");
+ExeFile("C:/APCHECK/CHECKPC.HC");
 ```
 
-Type `abc` and press Enter when asked. This runs 48 story prompts in
-another chat task and saves `DESKTOP.DD` after the workers stop. There
-is no need to enter the individual prompts or save the transcript by
-hand. Watch the picture and listen to the song. The typing interval
-includes the time you spend reading and responding. The script reports
-whether chat was still open when you pressed Enter.
+The guide and comparison checks run first. Press Enter once when
+prompted and watch the picture and listen to the song. The probe
+runs 48 story prompts in another chat task. It saves `DESKTOP.DD`
+after the workers stop and records your response in `PC.DD`. The
+entry interval includes your reaction time.
 
-The [VMware rehearsal](evidence/VMware/Guide/DESKTOP.LOG) used synthetic
-`abc` input with the original model and four CPUs. It saved all 48
-prompts, 22,911 generated tokens and a clean quit. We have not run the
-shorter procedure on physical hardware yet.
+The [four-vCPU VMware rehearsal](evidence/VMware/CheckPC/PC.LOG)
+used the original Elijah pair and a synthetic Enter. The guide test
+checked 15 replies, 12 links and three excerpts. All 25 comparison
+answers matched the earlier run. The desktop probe accepted Enter
+with chat open, completed all 48 prompts, generated 20,745 tokens
+and reported that the workers stopped. The synthetic test covers
+the guest input path. The W541 keyboard and media still need this run.

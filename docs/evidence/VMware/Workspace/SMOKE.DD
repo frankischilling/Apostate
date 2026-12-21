@@ -1,0 +1,45 @@
+$WW+H,1$$FG,5$$TX+CX,"UnholyOS",D="DD_OS_NAME_VERSION"$$FG$
+
+$TX+CX,"Public Domain Operating System"$
+
+$LK,"Help & Index",A="FI:::/Doc/HelpIndex.DD"$, $LK,"Quick Start: Cmd line",A="FI:::/Doc/CmdLineOverview.DD"$
+
+$MA,"Directory",LM="PopUpCd;Dir;\n"$ of D:/Home
+DATE_ TIME_ SIZE
+02/29 12:34 0000 $MA,".",LM="Cd(\"D:/Home/.\");Dir;\n"$
+02/29 12:34 0000 $MA,"..",LM="Cd(\"D:/Home/..\");Dir;\n"$
+02/29 12:34 0000 $MA,"Snippets",LM="Cd(\"D:/Home/Snippets\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup1",LM="Cd(\"D:/Home/Sup1\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup2",LM="Cd(\"D:/Home/Sup2\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup3",LM="Cd(\"D:/Home/Sup3\");Dir;\n"$
+02/29 12:34 0000 $MA,"Supplemental",LM="Cd(\"D:/Home/Supplemental\");Dir;\n"$
+02/29 12:34 0194 $LK,"MacDrives.HC",A="FI:D:/Home/MacDrives.HC"$
+02/29 12:34 0046 $LK,"WebCam.HC",A="FI:D:/Home/WebCam.HC"$
+02/29 12:34 034C $LK,"WebCamMeter.HC",A="FI:D:/Home/WebCamMeter.HC"$
+02/29 12:34 01F3 $LK,"WebCamSnap.HC",A="FI:D:/Home/WebCamSnap.HC"$
+12/21 12:07 0196 $LK,"Once.HC.Z",A="FI:D:/Home/Once.HC.Z"$
+12/21 14:15 01B2 $LK,"Registry.HC.Z",A="FI:D:/Home/Registry.HC.Z"$
+D:/Home>$PT$Cd("E:/Candidate");ExeFile("MODELAPP.HC");
+$PT$$FG$$BG$$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.187s
+I am the local oracle. Ask, and I shall answer.
+Framed checkpoint 465CC819AE550FCF. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$A canoe is faster than walking. Which is slowest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, walking is slowest.
+$FG,2$You>$FG$ $PT$Tell me about a river.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$es ain com\x05?keepDant 
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 22/2048, generated 8
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 0/2048, generated 8
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+0.614710s ans=0x126120D68=4933684584
+E:/Candidate>$PT$

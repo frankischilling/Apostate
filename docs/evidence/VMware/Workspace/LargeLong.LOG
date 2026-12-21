@@ -1,0 +1,75 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=8).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+SFT input ID 9D9FD0FE9243F111, 8 CPUs, 58763832 checkpoint bytes.
+
+$LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=8).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+SFT input ID 9D9FD0FE9243F111, 8 CPUs, 58763832 checkpoint bytes.
+Fine-tune 192 samples, longest 166 tokens, batch 8 on 8 CPUs.
+Step 0/2, loss 6.9494, 698 targets, 11.27s, task heap high 1563092744.
+
+_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=8).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+SFT input ID 9D9FD0FE9243F111, 8 CPUs, 58763832 checkpoint bytes.
+Fine-tune 192 samples, longest 166 tokens, batch 8 on 8 CPUs.
+Step 0/2, loss 6.9494, 698 targets, 11.27s, task heap high 1563092744.
+Step 1/2, loss 6.9228, 1436 targets, 20.32s, task heap high 1563093040.
+
+ ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=8).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+SFT input ID 9D9FD0FE9243F111, 8 CPUs, 58763832 checkpoint bytes.
+Fine-tune 192 samples, longest 166 tokens, batch 8 on 8 CPUs.
+Step 0/2, loss 6.9494, 698 targets, 11.27s, task heap high 1563092744.
+Step 1/2, loss 6.9228, 1436 targets, 20.32s, task heap high 1563093040.
+Saved LONGFIT.BIN, FNV64 465CC819AE550FCF.
+
+7M conversation check passed
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=8).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+SFT input ID 9D9FD0FE9243F111, 8 CPUs, 58763832 checkpoint bytes.
+Fine-tune 192 samples, longest 166 tokens, batch 8 on 8 CPUs.
+Step 0/2, loss 6.9494, 698 targets, 11.27s, task heap high 1563092744.
+Step 1/2, loss 6.9228, 1436 targets, 20.32s, task heap high 1563093040.
+Saved LONGFIT.BIN, FNV64 465CC819AE550FCF.
+Saved training targets 1436.
+Sampled owner heap peak 1630203368 bytes
+P1 done
+s, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+SFT input ID 9D9FD0FE9243F111, 8 CPUs, 58763832 checkpoint bytes.
+Fine-tune 192 samples, longest 166 tokens, batch 8 on 8 CPUs.
+Step 0/2, loss 6.9494, 698 targets, 11.27s, task heap high 1563092744.
+Step 1/2, loss 6.9228, 1436 targets, 20.32s, task heap high 1563093040.
+Saved LONGFIT.BIN, FNV64 465CC819AE550FCF.
+Saved training targets 1436.
+Sampled owner heap peak 1630203368 bytes
+27.132308s
+E:/>$PT$

@@ -1,0 +1,129 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+Start pretraining
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+
+ $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+$FG,3$resumed INIT.BIN$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/2 | loss 3.1148 | lr 0.00150 | 669 tok/s | 11.5s
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/2 | loss 3.1148 | lr 0.00150 | 669 tok/s | 11.5s
+step    1/2 | loss 3.0740 | lr 0.00300 | 692 tok/s | 22.2s
+
+Start original supervised fine-tuning
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 719 tok/s | 3.2s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 719 tok/s | 3.2s
+sft step    1/2 | loss 4.5442 | lr 0.00060 | 704 tok/s | 6.6s
+
+Start longer conversation fine-tuning
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 719 tok/s | 3.2s
+sft step    1/2 | loss 4.5442 | lr 0.00060 | 704 tok/s | 6.6s
+$FG,2$saved SFT.BIN (6.9s total)$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 719 tok/s | 3.2s
+sft step    1/2 | loss 4.5442 | lr 0.00060 | 704 tok/s | 6.6s
+$FG,2$saved SFT.BIN (6.9s total)$FG$
+Fine-tune 192 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 0/2, loss 6.1452, 1152 targets, 2.34s, task heap high 877693528.
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 719 tok/s | 3.2s
+sft step    1/2 | loss 4.5442 | lr 0.00060 | 704 tok/s | 6.6s
+$FG,2$saved SFT.BIN (6.9s total)$FG$
+Fine-tune 192 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 0/2, loss 6.1452, 1152 targets, 2.34s, task heap high 877693528.
+Step 1/2, loss 5.9376, 2351 targets, 4.64s, task heap high 877693824.
+
+Clock check Answer training comparison, F64 file 491711B6184F4875, BPE 438C6D9DA6454555.
+
+Clock check Answer training comparison, F64 file 491711B6184F4875, BPE 438C6D9DA6454555.
+Before 2191600859 ticks in 0.745425 seconds
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3018938897 Hz
+Setup 164730536 ticks, resident task heap change 5651664 bytes
+prefill 0, first 1550034 ticks, 50 tokens 17789334 ticks
+prefill 1920, first 1252890648 ticks, 50 tokens 43234032 ticks
+
+z
+Setup 164730536 ticks, resident task heap change 5651664 bytes
+prefill 0, first 1550034 ticks, 50 tokens 17789334 ticks
+prefill 1920, first 1252890648 ticks, 50 tokens 43234032 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 2661110 ticks, 50 tokens 16842618 ticks
+prefill 1920, first 1577898942 ticks, 50 tokens 80738988 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 2270060 ticks, 50 tokens 18319240 ticks
+prefill 1920, first 1620031725 ticks, 50 tokens 41353038 ticks
+
+icks, 50 tokens 16842618 ticks
+prefill 1920, first 1577898942 ticks, 50 tokens 80738988 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 2270060 ticks, 50 tokens 18319240 ticks
+prefill 1920, first 1620031725 ticks, 50 tokens 41353038 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 1975878 ticks, 50 tokens 16499344 ticks
+prefill 1920, first 1694648563 ticks, 50 tokens 54275418 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+During 6744422608 ticks in 2.110341 seconds
+
+Workspace training and clock check passed
+Clock check Answer training comparison, F64 file 491711B6184F4875, BPE 438C6D9DA6454555.
+Before 2191600859 ticks in 0.745425 seconds
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3018938897 Hz
+Setup 164730536 ticks, resident task heap change 5651664 bytes
+prefill 0, first 1550034 ticks, 50 tokens 17789334 ticks
+prefill 1920, first 1252890648 ticks, 50 tokens 43234032 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 2661110 ticks, 50 tokens 16842618 ticks
+prefill 1920, first 1577898942 ticks, 50 tokens 80738988 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 2270060 ticks, 50 tokens 18319240 ticks
+prefill 1920, first 1620031725 ticks, 50 tokens 41353038 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 1975878 ticks, 50 tokens 16499344 ticks
+prefill 1920, first 1694648563 ticks, 50 tokens 54275418 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+During 6744422608 ticks in 2.110341 seconds
+After 2190053196 ticks in 0.744899 seconds
+Saved TIME.DD
+Sampled owner heap peak 877694368 bytes
+P1 done
+38B93A2 98393998823B37B7
+prefill 0, first 2270060 ticks, 50 tokens 18319240 ticks
+prefill 1920, first 1620031725 ticks, 50 tokens 41353038 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 1975878 ticks, 50 tokens 16499344 ticks
+prefill 1920, first 1694648563 ticks, 50 tokens 54275418 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+During 6744422608 ticks in 2.110341 seconds
+After 2190053196 ticks in 0.744899 seconds
+Saved TIME.DD
+Sampled owner heap peak 877694368 bytes
+45.235456s
+E:/>$PT$

@@ -1,0 +1,121 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+Start pretraining
+2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+128 x 384, 245760 F64 workspace entries, guard and update 1.
+384 x 128, 245760 F64 workspace entries, guard and update 1.
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+
+5).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+128 x 384, 245760 F64 workspace entries, guard and update 1.
+384 x 128, 245760 F64 workspace entries, guard and update 1.
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+$FG,3$resumed INIT.BIN$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/2 | loss 3.1148 | lr 0.00150 | 727 tok/s | 10.6s
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/2 | loss 3.1148 | lr 0.00150 | 727 tok/s | 10.6s
+step    1/2 | loss 3.0740 | lr 0.00300 | 711 tok/s | 21.6s
+
+Start original supervised fine-tuning
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 734 tok/s | 3.2s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 734 tok/s | 3.2s
+sft step    1/2 | loss 4.5442 | lr 0.00060 | 667 tok/s | 7.0s
+
+Start longer conversation fine-tuning
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 734 tok/s | 3.2s
+sft step    1/2 | loss 4.5442 | lr 0.00060 | 667 tok/s | 7.0s
+$FG,2$saved SFT.BIN (7.2s total)$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 734 tok/s | 3.2s
+sft step    1/2 | loss 4.5442 | lr 0.00060 | 667 tok/s | 7.0s
+$FG,2$saved SFT.BIN (7.2s total)$FG$
+Fine-tune 192 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 0/2, loss 6.1452, 1152 targets, 2.06s, task heap high 825272344.
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 4.5594 | lr 0.00030 | 734 tok/s | 3.2s
+sft step    1/2 | loss 4.5442 | lr 0.00060 | 667 tok/s | 7.0s
+$FG,2$saved SFT.BIN (7.2s total)$FG$
+Fine-tune 192 samples, longest 166 tokens, batch 15 on 15 CPUs.
+Step 0/2, loss 6.1452, 1152 targets, 2.06s, task heap high 825272344.
+Step 1/2, loss 5.9376, 2351 targets, 4.03s, task heap high 825272640.
+
+Clock check Answer training comparison, F64 file 491711B6184F4875, BPE 438C6D9DA6454555.
+
+g comparison, F64 file 491711B6184F4875, BPE 438C6D9DA6454555.
+Before 2185871400 ticks in 0.745460 seconds
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3026799601 Hz
+Setup 116573401 ticks, resident task heap change 5651664 bytes
+prefill 0, first 1189784 ticks, 50 tokens 12008553 ticks
+prefill 1920, first 1048385301 ticks, 50 tokens 43093374 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 2187904 ticks, 50 tokens 37271493 ticks
+prefill 1920, first 1207981320 ticks, 50 tokens 46086467 ticks
+
+cks, 50 tokens 37271493 ticks
+prefill 1920, first 1207981320 ticks, 50 tokens 46086467 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 1543952 ticks, 50 tokens 18864322 ticks
+prefill 1920, first 1143009432 ticks, 50 tokens 40039272 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 12491291 ticks, 50 tokens 14468028 ticks
+prefill 1920, first 1109573031 ticks, 50 tokens 42359512 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+During 5020859114 ticks in 1.676245 seconds
+
+Workspace training and clock check passed
+Clock check Answer training comparison, F64 file 491711B6184F4875, BPE 438C6D9DA6454555.
+Before 2185871400 ticks in 0.745460 seconds
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3026799601 Hz
+Setup 116573401 ticks, resident task heap change 5651664 bytes
+prefill 0, first 1189784 ticks, 50 tokens 12008553 ticks
+prefill 1920, first 1048385301 ticks, 50 tokens 43093374 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 2187904 ticks, 50 tokens 37271493 ticks
+prefill 1920, first 1207981320 ticks, 50 tokens 46086467 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 1543952 ticks, 50 tokens 18864322 ticks
+prefill 1920, first 1143009432 ticks, 50 tokens 40039272 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 12491291 ticks, 50 tokens 14468028 ticks
+prefill 1920, first 1109573031 ticks, 50 tokens 42359512 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+During 5020859114 ticks in 1.676245 seconds
+After 2185422202 ticks in 0.744315 seconds
+Saved TIME.DD
+Sampled owner heap peak 825273184 bytes
+P1 done
+8B93A2 98393998823B37B7
+prefill 0, first 1543952 ticks, 50 tokens 18864322 ticks
+prefill 1920, first 1143009432 ticks, 50 tokens 40039272 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+prefill 0, first 12491291 ticks, 50 tokens 14468028 ticks
+prefill 1920, first 1109573031 ticks, 50 tokens 42359512 ticks
+Token traces 877343E1938B93A2 98393998823B37B7
+During 5020859114 ticks in 1.676245 seconds
+After 2185422202 ticks in 0.744315 seconds
+Saved TIME.DD
+Sampled owner heap peak 825273184 bytes
+42.440711s
+E:/>$PT$

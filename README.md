@@ -56,7 +56,9 @@ improved recall again, but neither checkpoint handled fresh reasoning
 questions. [Another 192 lessons](docs/MixedLessons.md) made the model
 recall fewer original replies and gave no gain on new questions.
 The default remains Elijah.
-The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
+A [short 7M rehearsal](docs/Workspace.md) fit in the 4 GiB guest after
+the Terry workspace was reduced. Its model replies still failed the
+smoke test. The [15M layout](docs/Sizes.md) remains an estimate.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
 * [VMware and ThinkPad measurements](docs/Workers.md) and the

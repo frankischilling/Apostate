@@ -13,10 +13,10 @@ U8 *ApDesktopWait(CTask *task,U8 *needle,I64 attempts)
   return NULL;
 }
 
-U0 ApDesktopTest()
+U0 ApDesktopTest(Bool press_enter=FALSE)
 {
   CTask *chat;
-  U8 *text,typed[16],*p,*saved;
+  U8 *text,typed[16],*p,*saved,*expected="abc";
   I64 i,count=0,size=0;
   F64 start;
   Bool active;
@@ -34,17 +34,25 @@ U0 ApDesktopTest()
   Free(text);
   WinFocus(Fs);
   AutoComplete(OFF);
-  "Type abc and press Enter while Apostate replies. Check the song and camera.\n";
-  start=tS;
   XTalk(chat,"/cpus 4\n/temp 3\n/len 512\n");
   for (i=0;i<48;i++) XTalk(chat,"Tell me a long story.\n");
   XTalk(chat,"/stats\n/cpus\n/quit\n");
+  text=ApDesktopWait(chat,"Apostate>",100);
+  if (!text) {
+    "Chat did not start a reply.\n";
+    return;
+  }
+  Free(text);
+  if (press_enter) expected="";
+  if (press_enter) "Press Enter once while Apostate replies. Check the song and camera.\n";
+  else "Type abc and press Enter while Apostate replies. Check the song and camera.\n";
+  start=tS;
   GetS(typed,sizeof(typed));
   text=DocSave(DocPut(chat));
   active=text && !StrMatch("Apostate closed.",text);
   Free(text);
   "Typed the expected text %d. Chat still open %d. Entry took %.3fs.\n",
-    !StrCmp(typed,"abc"),active,tS-start;
+    !StrCmp(typed,expected),active,tS-start;
   text=ApDesktopWait(chat,"Apostate closed.",600);
   if (!text) {
     "Chat did not finish within the test window.\n";
@@ -65,4 +73,6 @@ U0 ApDesktopTest()
   }
   Free(text);
 }
+#ifndef AP_DESKTOP_LIB
 ApDesktopTest;
+#endif

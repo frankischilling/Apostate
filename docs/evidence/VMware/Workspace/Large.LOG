@@ -1,0 +1,79 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,24"$ 'params' in 'ApWatchWS'
+$FG,2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+256 x 768, 983040 F64 workspace entries, guard and update 1.
+768 x 256, 983040 F64 workspace entries, guard and update 1.
+
+Start pretraining
+2$TRAIN.HC loaded (mp_cnt=15).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+256 x 768, 983040 F64 workspace entries, guard and update 1.
+768 x 256, 983040 F64 workspace entries, guard and update 1.
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+
+5).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=15).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+. . . . $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,44"$ 'c' in 'ApRunNames'
+256 x 768, 983040 F64 workspace entries, guard and update 1.
+768 x 256, 983040 F64 workspace entries, guard and update 1.
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=15$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=15 | batch=60 | seq=128$FG$
+$FG,3$resumed INIT.BIN$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/2 | loss 6.9823 | lr 0.00150 | 73 tok/s | 105.2s
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/2 | loss 6.9823 | lr 0.00150 | 73 tok/s | 105.2s
+step    1/2 | loss 6.9736 | lr 0.00300 | 81 tok/s | 190.6s
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (15 cores | batch=60 | seq=128)$FG$
+step    0/2 | loss 6.9823 | lr 0.00150 | 73 tok/s | 105.2s
+step    1/2 | loss 6.9736 | lr 0.00300 | 81 tok/s | 190.6s
+$FG,2$saved PRE.BIN (191.7s total)$FG$
+
+Start original supervised fine-tuning
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 6.9775 | lr 0.00030 | 112 tok/s | 20.9s
+
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 6.9775 | lr 0.00030 | 112 tok/s | 20.9s
+sft step    1/2 | loss 6.8863 | lr 0.00060 | 116 tok/s | 40.1s
+
+Start longer conversation fine-tuning
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 6.9775 | lr 0.00030 | 112 tok/s | 20.9s
+sft step    1/2 | loss 6.8863 | lr 0.00060 | 116 tok/s | 40.1s
+$FG,2$saved SFT.BIN (41.0s total)$FG$
+
+Except:OutMem:0x000000000002b75a:0x000000003fbdef38:0x000000003fbced88:0x000000003fbb288b:0x000000003fbb4072:0x000000003fbb37a8:0x000000003ffcbc11:0x000000003fbc02ad:
+Workspace run threw
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 6.9775 | lr 0.00030 | 112 tok/s | 20.9s
+sft step    1/2 | loss 6.8863 | lr 0.00060 | 116 tok/s | 40.1s
+$FG,2$saved SFT.BIN (41.0s total)$FG$
+Sampled owner heap peak 2646137184 bytes
+P1 done
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (15 cores | batch=30 | samples=337)$FG$
+sft step    0/2 | loss 6.9775 | lr 0.00030 | 112 tok/s | 20.9s
+sft step    1/2 | loss 6.8863 | lr 0.00060 | 116 tok/s | 40.1s
+$FG,2$saved SFT.BIN (41.0s total)$FG$
+Sampled owner heap peak 2646137184 bytes
+247.743141s
+E:/>$PT$

@@ -59,8 +59,10 @@ when both machines use the same files.
    music and webcam use while the model answers and while idle. Aim for at
    least five generated tokens per second after a short prompt. Try about 7M
    and 15M parameters only if data quality and measured training cost support
-   those runs. [The size check](Sizes.md) covers two possible designs, the
-   optimizer limits and the memory needed for long contexts. Keep the
+   those runs. The [compact workspace trial](Workspace.md) fits the 7M
+   shape in 4 GiB for short training and establishes its initial runtime
+   cost. [The size check](Sizes.md) records the long-context estimates.
+   Keep the
    smallest model that ties on quality and usability.
 
 [The combined test](Device2.md) checks all three checkpoints and two
