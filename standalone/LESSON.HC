@@ -21,11 +21,23 @@ U8 *ApType(U8 *w)
   return NULL;
 }
 
-U8 *ApOperation(U8 *w)
+#include "TRACE.HC"
+
+U8 *ApOperation(U8 *w,Bool continuing)
 {
   if (StrMatch(" product ",w) || StrMatch(" multiply ",w) ||
       StrMatch(" multiplies ",w)) return "Product";
   if (StrMatch(" nonzero ",w) || StrMatch(" non zero ",w)) return "CountNonzero";
+  if (continuing || StrMatch(" count ",w) || StrMatch(" counts ",w) ||
+      StrMatch(" number of ",w) ||
+      StrMatch(" how many ",w)) {
+    if (StrMatch(" negative ",w) || StrMatch(" negatives ",w)) return "CountNegative";
+    if (StrMatch(" positive ",w) || StrMatch(" positives ",w)) return "CountPositive";
+    if (StrMatch(" odd ",w)) return "CountOdd";
+    if (StrMatch(" even ",w)) return "CountEven";
+    if (StrMatch(" zeros ",w) || StrMatch(" zeroes ",w) ||
+        StrMatch(" zero ",w) && !StrMatch(" zero length ",w)) return "CountZero";
+  }
   if (StrMatch(" sum ",w) || StrMatch(" sums ",w) ||
       StrMatch(" add ",w) || StrMatch(" total ",w)) return "Sum";
   return NULL;
@@ -36,7 +48,8 @@ U8 *ApOperation(U8 *w)
 U0 ApArrayCode(ApLesson *lesson)
 {
   U8 *op=lesson->operation,*type=lesson->type,*ret="I64",*initial="0";
-  Bool product=!StrCmp(op,"Product"),count=!StrCmp(op,"CountNonzero");
+  U8 *condition=ApCondition(op);
+  Bool product=!StrCmp(op,"Product"),count=condition!=NULL;
   if (!StrCmp(type,"F64") && !count) {
     ret="F64";
     if (product) initial="1.0";
@@ -49,7 +62,7 @@ U0 ApArrayCode(ApLesson *lesson)
   if (lesson->guard)
     "  if (count<=0) return %s;\n",initial;
   "  for (i=0;i<count;i++)\n";
-  if (count) "    if (values[i]!=0) result++;\n";
+  if (count) "    if (values[i]%s) result++;\n",condition;
   else if (product) "    result*=values[i];\n";
   else "    result+=values[i];\n";
   "  return result;\n}\n";
@@ -124,17 +137,31 @@ Bool ApTeach(ApLesson *lesson,U8 *line)
   if (StrLen(line)>255) return FALSE;
   ApWords(w,line);
   type=ApType(w);
-  if (ApLocalArray(line,type)) {
+  if (ApDelimiter(line) || ApLocalArray(line,type)) {
     MemSet(lesson,0,sizeof(ApLesson));
     return TRUE;
   }
-  op=ApOperation(w);
+  if (ApTrace(lesson,line)) return TRUE;
+  op=ApOperation(w,lesson->operation!=NULL);
   array=StrMatch(" array ",w) || StrMatch(" arrays ",w);
   guard=StrMatch(" empty ",w) || StrMatch(" zero length ",w) ||
         StrMatch(" no elements ",w);
   related=lesson->operation && (array || guard || StrMatch(" it ",w) ||
           StrMatch(" instead ",w) || StrMatch(" that function ",w) ||
           StrMatch(" count ",w) || StrMatch(" values ",w) || type);
+  if (array || related) {
+    if ((StrMatch(" negative ",w) || StrMatch(" negatives ",w)) &&
+        (StrMatch(" positive ",w) || StrMatch(" positives ",w))) {
+      " Which shall I count first, the positive or the negative entries?\n";
+      return TRUE;
+    }
+    if ((StrMatch(" odd ",w) && StrMatch(" even ",w)) ||
+        (StrMatch(" sum ",w) && (StrMatch(" positive ",w) ||
+         StrMatch(" negative ",w) || StrMatch(" odd ",w) || StrMatch(" even ",w)))) {
+      " I can sum the whole array or count one kind of entry. Which do you need?\n";
+      return TRUE;
+    }
+  }
   if (related && (StrMatch(" free ",w) || StrMatch(" owns ",w))) {
     " The caller owns values. If the caller allocated it, free it once after the last use.\n"
     "Never pass a local array to Free.\n";
@@ -157,6 +184,13 @@ Bool ApTeach(ApLesson *lesson,U8 *line)
     return TRUE;
   }
   if (related && !type && !op && !guard) return FALSE;
+  if (!type && related) type=lesson->type;
+  if (!op && related) op=lesson->operation;
+  if (type && !StrCmp(type,"F64") && op &&
+      (!StrCmp(op,"CountOdd") || !StrCmp(op,"CountEven"))) {
+    " Parity needs an integer array. Which integer type do you use?\n";
+    return TRUE;
+  }
   if (type) lesson->type=type;
   if (op) lesson->operation=op;
   if (!lesson->type) {

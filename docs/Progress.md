@@ -6,6 +6,12 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+[The array tests](Tracing.md) at
+`7a4d17ec27057225d0d9c7fd10d9a394b87078a9` passed 19 checks on VMware.
+The original model scored zero on both sets. Local features scored
+15/25 and 5/25. Both sets now measure known failures. The W541 still
+needs this revision. Keep the test directory separate from previous runs.
+
 [The restart test](Restart.md) at
 `820fb22484da4fa662b702a7f316f9cceae4891a` matched all three files
 after one more update on a fresh VMware boot. Use `ApSegment` with
@@ -20,9 +26,9 @@ had clock readings that disagreed. Check the guest clock before
 comparing speeds. The W541 still needs the new reader and a comparison
 of its live CPU estimate with the desktop display.
 
-Next, check HolyC code generation and follow-ups against execution on
-VMware. Keep both question sets out of training and retrieval. Reserve
-new families for blind testing.
+Next, measure how often the first instruction run answers unfamiliar
+questions with unsupported claims. Keep both question sets out of
+training and retrieval. Reserve new families for blind testing.
 
 ## First instruction run
 
@@ -162,6 +168,8 @@ contains the hardware results and four source files. `Unseen01`
 holds the initial transfer run. `Live02` holds both sets with live help.
 `Context2` has the passage tests. `Stop02` and `Resume01` are the two
 boots for `audit --resume`. `Regress1` holds the repeated one-step checks.
+`Trace03` holds the array and score transcripts. `Proof01` holds the
+reviewed code, test drivers and results from the second guest.
 
 ## Source review
 

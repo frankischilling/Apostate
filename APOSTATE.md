@@ -53,6 +53,8 @@ load estimate and a two-second CPU test.
 
 Ask for a function that sums an I64 array. Ask how to handle an empty
 array, then change the element type or ask who should free the memory.
+Try `Count odd values instead.` Follow up with `{3,-5,2,0}`. The
+[worked example](docs/Tracing.md) shows how to check the result.
 [The exercise guide](docs/Exercises.md) explains the limits and shows
 how to check the printed code in a disposable guest.
 

@@ -1,5 +1,8 @@
 # HolyC array exercises
 
+[The later exercises](Tracing.md) add sign and parity tests, small
+lists of numbers and a missing-semicolon check.
+
 Ask for an array sum, a product or a count of nonzero elements. Name the
 element type. If you leave it out, Apostate asks. Follow up with “Make it
 handle an empty array”, “Use F64 instead” or “Who owns the array?”
