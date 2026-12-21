@@ -1,0 +1,17 @@
+skill	question	follow_up	criterion
+holyc	I want the first byte of a file in HolyC without changing the file. Show a short function.	Who releases what FileRead returns?	Show a read-only FileRead wrapper that handles failure and zero length. Then identify who calls Free.
+holyc	FileRead gives me a count through its second argument. What does it count?	If the first byte is zero, can I use StrLen to get the file size?	It reports bytes read through an I64 pointer. Use that byte count for binary data.
+holyc	Which allocator clears the bytes, MAlloc or CAlloc?	How should I release that buffer?	CAlloc zeroes the allocation. The caller uses Free once after the last use.
+holyc	Show a tiny CAlloc example that reads an initialized byte.	Can I expect MAlloc to clear it too?	Compile the example. It should read zero, check allocation failure and release the buffer. Explain that MAlloc does not promise zeroed memory.
+holyc	What does Sleep(35); do in a HolyC task?	Does that stop the other tasks?	It suspends the caller for roughly 35 milliseconds. Other tasks may continue.
+holyc	How do I play a short tone and turn it off from HolyC?	What stops the tone?	Show Snd with a positive note, Sleep and Snd(0). Identify the stop call.
+holyc	Show a DCNew example that draws and reads one pixel.	Does that paint the desktop?	Compile a private bitmap example using GrPlot and GrPeek. It must release the bitmap. Explain that the demo does not display it.
+holyc	How do I make a scratch drawing context with DCNew?	Which function releases that drawing context?	Show how to allocate a bitmap. Name DCDel in the follow-up.
+holyc	How can I print a single dollar sign to DolDoc in HolyC?	Why give DocPrint the character twice?	Print one literal dollar sign and explain the DolDoc escape.
+holyc	What does a zero in the middle of a HolyC byte string do when I use StrLen?	-	The string ends for StrLen at the first zero; the bytes beyond it still exist.
+holyc	How do I wait briefly in my own HolyC task for a timer?	-	Use Sleep with milliseconds and identify the calling task.
+holyc	How do I detect a failed FileRead call?	-	Test the returned pointer for NULL before reading it.
+holyc	Does Snd(0); stop a tone?	-	Yes. Zero silences the note.
+holyc	Could FileRead append bytes to my file?	-	No. It reads the file into memory.
+holyc	Should I pass a stack array to Free?	-	No. Release memory allocated from the heap with Free, not an automatic array.
+holyc	Which calls let me draw into an off-screen bitmap and dispose of it?	-	Give DCNew, a verified drawing call with that context, and DCDel.

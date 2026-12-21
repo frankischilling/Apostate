@@ -1,5 +1,9 @@
 # HolyC array exercises
 
+The [runtime examples](RuntimeLessons.md) cover file reads, allocation,
+drawing, sound and DolDoc. The array exercises below operate on
+values you supply.
+
 [The later exercises](Tracing.md) add sign and parity tests, small
 lists of numbers and a missing-semicolon check.
 
