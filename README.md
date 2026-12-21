@@ -3,7 +3,7 @@
 Apostate is an offline HolyC chat application for UnholyOS. It runs in
 its own task on the CPU. The current build uses veriepicc's Elijah 1.5M
 and adds a reader for the installed KJV and manuals, a few HolyC array
-exercises and a calculator for time budgets.
+exercises, a calculator for time budgets and short notes for the current chat.
 
 [Prepare a standalone folder](APOSTATE.md#prepare-a-standalone-copy).
 If you put it in `C:/Apostate`, start it from the Home prompt with
@@ -18,14 +18,15 @@ for follow-ups, editing and tests.
 
 ## What works so far
 
-The [same checkpoint and tokenizer](docs/Device2.md) answered **0/75**
-questions correctly on their own on both machines. With local help,
-Twice passed **24/75 on VMware** and **22/75 on the ThinkPad W541**.
-The app missed two camera questions on the laptop because the launcher
-used different line endings. The [fix](docs/Live.md#two-installed-launchers)
-passed in VMware and awaits a hardware rerun. The first two sets guided development.
-No model passed a general conversation question. Check commands
-against the installed source.
+On VMware the [current chat](docs/Conversation.md) passed **28/75**
+questions with local features. It remembered a corrected location and
+kept two labels separate. The model alone scored **0/75**. The questions
+guided development. Check commands against the installed source.
+
+In the [earlier comparison](docs/Device2.md), Twice passed **24/75 on
+VMware** and **22/75 on the ThinkPad W541** with local help. Different
+line endings cost two camera answers. The [fix](docs/Live.md#two-installed-launchers)
+passed on both known files in VMware.
 
 Both machines completed a [short native training run](docs/Baseline.md)
 and produced identical files. To try the result inside UnholyOS, load
