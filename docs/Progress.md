@@ -6,6 +6,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [comparison check](Ordering.md) on VMware at
+`8fa344174cd31cf10a63b8b211a42f5db8259335` passed 25/25 turns with
+local help and 0/25 with the shipped model alone. The mixed score rose
+to 31/75. The app keeps corrections, points out conflicting premises
+and asks for missing ones. The W541 has run the same model files in
+the guide build. The comparison build has only run in VMware.
+
 The [chat-start training run](ChatStart.md) reached 192 updates in
 VMware and recalled 217/259 training replies, up from 170/259 with
 the YaRN start. It scored 0/75 alone and 0/25 on each reasoning set.

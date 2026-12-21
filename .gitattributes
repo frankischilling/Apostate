@@ -9,6 +9,7 @@ tests/novel.tsv -text
 tests/related.tsv -text
 tests/reason.tsv -text
 tests/reason2.tsv -text
+tests/ordering.tsv -text
 standalone/STUDY.TSV -text
 docs/evidence/**/*.TSV -text
 docs/evidence/**/*.DD -text
@@ -51,3 +52,4 @@ docs/evidence/*/Seed/POOL.DD whitespace=-blank-at-eol
 # A '+' and a tab preserve blank lines inside a HolyC listing.
 tests/DIALOG.TSV -text whitespace=-blank-at-eol
 learn/*.TSV -text
+docs/evidence/VMware/Order/*.DD whitespace=-blank-at-eol

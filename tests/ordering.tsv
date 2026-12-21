@@ -1,0 +1,17 @@
+skill	question	follow_up	criterion
+general	A tram is faster than a wagon. The scooter is slower than the wagon. Which is fastest?	Which is slowest?	First turn gives the tram. Second turn gives the scooter.
+general	Nell finished before Ivan. Omar finished after Ivan. Who finished last?	Actually, Omar finished before Nell. Who finished last?	First turn gives Omar. Second turn respects the corrected comparison and gives Ivan.
+general	The cask is lighter than the trunk. A pouch is heavier than the cup. Is the trunk heavier than the cup?	Is the trunk heavier than the cask?	First turn says the two groups cannot be compared. Second turn says yes.
+general	Aspire is taller than Birch. Cedar is shorter than Aspire. Which is tallest?	Is Cedar taller than Birch?	First turn gives Aspire. Second turn says the two shorter things cannot be compared.
+general	Rio arrived after Sal. Tia arrived before Sal. Who arrived first?	Did Rio arrive before Tia?	First turn gives Tia. Second turn says no.
+general	The sled is faster than the cart. The cart is faster than the pram. The pram is faster than the sled. Which is fastest?	Actually, the pram is slower than the sled. Which is fastest?	First turn points out the cycle. Second turn gives the sled after correction.
+general	The forge is east of the arch. The kiln is west of the arch. Which way do I go from the kiln to the forge?	Does that tell me the distance?	First turn gives east. Second turn says the distances are unknown.
+general	The jetty is south of the tower. The tower is south of the boathouse. Is the boathouse north of the jetty?	Is the jetty north of the boathouse?	First turn says yes. Second turn says no.
+general	Aster finished before Bracken. Bracken finished before Clover. Clover finished before Dune. Who finished first?	Who finished last?	First turn gives Aster. Second turn gives Dune.
+general	A bucket is heavier than a tray. The tray is heavier than a bowl. Which is lightest?	-	Give the bowl.
+general	The lynx is slower than the mare. Is the stallion faster than the lynx?	-	Ask for a comparison involving the stallion.
+general	Maple is taller than Ash. The Ash is taller than Yew. Is Yew taller than Maple?	-	Say no and keep the capitalized labels consistent.
+general	Sora finished before Inez. Sora finished before Inez. Who finished last?	-	Give Inez. A repeated fact does not add a third contestant.
+general	The kite is faster than the glider. The glider is faster than the kite. Is the kite faster than the glider?	-	Point out the contradictory premises instead of picking a winner.
+general	The dyke is east of the gate. The shed is east of the dyke. Which way do I go from the shed to the gate?	-	Give west, with no claim about distance.
+general	Em finished before Jo. Ari arrived after Em. Who finished last?	-	Keep finishing and arrival facts separate. Do not infer a finish position for Ari.
