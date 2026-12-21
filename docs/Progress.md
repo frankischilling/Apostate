@@ -6,6 +6,11 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+VMware compiled and ran all seven [array listings](Exercises.md) from
+the transcript at `1218d30b773989744340ee0b56617d7edaec4e25`. The guest
+also passed the installed-help and KJV regression checks. Keep the
+compiler diagnostics with the tests. The W541 has yet to run `CODE.HC`.
+
 VMware ran the [installed help checks](Help.md) at
 `610736f6586eff9b159a69a94c02a2aa04ed4a8a`. The test covered 14 replies,
 eight file links, three declaration links and two separate photo commands.

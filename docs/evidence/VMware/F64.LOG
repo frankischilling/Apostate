@@ -1,0 +1,7 @@
+FAIL 4 ProductF64
+Input 2.500, compound 2.500 simple 2.500
+Input -0.500, compound -1.250 simple -1.250
+Input 3.000, compound -3.750 simple -3.750
+Bits product C00E000000000000 literal C00E000000000002 diff 3CD0000000000000 scaled 1 ratio 1 abs 1
+Product -3.750 1.000 1.000 ref -3.750 matches 0 1 1 0
+

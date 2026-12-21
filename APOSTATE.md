@@ -26,6 +26,13 @@ Try `/sources` to see which kernel and files the reader found. Ask
 to inspect the installed source. [The source guide](docs/Help.md)
 covers spelling suggestions, limits and the VMware checks.
 
+## Try a HolyC exercise
+
+Ask for a function that sums an I64 array. Ask how to handle an empty
+array, then change the element type or ask who should free the memory.
+[The exercise guide](docs/Exercises.md) explains the limits and shows
+how to check the printed code in a disposable guest.
+
 ## Read the KJV
 
 Try `Jn. 11:35`, `Show Psalm 23`, or `Find KJV "Jesus wept"`. For a range,
