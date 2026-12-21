@@ -197,7 +197,7 @@ Use another empty working folder with the same sources, license and
 training data. Omit the two shipped files in `weights/`. The full recipe
 writes to those names. Follow [Elijah's training instructions](TRAINING.md)
 for the exact three commands. See [the full recipe log](docs/Recipe.md)
-for the pretraining results, file checks and handoff between stages.
+for all three stages, file checks and the comparison with the shipped files.
 In UnholyOS, change to the working folder
 and load the trainer with `#include "SFT.HC";`. Use 15 CPUs for stages 1
 and 3. Stage 2 requests six. Check the reported worker count. The trainer
@@ -222,3 +222,41 @@ ApChat("TUNED.BIN","TRY.BPE",0x500B64375E7B15F0);
 ```
 
 [Roadmap](docs/Roadmap.md) · [Progress](docs/Progress.md) · [Original Elijah README](README.md) · [Unlicense](LICENSE)
+
+## Compare a full training run with the shipped model
+
+Use a fresh [candidate folder](docs/Models.md) with both models and
+at least four CPUs. Add these files from `tests/` beside the app.
+
+```text
+REPLAY.HC PAIRTEST.HC COMPARE.HC WINDOW.HC BYTES.HC
+SOURCES.HC CODE.HC PLAN.HC POOL.HC VERSES.HC
+heldout.tsv (rename to HELDOUT.TSV)
+```
+
+In a new terminal, change to the folder. For example, on the ThinkPad
+use
+
+```c
+Cd("C:/APFULL");
+ExeFile("REPLAY.HC");
+```
+
+Let the script finish. It opens two more windows near the end. The
+original terminal should say `Found 14 of 14 reports.` Keep that folder
+for verification. The script checks for existing outputs before it starts.
+
+| Files | What they contain |
+| --- | --- |
+| `CAND.DD` and `CONTROL.DD` | Candidate and shipped benchmarks with four CPUs |
+| `ALONE.DD` and `LOCAL.DD` | Candidate chats without and with local features |
+| `ELMODEL.DD` and `ELLOCAL.DD` | Same two chats with the shipped weights |
+| `SOURCES.DD`, `CODE.DD`, `PLAN.DD`, `POOL.DD` | Installed help, displayed code, schedules and CPU controls with the shipped weights |
+| `VERSES.BIN` and `BYTES.DD` | Installed verse index and terminal byte sweep |
+| `WINDOW.DD` and `REOPEN.DD` | Candidate replies in two separate tasks |
+
+The candidate runs first. The count tells you which files were written.
+Use the [answer rubric](docs/Paired.md), [timing checks](docs/Workers.md)
+and [terminal checks](docs/Models.md) to judge the results. Keep generated
+code as text on the ThinkPad. Compile the reviewed exercises only in a
+disposable guest.

@@ -6,10 +6,27 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
-The full YaRN run is active on VMware. Check the guest log below before
-starting a new job. Use [the checkpoint guide](Models.md) to identify the
-SFT output, open it with `OPEN.HC` and run `PAIRTEST.HC` on four CPUs.
-VMware tested this path at `873736863e5f3c0d5e2755fc3704e7ea8fed4863`
+On 21 December 2026 UnholyOS on VMware reproduced both original files
+byte for byte. Read [the recipe](Recipe.md) and [the comparison](Replay.md).
+No training VM needs a restart. The tested application and driver are
+at `4502ec4e2dfcfeb527613bc565dedbee9172c6b1`. Both copies of the model
+scored 0/25 alone and 4/25 with local features. All four passes were
+Bible questions. No improved checkpoint has been selected.
+
+The W541 has all 55 verified inputs in `C:/APFULL`. The two earlier
+test directories are intact. Ask before each reboot. Once in UnholyOS,
+use [the replay commands](../APOSTATE.md#compare-a-full-training-run-with-the-shipped-model).
+Keep all 14 files, read them back after returning to Linux and compare
+them separately. Do not overwrite the evidence.
+
+Next, build the training split and test role boundaries and longer
+samples. Keep the frozen prompts, their answers and all private material
+out of the data. Compare at 1,509,696 parameters first. Use fresh
+families for blind scoring once prior failures inform a change.
+
+## Earlier checks
+
+VMware tested the [checkpoint loader](Models.md) at `873736863e5f3c0d5e2755fc3704e7ea8fed4863`
 with the short trial. Two launch attempts passed after fixes for control
 bytes and dollar signs. At `1f6606eadd0d4e76fbbe47deff7d326b9f2f75b6`,
 `BindModel` prepared all three files in HolyC. They matched the host
@@ -80,52 +97,19 @@ produced identical checkpoints, tokenizer and greedy replies.
 hashes and failures. The original model scored 0/25 on the VMware
 evaluation. No replacement model has been selected.
 
-## Full recipe in progress
+## Local archives
 
-Pretraining finished on 21 December 2026. [The recipe report](Recipe.md)
-records all eight intermediate saves, the final checkpoint, the BPE
-and the test commands. The Windows host keeps the verified data disk,
-HolyC script, COM1 log and weights in
-`%LOCALAPPDATA%\Apostate\P1\RecipeDone`. The eight earlier saves are
-in `P1\step025` through `P1\step200`. Leave the originals intact.
+On the Windows host, `%LOCALAPPDATA%\Apostate\P1` holds the training
+artifacts. The folders `RecipeDone`, `YarnDone` and `SftDone` preserve
+the three data disks, startup scripts, serial logs, weights and BPEs.
+The eight earlier saves are in `step025` through `step200`. A saved
+checkpoint restores weights only. Keep the archives intact.
 
-Check the second-stage VMware guest before running anything.
-
-```powershell
-$root = Join-Path $env:LOCALAPPDATA 'Apostate\P1'
-$vmrun = 'C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe'
-& $vmrun -T ws list
-Get-Content -LiteralPath "$root\Yarn\run.log" -Tail 20
-```
-
-The command `vmrun.exe -T ws start Yarn.vmx nogui` boots a separate
-15-vCPU, 4,096 MiB VM from the same base image. Its startup file mounts
-the separate data disk on E: and runs `LAB.HC`. The disk contains the
-verified base checkpoint as `ELIJAH.BIN` and the original BPE. The guest
-loads `SFT.HC` and runs only the 20-step YaRN command in
-[TRAINING.md](../TRAINING.md). The guest reported `loaded elijah_bpe.bin | seq=2048 | cores=6` and
-`resumed ELIJAH.BIN`. Step 0 processed 36,864 targets in 255.7 guest
-seconds at 144 tokens/s with loss 3.3286. Step 5 reached loss
-3.2379 at 153 tokens/s after 1,448.1 guest seconds. Step 10 reached
-3.2271 at 155 tokens/s after 2,619.6 guest seconds.
-The COM1 monitor prints overlapping lines and samples the trainer task's
-heap every second. Treat that sample as a lower bound on peak memory.
-
-1. Wait for the final step, the save of `elijah_yarn.bin`, `Yarn returned`
-   and `P1 done`. Check for errors. Keep an active VM running. Never
-   edit its mounted disk. Only after it finishes, power off that test VM
-   and archive its log, data disk, weights and tokenizer.
-2. Check both files with `audit --pair`. With the separate `P1\Sft\Sft.vmx`
-   powered off, place `elijah_yarn.bin` and `elijah_bpe.bin` in the root
-   of its `App-flat.vmdk` at offset 1 MiB. Read them back and compare.
-   The fresh VM already has the trainer, original data and `LAB.HC`.
-   Starting it runs the 150-step SFT command automatically.
-3. Archive and check the SFT outputs. Reload for chat and compare the
-   model with the original pair on the frozen evaluation before changing
-   training. Keep the original weights separate from the new ones.
-4. Continue with installed help, HolyC exercises and the data work in
-   [the roadmap](Roadmap.md). Leave distribution work for explicit approval.
-   Ask before any new reboot or reinstall of the W541.
+`FullCode` holds the tested source archive. `APFULL` and
+`apfull-inputs.sha256` identify the 55 files copied to both machines.
+`Replay01` holds the VMware run. `KJV` is the expanded installed Bible
+used by the host checker. The fork carries the source, tests and logs.
+The original shipped weights already match the full run.
 
 ## Source review
 

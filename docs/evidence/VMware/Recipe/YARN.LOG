@@ -1,0 +1,48 @@
+P1 guest ready
+P1 mounted
+P1 disk ready
+Starting Yarn
+
+ $LK,"FL:E:/LAB.HC,25"$ 'data' in 'WatchTrain'
+$FG,3$loaded elijah_bpe.bin | seq=2048 | cores=6$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=6 | batch=18 | seq=2048$FG$
+
+a' in 'WatchTrain'
+$FG,3$loaded elijah_bpe.bin | seq=2048 | cores=6$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=6 | batch=18 | seq=2048$FG$
+$FG,3$resumed ELIJAH.BIN$FG$
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (6 cores | batch=18 | seq=2048)$FG$
+step    0/20 | loss 3.3286 | lr 0.00020 | 144 tok/s | 255.7s
+
+pleOS Training (6 cores | batch=18 | seq=2048)$FG$
+step    0/20 | loss 3.3286 | lr 0.00020 | 144 tok/s | 255.7s
+step    5/20 | loss 3.2379 | lr 0.00120 | 153 tok/s | 1448.1s
+
+0 | loss 3.3286 | lr 0.00020 | 144 tok/s | 255.7s
+step    5/20 | loss 3.2379 | lr 0.00120 | 153 tok/s | 1448.1s
+step   10/20 | loss 3.2271 | lr 0.00200 | 155 tok/s | 2619.6s
+
+ | loss 3.2379 | lr 0.00120 | 153 tok/s | 1448.1s
+step   10/20 | loss 3.2271 | lr 0.00200 | 155 tok/s | 2619.6s
+step   15/20 | loss 3.1990 | lr 0.00110 | 155 tok/s | 3802.2s
+
+ | loss 3.2271 | lr 0.00200 | 155 tok/s | 2619.6s
+step   15/20 | loss 3.1990 | lr 0.00110 | 155 tok/s | 3802.2s
+step   19/20 | loss 3.1460 | lr 0.00024 | 155 tok/s | 4765.2s
+
+$FG,3$ELIJAH-1.5M Native TempleOS Training (6 cores | batch=18 | seq=2048)$FG$
+step    0/20 | loss 3.3286 | lr 0.00020 | 144 tok/s | 255.7s
+step    5/20 | loss 3.2379 | lr 0.00120 | 153 tok/s | 1448.1s
+step   10/20 | loss 3.2271 | lr 0.00200 | 155 tok/s | 2619.6s
+step   15/20 | loss 3.1990 | lr 0.00110 | 155 tok/s | 3802.2s
+step   19/20 | loss 3.1460 | lr 0.00024 | 155 tok/s | 4765.2s
+$FG,2$saved elijah_yarn.bin (4765.5s total)$FG$
+Sampled trainer task heap peak 2684226848 bytes
+Yarn returned
+P1 done
+  19/20 | loss 3.1460 | lr 0.00024 | 155 tok/s | 4765.2s
+$FG,2$saved elijah_yarn.bin (4765.5s total)$FG$
+Sampled trainer task heap peak 2684226848 bytes
+4777.420356s
+E:/>$PT$

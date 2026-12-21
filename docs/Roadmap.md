@@ -19,7 +19,8 @@ when both machines use the same files.
    unchanged. Record 215 pretraining steps (1,651,200 tokens), 20 YaRN steps
    (737,280 tokens) and 150 SFT steps (4,500 sampled pairs). Log losses,
    actual SFT tokens, elapsed time, peak memory, worker count and checkpoint
-   hashes. Compare the new model with the shipped one before changing training.
+   hashes. [The full run](Recipe.md) and [chat comparison](Replay.md)
+   establish the control before changing training.
    For exact restarts, save momentum, scheduler position and worker RNGs.
    Compare the next step against uninterrupted training.
 4. **Check answers against the installed system.** Index shipped DolDoc,

@@ -1,8 +1,13 @@
 # Reproducing Elijah in UnholyOS
 
+UnholyOS on VMware reproduced the original checkpoint and tokenizer
+byte for byte. The three stages took 8,335.7 guest seconds through their
+final saves. Their combined training streams contained 2,734,012 targets.
+The [standalone comparison](Replay.md) shows what the model answered.
+
 The control is veriepicc/Elijah at
 `8fdcf9be524ff8a5139bae72c1f1161e79f909fc`. The 21 December 2026 VMware
-run uses the original HolyC sources, Bible text, Q&A, byte BPE and Terry
+run used the original HolyC sources, Bible text, Q&A, byte BPE and Terry
 optimizer. The training disk started without a tokenizer or checkpoint.
 The evaluation questions, study notes and lookup code stayed off it.
 
@@ -98,3 +103,80 @@ zero-based step numbers.
 
 The physical W541 ran [the shorter three-stage trial](Baseline.md).
 All full-length training times on this page are VMware measurements.
+
+## VMware context extension
+
+The second guest used the same VM configuration. We copied
+`elijah.bin` from the first run as `ELIJAH.BIN` and read it back before
+boot. The BPE was unchanged. In a fresh task the guest ran
+
+```c
+ElijahTrain(20, 18, 6, 0.002, 2048, "ELIJAH.BIN", "BIBLE.TXT", "elijah_yarn.bin", "elijah_bpe.bin");
+```
+
+The [YaRN log](evidence/VMware/Recipe/YARN.LOG) confirms the reload,
+six workers, 2,048 positions and 20 updates. Batch loss went from
+3.3286 to 3.1460 over 737,280 training targets. The trainer reported
+155 tokens/s and 4,765.5 seconds including the save. About 97 minutes
+passed on the host from power-on to the last capture. The guest still
+had 15 virtual CPUs. Six of them did the training work.
+
+The checkpoint contains 1,509,696 finite weights and occupies 12,077,624
+bytes. Its SHA-256 is
+`ab9754dd22f596711277167d4cba029e2044d368bda9c6e98ebc0b5fc2d2644d`.
+The largest one-second sample of the trainer task heap was 2,684,226,848
+bytes. It excludes other tasks and can miss brief allocations. The COM1
+monitor produced an unused-argument warning for `data` in `WatchTrain`.
+It sampled the trainer without changing the training code.
+
+## Count SFT targets
+
+The original trainer reports a rounded cumulative token rate. To count
+the targets separately, add `tests/TARGETS.HC` to a standalone directory
+with the original trainer, BPE and `QNA.TXT`. Run `ExeFile("TARGETS.HC");`
+in a fresh task. The [native replay](evidence/VMware/Recipe/TARGETS.DD)
+tokenizes the pairs and follows all 15 worker streams from their original
+seeds. A pair of length `n` contributes `n-1` targets. The replay and
+the independent implementation in `tests/audit.cpp` both count 345,532
+targets in 4,500 draws. This is a reconstruction from the fixed inputs
+and sampling code. The trainer prints no exact final count.
+
+## VMware supervised fine-tuning
+
+The third guest started with the checked YaRN weights and BPE. It ran
+
+```c
+ElijahSft(150, 30, 15, 0.003, "elijah_yarn.bin", "elijah_bpe.bin", "QNA.TXT", "elijah_sft_2048.bin");
+```
+
+The [trainer](evidence/VMware/Recipe/SFT.LOG) accepted all 337 pairs.
+The last update reported loss 0.5292, down from 4.4524 at the first
+update. The guest averaged 580 tokens/s and took 596.5 seconds including
+the save. About 12 minutes passed on the host. The one-second sampler
+observed at most 723,253,584 bytes in the trainer task heap. The monitor
+gave the same unused-argument warning as in the YaRN run.
+
+All 31 printed rates and elapsed times agree with the target replay
+within their rounding intervals. Increasing the last count by 1,000
+in a test copy made the check fail at step 149. To check both logs
+and the final files from the repository root, use
+
+```sh
+d=docs/evidence/VMware/Recipe
+/tmp/recipe yarn "$d/YARN.LOG"
+/tmp/recipe sft "$d/SFT.LOG" "$d/TARGETS.DD"
+/tmp/audit --pair elijah_sft_2048.bin elijah_bpe.bin
+cmp elijah_sft_2048.bin weights/elijah_sft_2048.bin
+cmp elijah_bpe.bin weights/elijah_bpe.bin
+```
+
+Both comparisons passed. The checkpoint SHA-256 is
+`2d344cca12b014dac3fe2e46cf35d69b237e87cb5632ea61c44386ccfec61cda`.
+The tokenizer retained its pretraining hash. The training archives hold
+the new files separately. A second copy in the repository would contain
+the same bytes.
+
+The logs show a complete run of each stage, with a fresh start between
+stages. We did not restore the middle of a stage or test optimizer
+continuation. The W541 ran the short trial. The three full training
+runs on this page were in UnholyOS on VMware.

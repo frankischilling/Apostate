@@ -2,7 +2,8 @@
 
 Both systems trained the same three trial checkpoints byte for byte. Both
 gave the same wrong answers. This establishes a working path through the
-trainer and chat. The full Elijah recipe is still in progress.
+trainer and chat. The [full recipe](Recipe.md) later reproduced the
+shipped files on VMware.
 
 ## What ran
 

@@ -60,6 +60,9 @@ not count toward this score.
 The [earlier control](Workers.md) scored 0/25 on the W541. This revision
 still needs a paired run on that machine.
 
+The [full recipe comparison](Replay.md) repeats this test with the
+reproduced checkpoint and the original files in one session.
+
 ## Repeat the comparison
 
 Copy the [standalone files](../APOSTATE.md) and `tests/COMPARE.HC`,
