@@ -7,3 +7,5 @@ tests/heldout.tsv -text
 standalone/STUDY.TSV -text
 docs/evidence/**/*.DD -text
 docs/evidence/**/*.LOG -text
+# The script entered a space after /cpus to test a missing count.
+docs/evidence/VMware/POOL.DD whitespace=-blank-at-eol

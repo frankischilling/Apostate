@@ -92,6 +92,26 @@ operation or prove which path gives better answers. The original guard
 remains in the fork. Eight CPUs also enable a split attention path at
 long contexts.
 
+## Changing the count in chat
+
+On 21 December 2026 the four-vCPU VMware guest ran
+`dd39c5030eef691441279d68004e9718fabd3da6` with the same original weights
+and tokenizer. To repeat it, add `tests/POOL.HC` to a fresh standalone
+folder on a system with at least four CPUs. Run `ExeFile("POOL.HC");`
+there. The [transcript](evidence/VMware/POOL.DD) records the five
+status checks, including one before the first question. Each showed the
+worker pool had stopped. A final check passed after quit. The check reads
+the pool flag, worker slots, work flags, CPU count and saved CR4 field.
+It does not measure total CPU use or UI latency.
+
+The single-CPU reply ended in “H” and the two- and four-CPU replies
+ended in “ti”. The model context stayed at 34 tokens after repeating the
+same limit and after five invalid counts. Switching from one CPU to two
+cleared it. A change during Bible study kept the reading position from
+John 11:35 to 11:36. All 25 default model replies still matched Elijah.
+The W541 has yet to run this interactive control. Leave the default at
+all available CPUs until the hands-on comparison.
+
 ## Repeat the comparison
 
 Run [the device driver](../APOSTATE.md) in a fresh folder. Each CPU count

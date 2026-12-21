@@ -7,7 +7,12 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 ## Resume here
 
 The full YaRN run is active on VMware. Check the guest log below before
-starting a new job. On VMware the [paired evaluation](Paired.md) at
+starting a new job. Chat now accepts `/cpus 4`. The [VMware pool
+test](Workers.md#changing-the-count-in-chat) at
+`dd39c5030eef691441279d68004e9718fabd3da6` verified the count, context
+reset and worker shutdown. Include `POOL.HC` in the next W541 test.
+
+On VMware the [paired evaluation](Paired.md) at
 `86c5522b1a7922e33423279ee6de4244a49b5026` reproduced all 25 original
 answers with local features off. With them on, four Bible turns passed
 and the other 21 turns failed. Run `SCORE.HC` on the W541 with the next

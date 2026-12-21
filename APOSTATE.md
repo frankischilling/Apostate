@@ -19,6 +19,18 @@ Use `/reset` to forget the conversation, `/help` for controls and `/quit` to
 return to HolyC. The app prints answers as text. It never runs the code it
 generates.
 
+## Leave CPUs free
+
+Type `/cpus` to check the current limit and how many CPUs the last model
+reply used. A zero means the model has yet to answer. Try `/cpus 4` on
+the W541. It gave the fastest first sample in [the worker tests](docs/Workers.md).
+The count includes chat itself. Use `/cpus all` to return to the default
+of all available CPUs up to 16. The workers stop between model replies.
+
+A different CPU count can change the words you get. Changing the limit
+clears the model's memory but keeps your current passage, code exercise
+and other local context. Use `/reset` to clear those too.
+
 ## Find a command or example
 
 Try `/sources` to see which kernel and files the reader found. Ask
