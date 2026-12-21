@@ -1,0 +1,22 @@
+split	first	last	skill	family	source	terms
+train	97	104	os	editor-actions	EdPullDown.DD	Apostate
+train	105	112	os	key-bindings	KeyAlloc.DD	Apostate
+train	113	120	os	mouse-coordinates	Mouse.DD	Apostate
+train	121	124	holyc	string-routines	learn/MORE.HC	Apostate
+train	125	128	holyc	pixel-routines	learn/MORE.HC	Apostate
+train	129	136	holyc	string-traces	learn/MORE.HC	Apostate
+train	137	144	holyc	pixel-traces	learn/MORE.HC	Apostate
+train	145	152	kjv	dreams-and-grain	Genesis 37 and 40-41	Apostate
+train	153	160	kjv	wilderness-food	Exodus 16	Apostate
+train	161	168	kjv	seed-and-storm	Mark 4	Apostate
+train	169	176	general	evidence-and-observation	Original dialogue	Apostate
+train	177	184	general	packs-and-remainders	Original dialogue	Apostate
+train	185	192	general	mechanisms-and-repairs	Original dialogue	Apostate
+test	1	4	os	disks-file-manager-display-download	tests/transfer.tsv	Apostate
+test	5	8	holyc	alphabet-sleep-average-extern	tests/transfer.tsv	Apostate
+test	9	12	kjv	nehemiah-esther-obadiah-amos	tests/transfer.tsv	Apostate
+test	13	16	general	sequences-switches-labels-attendance	tests/transfer.tsv	Apostate
+test	1	4	os	clock-calculator-battery-build	tests/novel.tsv	Apostate
+test	5	8	holyc	bits-sizes-switch-literals	tests/novel.tsv	Apostate
+test	9	12	kjv	ecclesiastes-luke-song-hebrews	tests/novel.tsv	Apostate
+test	13	16	general	containers-shapes-cards-noon	tests/novel.tsv	Apostate
