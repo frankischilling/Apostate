@@ -19,7 +19,8 @@ Use `/reset` to forget the conversation, `/help` for controls and `/quit` to
 return to HolyC. The app prints answers as text. It never runs the code it
 generates.
 
-To use weights from a new training run, follow the [checkpoint guide](docs/Models.md).
+To use weights from a new training run, prepare the pair with
+[`BindModel` in HolyC](docs/Models.md#prepare-a-pair-inside-unholyos).
 Keep the candidate files in their own standalone folder. Start that copy
 with `OPEN.HC` and check the checkpoint ID in the banner. A candidate
 starts with up to four CPUs.
