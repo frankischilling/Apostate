@@ -57,11 +57,10 @@ not count toward this score.
 
 ## Physical W541
 
-The [earlier control](Workers.md) scored 0/25 on the W541. This revision
-still needs a paired run on that machine.
-
-The [full recipe comparison](Replay.md) repeats this test with the
-reproduced checkpoint and the original files in one session.
+The [full recipe comparison](Replay.md#physical-thinkpad-w541) used
+the same 25 turns on the W541. Both copies scored 0/25 alone and
+4/25 with local features. The same four Bible turns passed on both
+machines.
 
 ## Repeat the comparison
 

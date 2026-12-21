@@ -13,11 +13,11 @@ at `4502ec4e2dfcfeb527613bc565dedbee9172c6b1`. Both copies of the model
 scored 0/25 alone and 4/25 with local features. All four passes were
 Bible questions. No improved checkpoint has been selected.
 
-The W541 has all 55 verified inputs in `C:/APFULL`. The two earlier
-test directories are intact. Ask before each reboot. Once in UnholyOS,
-use [the replay commands](../APOSTATE.md#compare-a-full-training-run-with-the-shipped-model).
-Keep all 14 files, read them back after returning to Linux and compare
-them separately. Do not overwrite the evidence.
+The W541 finished the same replay. Its 55 inputs matched the VMware
+files, and all 14 outputs passed the comparison checks. The [hardware
+report](Replay.md#physical-thinkpad-w541) gives the timings, scores and
+raw answers. The W541 returned to Linux. Preserve all three test folders
+and ask before each reboot.
 
 Next, build the training split and test role boundaries and longer
 samples. Keep the frozen prompts, their answers and all private material
@@ -30,7 +30,7 @@ VMware tested the [checkpoint loader](Models.md) at `873736863e5f3c0d5e2755fc370
 with the short trial. Two launch attempts passed after fixes for control
 bytes and dollar signs. At `1f6606eadd0d4e76fbbe47deff7d326b9f2f75b6`,
 `BindModel` prepared all three files in HolyC. They matched the host
-copies byte for byte. The W541 has yet to run this revision.
+copies byte for byte. The W541 later ran the reader with the full model.
 
 [The size check](Sizes.md) at `9da8ea29df3fa6736135b36c22b5d63855d2a781`
 matched the original trainer's F64 allocation requests. The two larger
@@ -46,13 +46,13 @@ in two. Keep the original recipe intact for the control.
 Chat now accepts `/cpus 4`. The [VMware pool
 test](Workers.md#changing-the-count-in-chat) at
 `dd39c5030eef691441279d68004e9718fabd3da6` verified the count, context
-reset and worker shutdown. Include `POOL.HC` in the next W541 test.
+reset and worker shutdown. The W541 repeated this in the full replay.
 
 On VMware the [paired evaluation](Paired.md) at
 `86c5522b1a7922e33423279ee6de4244a49b5026` reproduced all 25 original
 answers with local features off. With them on, four Bible turns passed
-and the other 21 turns failed. Run `SCORE.HC` on the W541 with the next
-candidate. Keep the test questions and replies separate from training.
+and the other 21 turns failed. Keep the test questions and replies
+separate from training.
 
 Standalone commit
 `35aad8260298357b280614a115e33ab21a2d4dd3` also passed the
@@ -65,19 +65,17 @@ The rerun recognized the 60-minute limit. For a repeat, put
 `tests/PLAN.HC` in a fresh standalone folder and run `ExeFile("PLAN.HC");`.
 Keep `PLAN.DD`. The calculator, code examples and local reader all run
 outside the neural model. Their results are separate from the held-out
-model-only score. The W541 still needs the schedule test.
+model-only score. The W541 passed the same schedule checks.
 
 VMware compiled and ran all seven [array listings](Exercises.md) from
 the transcript at `1218d30b773989744340ee0b56617d7edaec4e25`. The guest
 also passed the installed-help and KJV regression checks. Keep the
-compiler diagnostics with the tests. The W541 has yet to run `CODE.HC`.
+compiler diagnostics with the tests. The W541 later printed matching code.
 
 VMware ran the [installed help checks](Help.md) at
 `610736f6586eff9b159a69a94c02a2aa04ed4a8a`. The test covered 14 replies,
 eight file links, three declaration links and two separate photo commands.
-Repeat `SOURCES.HC` on the W541 during the next hands-on session.
-The W541 is back in Linux after the previous run. Check the current
-boot state and ask before rebooting.
+The W541 passed the same source checks during the full replay.
 
 Both VMware and the W541 ran commit
 `63b917963f79c76835fafc4b6996bf5284ba9b7a` with the original pair and
@@ -107,7 +105,8 @@ checkpoint restores weights only. Keep the archives intact.
 
 `FullCode` holds the tested source archive. `APFULL` and
 `apfull-inputs.sha256` identify the 55 files copied to both machines.
-`Replay01` holds the VMware run. `KJV` is the expanded installed Bible
+`Replay01` holds the VMware run. `HWFull` holds the laptop reports and
+copies of the four files for checking links. `KJV` is the expanded Bible
 used by the host checker. The fork carries the source, tests and logs.
 The original shipped weights already match the full run.
 

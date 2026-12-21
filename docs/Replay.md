@@ -68,15 +68,48 @@ stay outside the 25-turn score.
 
 ## Physical ThinkPad W541
 
-The [earlier hardware report](Workers.md) covers the shipped files on
-the W541. The latest 55 input files have been verified on its disk.
-A replay with this driver is pending.
+On 21 December 2026 the W541 ran the same commit from `C:/APFULL` in
+UnholyOS. We verified all 55 input hashes before and after the run and
+read back all 14 reports. Its i7-4710MQ has eight hardware threads. The
+benchmark, paired questions and two chat windows used four. Setup added
+5,651,664 bytes to the task heap in both runs. This measures resident
+allocations at one point. Peak RAM and interrupt latency remain open.
+
+| Copy | Setup, ms | Short first sample, ms | Short tokens/s | Long first sample, ms | Long tokens/s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Reproduced](evidence/W541/Recipe/CAND.DD) | 66.52 | 0.828 | 6,662 | 391.509 | 3,507 |
+| [Shipped](evidence/W541/Recipe/CONTROL.DD) | 74.26 | 0.841 | 6,619 | 392.902 | 3,501 |
+
+The first sample includes processing the prompt. The long test uses
+1,920 tokens. At both lengths the 50-token traces matched the VM and
+the shipped copy on every repetition. Neither benchmark prints the reply.
+
+| Copy | Model only | With local features | UnholyOS | HolyC | KJV | General |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| Reproduced | [0/25](evidence/W541/Recipe/ALONE.DD) | [4/25](evidence/W541/Recipe/LOCAL.DD) | 0/6 | 0/6 | 4/7 | 0/6 |
+| Shipped | [0/25](evidence/W541/Recipe/ELMODEL.DD) | [4/25](evidence/W541/Recipe/ELLOCAL.DD) | 0/6 | 0/6 | 4/7 | 0/6 |
+
+The W541 gave the same answers as the VM. Three local links changed to
+match the installed drive or declaration line. The [installed help test](evidence/W541/Recipe/SOURCES.DD)
+found 309 files and 1,355 declarations under kernel FNV64
+`C90195EE2EEC2DB5`. All 14 test replies and 11 links passed against files
+from that installation. The verse export matched the VM byte for byte.
+The [seven listings](evidence/W541/Recipe/CODE.DD) matched the code tested
+inside VMware. The W541 displayed the listings as text. The [calculator](evidence/W541/Recipe/PLAN.DD)
+passed the same 505 checks.
+
+The [first window](evidence/W541/Recipe/WINDOW.DD) and [relaunch](evidence/W541/Recipe/REOPEN.DD)
+gave the same eight-token reply as VMware. The [byte sweep](evidence/W541/Recipe/BYTES.DD)
+matched every byte. [Worker checks](evidence/W541/Recipe/POOL.DD) showed
+that the application stopped the workers after answering and on exit.
+Typing, music and webcam use during generation still need a hands-on test.
 
 ## Repeat the checks
 
 Follow [the standalone guide](../APOSTATE.md#compare-a-full-training-run-with-the-shipped-model).
 On a host, point `d` to the output folder. To check the archived VMware
-run, use the following commands from the repository root.
+run, use the following commands from the repository root. Set
+`d=docs/evidence/W541/Recipe` for the hardware run.
 
 ```sh
 d=docs/evidence/VMware/Recipe

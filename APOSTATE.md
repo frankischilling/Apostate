@@ -221,7 +221,7 @@ VMware output.
 ApChat("TUNED.BIN","TRY.BPE",0x500B64375E7B15F0);
 ```
 
-[Roadmap](docs/Roadmap.md) · [Progress](docs/Progress.md) · [Original Elijah README](README.md) · [Unlicense](LICENSE)
+[Roadmap](docs/Roadmap.md) · [Progress](docs/Progress.md) · [Original Elijah README](ELIJAH.md) · [Unlicense](LICENSE)
 
 ## Compare a full training run with the shipped model
 
@@ -245,6 +245,8 @@ ExeFile("REPLAY.HC");
 Let the script finish. It opens two more windows near the end. The
 original terminal should say `Found 14 of 14 reports.` Keep that folder
 for verification. The script checks for existing outputs before it starts.
+The [first comparison](docs/Replay.md) used `C:/APFULL` on the W541.
+Use a different folder for a second run.
 
 | Files | What they contain |
 | --- | --- |

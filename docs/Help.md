@@ -70,9 +70,14 @@ DocPhoto(,"~/Sight.BMP");
 Both files occupied 1,078 bytes. `BMPRead` returned a 16 by 16 image for
 the first. Both viewer calls returned. This checks execution. We did
 not inspect the rendered pixels, follow the links with a mouse or run
-music and a camera together. The W541 still needs this revision.
-The [previous hardware result](Workers.md) covers the Bible reader,
-model-only replies and the CPU sweep.
+music and a camera together.
+
+## Physical W541
+
+The [hardware replay](Replay.md#physical-thinkpad-w541) found 309 files
+and 1,355 declarations. It skipped 23 files. We checked all 14 replies
+and 11 links against the laptop's own files. The drive and line numbers
+can differ from VMware. We did not run the camera or music during chat.
 
 ## Repeat the check
 
