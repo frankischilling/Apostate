@@ -32,6 +32,7 @@ Bool ApEscape()
 #include "SOURCE.HC"
 #include "LESSON.HC"
 #include "TIME.HC"
+#include "FACTS.HC"
 
 // A byte model can emit terminal controls. Show them as printable text.
 U0 ApPrintByte(U8 ch)
@@ -172,6 +173,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   ApLibrary library;
   ApLesson lesson;
   ApPlan plan;
+  ApFacts facts;
   BpeTok *tok;
   ElijahModel *m;
   U8 line[256];
@@ -193,6 +195,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   MemSet(&library,0,sizeof(ApLibrary));
   MemSet(&lesson,0,sizeof(ApLesson));
   MemSet(&plan,0,sizeof(ApPlan));
+  MemSet(&facts,0,sizeof(ApFacts));
   bible.last=bible.through=-1;
   s.m=m;
   s.tok=tok;
@@ -225,6 +228,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       "/temp 0 for greedy answers. /len 8 for eight tokens.\n"
       "/cpus for status. /cpus 2 or /cpus all changes the limit and clears model context.\n"
       "/stats shows context use. /quit returns to HolyC.\n";
+      if (lookup) "Try My boat is Swift. Then ask What is my boat? /reset clears these notes.\n";
       if (lookup) "Ask for CPU load to see the desktop estimate for each processor.\n";
       if (lookup) "/sources lists the installed index. Try find WebCamWindow.\n";
       if (lookup) "Try Psalm 23 or Find KJV \"Jesus wept\". Say next for more.\n";
@@ -240,6 +244,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       ApClearHelp(&library);
       MemSet(&lesson,0,sizeof(ApLesson));
       MemSet(&plan,0,sizeof(ApPlan));
+      MemSet(&facts,0,sizeof(ApFacts));
       bible.last=bible.through=-1;
       "Context cleared.\n";
     } else if (!StrCmp(line,"/stats")) {
@@ -255,16 +260,26 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
     } else if (*line) {
       "$PURPLE$Apostate>$FG$";
       if (lookup && ApSchedule(&plan,line)) {
+        facts.recent=FALSE;
         MemSet(&lesson,0,sizeof(ApLesson));
         bible.last=bible.through=-1;
         ApClearHelp(&library);
       } else if (lookup && ApTeach(&lesson,line)) {
+        facts.recent=FALSE;
         bible.last=bible.through=-1;
         ApClearHelp(&library);
       } else {
         MemSet(&lesson,0,sizeof(ApLesson));
-        if (lookup && ApScripture(&bible,line)) ApClearHelp(&library);
-        else if (lookup && ApHelpQuery(&library,line)) bible.last=bible.through=-1;
+        if (lookup && ApScripture(&bible,line)) {
+          facts.recent=FALSE;
+          ApClearHelp(&library);
+        } else if (lookup && ApHelpQuery(&library,line)) {
+          facts.recent=FALSE;
+          bible.last=bible.through=-1;
+        } else if (lookup && ApConversation(&facts,line)) {
+          ApClearHelp(&library);
+          bible.last=bible.through=-1;
+        }
         else {
           bible.last=bible.through=-1;
           ApStart(limit);
@@ -277,6 +292,7 @@ U0 ApChat(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
       }
     }
   }
+  MemSet(&facts,0,sizeof(ApFacts));
   ApLibFree(&library);
   ApCloseBible(&bible);
   ElijahFreeInfer(s.act,m->layers);

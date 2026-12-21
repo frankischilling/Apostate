@@ -27,6 +27,14 @@ starts with up to four CPUs. To try training on 192 conversations,
 follow the [extended lesson guide](docs/Wide.md). It includes the
 commands to save and resume halfway through.
 
+## Correct something you told chat
+
+Try `My kite is blue. My scarf is green.` Ask `What is my kite?` and
+then say `I meant pale blue.` The scarf stays green. Apostate keeps
+up to eight [short facts](docs/Conversation.md) in this task. It
+forgets them when you use `/reset` or `/quit`. The terminal may still
+show the earlier text.
+
 ## Leave CPUs free
 
 Type `/cpus` to check the current limit and how many CPUs the last model

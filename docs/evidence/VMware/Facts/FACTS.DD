@@ -1,0 +1,56 @@
+Passed capacity, markup, ambiguity and partial-input checks.
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.043s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$My kite is blue. My scarf is green.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your kite is blue.
+ You said your scarf is green.
+$FG,2$You>$FG$ $PT$What is my kite?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your kite is blue.
+$FG,2$You>$FG$ $PT$I meant pale blue.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your kite is pale blue.
+$FG,2$You>$FG$ $PT$What was it?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your kite is pale blue.
+$FG,2$You>$FG$ $PT$What is my scarf?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your scarf is green.
+$FG,2$You>$FG$ $PT$I waited by the pier. Sorry, I meant the ferry.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said you waited by the ferry.
+$FG,2$You>$FG$ $PT$Where did I wait?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said you waited by the ferry.
+$FG,2$You>$FG$ $PT$I moved to the hill.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said you moved to the hill.
+$FG,2$You>$FG$ $PT$Where did I move?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said you moved to the hill.
+$FG,2$You>$FG$ $PT$I lived in Kent.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said you lived in Kent.
+$FG,2$You>$FG$ $PT$Actually, I meant in Leeds.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said you lived in Leeds.
+$FG,2$You>$FG$ $PT$Where did I live?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said you lived in Leeds.
+$FG,2$You>$FG$ $PT$My cat's name is Moss.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your cat's name is Moss.
+$FG,2$You>$FG$ $PT$What is my cat's name?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your cat's name is Moss.
+$FG,2$You>$FG$ $PT$My scarf is gold.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your scarf is gold.
+$FG,2$You>$FG$ $PT$What is my scarf?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your scarf is gold.
+$FG,2$You>$FG$ $PT$What was my kite?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your kite is pale blue.
+$FG,2$You>$FG$ $PT$What is my bicycle?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I have no record of that in this chat. What should I remember?
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$What is my scarf?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I have no record of that in this chat. What should I remember?
+$FG,2$You>$FG$ $PT$Where did I live?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I have no record of that in this chat. What should I remember?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

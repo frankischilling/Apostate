@@ -6,6 +6,15 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [conversation check](Conversation.md) at
+`86e2cef8e5d2e94375805000a4c10db3ac88a516` used the original Elijah
+pair on four VMware CPUs. Local features scored 28/75. Corrections and
+two separate labels account for the four new passes. The model alone
+still scored zero. The third set and the 25 related turns did not
+improve. Use new situations before claiming broader gains.
+
+## Expanded training
+
 The [expanded run](Breadth.md) finished in UnholyOS on VMware.
 Trainer `8bb0c466907f62b762a2dadadc372c54556e2163` used 192 conversations,
 192 updates and 222,285 targets. Both saves passed `audit --wide`.
@@ -231,6 +240,8 @@ test for Twice on the combined set. `WideDone` holds the two verified
 saves and training disk. `Rel03` stopped with a compiler exception.
 `Rel04` has the full VMware comparison and paired model. `APWIDE` and
 `apwide-inputs.sha256` identify the 65 inputs for the physical run.
+`Fact02` exposed a missing preposition. `Fact03` holds the corrected
+chat test, time checks and all four sets of paired replies.
 
 ## Source review
 
