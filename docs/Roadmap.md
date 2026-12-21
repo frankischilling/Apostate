@@ -35,7 +35,8 @@ when both machines use the same files.
    Measure how often the tokenizer splits operators, paths and names. Round
    trip multiline code and literal delimiters. Count every skipped example.
    [Train longer answers](LongSamples.md) without losing their ends. Compare data alone and
-   data plus lookup at 1,509,696 parameters.
+   data plus lookup at 1,509,696 parameters. The [first instruction
+   run](Seed.md) tied Elijah on the original questions.
 6. **Choose on hardware.** Compare F64 and compact Q8 with versioned pairs.
    Measure cold load, first token, sustained speed, peak RAM, disk size and
    Escape latency at short and long contexts. Vary worker counts. Check typing,

@@ -6,6 +6,24 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [first instruction run](Seed.md) trained in UnholyOS on VMware at
+`2f0bc3e380ef561a59be34735793e1f8ed9a66ab`. It used [96 original
+conversations](Instructions.md) and the full YaRN checkpoint. The
+15-CPU trainer made 96 updates over 103,079 targets. Its version 2
+pair has FNV64 `4B2D2F7E59DD66EC` for the F64 file and
+`438C6D9DA6454555` for the tokenizer.
+
+Seed scored 0/25 in F64 and Q8 alone and 4/25 with local features.
+Keep Elijah as the default. Check why ordinary words trigger unrelated
+symbols and why the model invents commands. Expand the data by source
+family and measure transfer on fresh questions before scaling.
+
+The combined driver at `87c63436a8b87d76c5dd3b683f7000c1a78be84a`
+produced all 17 outputs on VMware. The W541 has 62 verified inputs
+in `C:/APSEED`. Preserve each test folder. Ask before each reboot.
+
+## Reproducing Elijah
+
 On 21 December 2026 UnholyOS on VMware reproduced both original files
 byte for byte. Read [the recipe](Recipe.md) and [the comparison](Replay.md).
 No training VM needs a restart. The tested application and driver are
@@ -16,19 +34,15 @@ Bible questions. No improved checkpoint has been selected.
 The W541 finished the same replay. Its 55 inputs matched the VMware
 files, and all 14 outputs passed the comparison checks. The [hardware
 report](Replay.md#physical-thinkpad-w541) gives the timings, scores and
-raw answers. The W541 returned to Linux. Preserve all three test folders
-and ask before each reboot.
+raw answers. Its training run was the short trial. VMware ran the
+full training recipe.
 
 The [longer training check](LongSamples.md) passed on VMware at
 `8702b3f6c320604892fdae419dac6356500c2271`. The trainer matched the
 original one-step weights and then handled a 377-token listing. Version 2
-uses separate role IDs. The test weights are disposable. The W541 has
-only tested version 1.
-
-Next, build a redistributable training split by source or problem family.
-Keep the frozen prompts, their answers and all private material
-out of the data. Compare at 1,509,696 parameters first. Use fresh
-families for blind scoring once prior failures inform a change.
+uses separate role IDs. The test weights are disposable.
+Keep the frozen prompts, their answers and all private material out of
+training. Use fresh families for blind scoring after working on failures.
 
 ## Earlier checks
 
@@ -117,6 +131,12 @@ used by the host checker. The fork carries the source, tests and logs.
 The original shipped weights already match the full run. `Frame02` and
 `Learn04` hold the longer training tests. `Regress` holds the repeat
 of the version 1 comparison.
+
+`TeachDone` holds the instruction run, training disk and `SEED.BIN`.
+`SeedPair` holds the version 2 pair and manifest. `SeedTest` holds the
+first evaluation. `Drift01` and `Drift02` compare logits. `Teacher1`
+holds the F64 answers. `Both1` holds the combined run. `APSEED` and
+`apseed-inputs.sha256` identify the files sent to the W541.
 
 ## Source review
 

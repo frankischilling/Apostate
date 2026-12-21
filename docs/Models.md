@@ -65,7 +65,9 @@ Use `BindModel("NEW.BIN","elijah_bpe.bin",TRUE);` or replace
 has version 2 in byte eight and appends the little-endian FNV64 of
 the first 32 bytes. Chat reads the version before it builds the prompt.
 Choose the format from the training log. The weight header is the same
-in both versions.
+in both versions. [Seed](Seed.md) is the first instruction run with
+version 2. Its raw scores differ between Q8 and F64. Both versions
+failed all 25 questions without lookup.
 
 ## Open and benchmark the candidate
 
