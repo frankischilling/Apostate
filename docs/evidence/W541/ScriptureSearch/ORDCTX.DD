@@ -1,0 +1,28 @@
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.082s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$Lime finished after Vega.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I have those comparisons. What would you like to work out?
+$FG,2$You>$FG$ $PT$Who finished last?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Lime finished last.
+$FG,2$You>$FG$ $PT$Actually, Lime finished before Vega. Who finished last?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Vega finished last.
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$Who finished last?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I need another comparison to put one name in that position.
+$FG,2$You>$FG$ $PT$The skiff is faster than the ferry. Which is fastest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, skiff is fastest.
+$FG,2$You>$FG$ $PT$My lanyard is blue.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ You said your lanyard is blue.
+$FG,2$You>$FG$ $PT$Which is fastest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I need another comparison to put one name in that position.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

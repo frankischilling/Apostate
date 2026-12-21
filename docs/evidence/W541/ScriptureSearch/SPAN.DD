@@ -1,0 +1,315 @@
+Row 1, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.084s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "the earth and the earth was without form".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Genesis 1:1 (KJV)
+In the beginning God created the heaven and the earth.
+ Genesis 1:2 (KJV)
+And the earth was without form, and void; and darkness was upon
+the face of the deep. And the Spirit of God moved upon the face of the
+waters.
+$FG,2$You>$FG$ $PT$What is the reference?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Genesis 1:1 (KJV)
+In the beginning God created the heaven and the earth.
+ Genesis 1:2 (KJV)
+And the earth was without form, and void; and darkness was upon
+the face of the deep. And the Spirit of God moved upon the face of the
+waters.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 2, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "Jesus wept then said the Jews behold how he loved him".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 11:35 (KJV)
+Jesus wept.
+ John 11:36 (KJV)
+Then said the Jews, Behold how he loved him!
+My reading: Jesus shares the grief of the mourners. Read this moment alongside the call that brings Lazarus out of the grave.
+See also John 11:43-44.
+$FG,2$You>$FG$ $PT$Read the next verse.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 11:37 (KJV)
+And some of
+them said, Could not this man, which opened the eyes of the blind,
+have caused that even this man should not have died?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 3, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "a soft answer turneth away wrath but grievous words stir up anger the tongue of the wise".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Proverbs 15:1 (KJV)
+A soft answer turneth away wrath: but grievous words stir up
+anger.
+ Proverbs 15:2 (KJV)
+The tongue of the wise useth knowledge aright: but the mouth of
+fools poureth out foolishness.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 4, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Show John 3:36 to 4:2.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 3:36 (KJV)
+He that believeth on the Son hath everlasting life: and he that
+believeth not the Son shall not see life; but the wrath of God abideth
+on him.
+ John 4:1 (KJV)
+When therefore the LORD knew how the Pharisees had heard that
+Jesus made and baptized more disciples than John,
+ John 4:2 (KJV)
+(Though Jesus
+himself baptized not, but his disciples,)
+$FG,2$You>$FG$ $PT$Read the next verse.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 4:3 (KJV)
+He left Judaea, and
+departed again into Galilee.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 5, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "his mercy endureth for ever".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I find those words in 1 Chronicles 16:34 and 1 Chronicles 16:41. Which passage do you mean?
+Say first, second or more matches.
+$FG,2$You>$FG$ $PT$Read the second match.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ 1 Chronicles 16:41 (KJV)
+And with them Heman and Jeduthun, and the rest
+that were chosen, who were expressed by name, to give thanks to the
+LORD, because his mercy endureth for ever;
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 6, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "in the beginning".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I find those words in Genesis 1:1 and Judges 7:19. Which passage do you mean?
+Say first, second or more matches.
+$FG,2$You>$FG$ $PT$The second one.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Judges 7:19 (KJV)
+So Gideon, and the hundred men that were with him, came unto the
+outside of the camp in the beginning of the middle watch; and they had
+but newly set the watch: and they blew the trumpets, and brake the
+pitchers that were in their hands.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 7, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "love thy neighbour as thyself".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I find those words in Leviticus 19:18 and Matthew 19:19. Which passage do you mean?
+Say first, second or more matches.
+$FG,2$You>$FG$ $PT$Show more matches.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I find those words in Matthew 22:39 and Mark 12:31. Which passage do you mean?
+Say first, second or more matches.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 8, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "he that hath ears to hear let him hear".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I find those words in Matthew 11:15 and Mark 4:9. Which passage do you mean?
+Say first, second or more matches.
+$FG,2$You>$FG$ $PT$Read the first match.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Matthew 11:15 (KJV)
+He that hath ears to hear, let him hear.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 9, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "God said let there be".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I find those words in Genesis 1:3 and Genesis 1:6. Which passage do you mean?
+Say first, second or more matches.
+$FG,2$You>$FG$ $PT$Show more matches.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ One more match: Genesis 1:14. Say first to read it.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 10, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "he was put in a coffin in egypt now these are the names of the children of israel".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot find that wording in the installed KJV. Try fewer words.
+$FG,2$You>$FG$ $PT$Second match.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which KJV phrase shall I search for first?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 11, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Show Genesis 50:26-Exodus 1:2.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Please give one verse or a continuous range within one book.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 12, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.108s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Show John 4:2-3:36.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot find that passage in the installed KJV. Check the book, chapter and verse.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 13, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Show Joshua 1:18 to 2:2.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Joshua 1:18 (KJV)
+Whosoever he be that doth rebel against thy commandment, and will
+not hearken unto thy words in all that thou commandest him, he shall
+be put to death: only be strong and of a good courage.
+ Joshua 2:1 (KJV)
+And Joshua the son of Nun sent out of Shittim two men to spy
+secretly, saying, Go view the land, even Jericho. And they went, and
+came into an harlot's house, named Rahab, and lodged there.
+ Joshua 2:2 (KJV)
+And it was told the king of Jericho, saying, Behold, there came
+men in hither to night of the children of Israel to search out the
+country.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 14, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Show Luke 2:52–3:1.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Luke 2:52 (KJV)
+And Jesus increased in wisdom and stature, and in favour with God
+and man.
+ Luke 3:1 (KJV)
+Now in the fifteenth year of the reign of Tiberius Caesar, Pontius
+Pilate being governor of Judaea, and Herod being tetrarch of Galilee,
+and his brother Philip tetrarch of Ituraea and of the region of
+Trachonitis, and Lysanias the tetrarch of Abilene,
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 15, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.060s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Find KJV "he that believeth not the son shall not see life but the wrath of God abideth on him when therefore".
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 3:36 (KJV)
+He that believeth on the Son hath everlasting life: and he that
+believeth not the Son shall not see life; but the wrath of God abideth
+on him.
+ John 4:1 (KJV)
+When therefore the LORD knew how the Pharisees had heard that
+Jesus made and baptized more disciples than John,
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 16, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.061s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Second match.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Which KJV phrase shall I search for first?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

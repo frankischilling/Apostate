@@ -129,4 +129,27 @@ checked 15 replies, 12 links and three excerpts. The Scripture,
 comparison and runtime answers matched their separate runs. The
 desktop probe accepted Enter with chat open, completed all 48 prompts,
 generated 24,229 tokens and reported that the workers stopped. The W541
-keyboard and media still need this run.
+results are below.
+
+## ThinkPad one-command results
+
+The W541 ran the kit at `26f582bf9e3bc67702045e10d6f4e24241141345`
+from `C:/APSC26F`. Its source tree matches the merged Apostate
+revision `470d73ae2e56bfd14dc73199da082f5cffc90f94`. The installed
+kernel reported FNV64 `C90195EE2EEC2DB5`. The bound Elijah weights
+and BPE reported `9BA5E0CB0028ADC6` and `438C6D9DA6454555`.
+Linux read back all 57 input files and collected 13 reports.
+
+The [guide run](evidence/W541/ScriptureSearch/GUIDES.DD) passed 15 replies,
+12 links and three excerpts against the installed files. All 25
+[comparison replies](evidence/W541/ScriptureSearch/ORDCHAT.DD) matched the
+VMware run. The [runtime](RuntimeLessons.md#physical-thinkpad-w541) and
+[Scripture](ScriptureSearch.md#physical-thinkpad-w541) reports also passed.
+
+The [desktop report](evidence/W541/ScriptureSearch/DESKTOP.DD) records
+48 of 48 story prompts, 22,092 generated tokens on four of the eight
+logical CPUs and a stopped worker pool. The [keypress report](evidence/W541/ScriptureSearch/PC.DD)
+recorded Enter after 8.360 seconds, by which point chat had closed.
+The interval includes the operator's reaction time. Typing under load
+remains unverified in this run. The media check depends on what the
+operator saw and heard.

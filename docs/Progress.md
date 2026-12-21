@@ -27,16 +27,18 @@ all quoted words, including phrases across verse breaks and ranges
 across chapters. The reader now lets you pick from repeated matches.
 Earlier mixed and related scores stayed at 35/75 and 5/25. The
 current one-command kit includes the Scripture check and passed its
-VMware rehearsal. All 57 files were read back from the W541 at
-`C:/APSC26F`. Run `ExeFile("C:/APSC26F/CHECKPC.HC");` at Home with the
-song and webcam viewer open. The W541 test results are pending.
+VMware rehearsal. The [ThinkPad replay](Escape.md#thinkpad-one-command-results)
+returned all 13 reports from `C:/APSC26F`, with all 57 inputs verified.
+The 33 printed verses, 25 runtime declaration links and 12 guide
+links checked out. The story load finished before Enter, leaving
+typing under load unverified in this run.
 
 The [runtime lesson check](RuntimeLessons.md) passed 25/25 turns with
 local features and 0/25 with the shipped weights alone on VMware.
 The mixed score rose from 31/75 to 35/75. All five printed functions
 compiled and ran in a disposable guest. The [one-command test](Escape.md#run-the-checks-with-one-command)
-now includes the runtime suite. The rehearsed kit waits for one Enter.
-The W541 still needs the hardware run.
+now includes the runtime suite. The [ThinkPad results](RuntimeLessons.md#physical-thinkpad-w541)
+cover the same runtime answers and the links on that build.
 
 The [compact Terry workspace](Workspace.md) reduced sampled heap by
 50 MiB and matched all three 1.5M checkpoints, momentum and restart
@@ -48,7 +50,7 @@ for the W541 and compare larger models only after longer training.
 The [one-command desktop check](Escape.md#run-the-checks-with-one-command)
 passed its VMware rehearsal. It combines the current guide and
 comparison tests and accepts one Enter while chat runs. The W541
-test uses the shipped pair and still needs a hardware run.
+used the shipped pair in the later one-command replay above.
 
 The [mixed lesson run](MixedLessons.md) finished 192 updates and resumed
 at 96 on VMware. The candidate scored 0/75 on its own and 31/75 with

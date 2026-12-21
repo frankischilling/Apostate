@@ -53,10 +53,18 @@ a separate disposable boot of the same guest image.
 
 The [execution log](evidence/VMware/Runtime/CODE.LOG) includes the
 expected missing-file diagnostic. The tone check covered the calls
-and task behavior. The guest had no speaker device. The ThinkPad
-still needs the runtime lesson check. The [one-command hardware
-test](Escape.md#run-the-checks-with-one-command) includes it and passed
-its rehearsal in VMware.
+and task behavior. The guest had no speaker device.
+
+## Physical ThinkPad W541
+
+The [one-command check](Escape.md#thinkpad-one-command-results) recorded
+[0/25 with the model alone](evidence/W541/ScriptureSearch/APIRAW.DD)
+and [25/25 with local features](evidence/W541/ScriptureSearch/APICHAT.DD).
+The host checked all 25 declaration links against the W541's installed
+files. The replies matched the VMware versions after accounting for
+drive letters and declaration line numbers. The five extracted functions
+were byte-for-byte identical to the listings compiled in VMware.
+The hardware run displayed those listings as text.
 
 ## Repeat the check
 

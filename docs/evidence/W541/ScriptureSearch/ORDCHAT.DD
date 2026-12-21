@@ -1,0 +1,243 @@
+Row 1, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.059s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$A tram is faster than a wagon. The scooter is slower than the wagon. Which is fastest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, tram is fastest.
+$FG,2$You>$FG$ $PT$Which is slowest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, scooter is slowest.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 2, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Nell finished before Ivan. Omar finished after Ivan. Who finished last?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Omar finished last.
+$FG,2$You>$FG$ $PT$Actually, Omar finished before Nell. Who finished last?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Ivan finished last.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 3, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.082s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$The cask is lighter than the trunk. A pouch is heavier than the cup. Is the trunk heavier than the cup?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot tell from those comparisons. How do trunk and cup compare?
+$FG,2$You>$FG$ $PT$Is the trunk heavier than the cask?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Yes. trunk is heavier than cask.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 4, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Aspire is taller than Birch. Cedar is shorter than Aspire. Which is tallest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Aspire is tallest.
+$FG,2$You>$FG$ $PT$Is Cedar taller than Birch?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot tell from those comparisons. How do Cedar and Birch compare?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 5, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Rio arrived after Sal. Tia arrived before Sal. Who arrived first?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Tia arrived first.
+$FG,2$You>$FG$ $PT$Did Rio arrive before Tia?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ No. Rio arrived after Tia.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 6, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.082s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$The sled is faster than the cart. The cart is faster than the pram. The pram is faster than the sled. Which is fastest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Those comparisons conflict. Which one should I change?
+$FG,2$You>$FG$ $PT$Actually, the pram is slower than the sled. Which is fastest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, sled is fastest.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 7, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$The forge is east of the arch. The kiln is west of the arch. Which way do I go from the kiln to the forge?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ From the positions you gave, go east.
+$FG,2$You>$FG$ $PT$Does that tell me the distance?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ The comparisons tell me the direction. They give no distance.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 8, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$The jetty is south of the tower. The tower is south of the boathouse. Is the boathouse north of the jetty?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Yes. boathouse is north of jetty.
+$FG,2$You>$FG$ $PT$Is the jetty north of the boathouse?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ No. jetty is south of boathouse.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 9, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Aster finished before Bracken. Bracken finished before Clover. Clover finished before Dune. Who finished first?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Aster finished first.
+$FG,2$You>$FG$ $PT$Who finished last?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Dune finished last.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 10, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.082s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$A bucket is heavier than a tray. The tray is heavier than a bowl. Which is lightest?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, bowl is lightest.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 11, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$The lynx is slower than the mare. Is the stallion faster than the lynx?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ I cannot tell from those comparisons. How do stallion and lynx compare?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 12, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.112s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Maple is taller than Ash. The Ash is taller than Yew. Is Yew taller than Maple?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ No. Yew is shorter than Maple.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 13, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.082s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Sora finished before Inez. Sora finished before Inez. Who finished last?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Inez finished last.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 14, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$The kite is faster than the glider. The glider is faster than the kite. Is the kite faster than the glider?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Those comparisons conflict. Which one should I change?
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 15, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.106s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$The dyke is east of the gate. The shed is east of the dyke. Which way do I go from the shed to the gate?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ From the positions you gave, go west.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Row 16, local 1
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.082s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 80
+$PT$$FG$$BG$Limit 80
+$FG,2$You>$FG$ $PT$Em finished before Jo. Ari arrived after Em. Who finished last?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ Among the names in those comparisons, Jo finished last.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

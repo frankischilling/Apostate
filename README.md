@@ -26,6 +26,9 @@ mixed questions with local features. It passed **25/25** each on
 and [KJV phrase searches and ranges](docs/ScriptureSearch.md).
 Elijah alone scored **0/75** on the mixed questions and **0/25** on
 each focused set. The mixed questions guided development.
+The [ThinkPad replay](docs/Escape.md#thinkpad-one-command-results)
+matched the focused replies, including the declarations and passages
+from its own installation.
 
 [Wide](docs/Breadth.md) passed **24/75 on both VMware and the ThinkPad
 W541** with local help. This run predates conversation notes. It
