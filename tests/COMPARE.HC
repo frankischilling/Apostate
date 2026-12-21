@@ -4,7 +4,7 @@
 
 // Run a fresh chat for each conversation. Send only the two prompt fields.
 // The local feature switch is the only change between the two runs.
-Bool ApEvalSet(U8 *data,U8 *weights,U8 *bpe,U64 id,Bool local,U8 *path)
+Bool ApEvalSet(U8 *data,U8 *weights,U8 *bpe,U64 id,Bool local,U8 *path,I64 workers)
 {
   U8 *row=StrFirstOcc(data,"\n"),*end,*q,*follow,*rubric,*doc,*saved=NULL;
   U8 *out=CAlloc(131072);
@@ -34,7 +34,7 @@ Bool ApEvalSet(U8 *data,U8 *weights,U8 *bpe,U64 id,Bool local,U8 *path)
       XTalk(Fs,"/temp 0\n/len 80\n%s\n/quit\n",q);
       turns++;
     }
-    ApChat(weights,bpe,id,local);
+    ApChat(weights,bpe,id,local,workers);
     doc=DocSave(DocPut,&size);
     if (!doc || !StrMatch("Apostate closed.",doc) || size<=0 || size>131072-used) {
       Free(doc);
@@ -59,7 +59,7 @@ Bool ApEvalSet(U8 *data,U8 *weights,U8 *bpe,U64 id,Bool local,U8 *path)
 }
 
 U0 ApCompare(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
-             U64 id=0x9BA5E0CB0028ADC6)
+             U64 id=0x9BA5E0CB0028ADC6,I64 workers=0)
 {
   U8 *data,*copy;
   if (FileFind("ALONE.DD") || FileFind("LOCAL.DD")) {
@@ -76,8 +76,8 @@ U0 ApCompare(U8 *weights="elijah_sft_2048.bin",U8 *bpe="elijah_bpe.bin",
   data=FileRead("HELDOUT.TSV");
   if (!data) return;
   copy=StrNew(data);
-  if (ApEvalSet(copy,weights,bpe,id,FALSE,"ALONE.DD"))
-    ApEvalSet(data,weights,bpe,id,TRUE,"LOCAL.DD");
+  if (ApEvalSet(copy,weights,bpe,id,FALSE,"ALONE.DD",workers))
+    ApEvalSet(data,weights,bpe,id,TRUE,"LOCAL.DD",workers);
   Free(copy);
   Free(data);
 }

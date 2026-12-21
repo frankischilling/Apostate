@@ -25,7 +25,8 @@ only that stage's command from [TRAINING.md](../TRAINING.md).
 3. Copy `elijah_yarn.bin` and the tokenizer into the third folder. SFT
    uses 15 workers and a batch of 30. The 150 updates sample 4,500
    pairs with replacement. Keep the resulting `elijah_sft_2048.bin`
-   separate from the shipped file of the same name.
+   separate from the shipped file of the same name. Use [the checkpoint
+   guide](Models.md) to verify the pair and open it in a new task.
 
 Each invocation starts fresh momentum, schedule and worker random streams.
 A saved file can initialize a new run. It cannot restore the next update
