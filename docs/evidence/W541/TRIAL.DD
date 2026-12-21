@@ -1,0 +1,20 @@
+$FG,3$ELIJAH-1.5M Native TempleOS SFT (2 cores | batch=2 | samples=337)$FG$
+sft step    0/1 | loss 7.0068 | lr 0.00030 | 77 tok/s | 2.0s
+$FG,2$saved TUNED.BIN (3.2s total)$FG$
+Trial weights saved in 76.69s. Use TUNED.BIN with TRY.BPE.
+Trial FNV64 500B64375E7B15F0
+$FG,2$Apostate$FG$ | TUNED.BIN | SSE2 | HolyQuant Q8 KV | 8 CPUs
+Load 0.049s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$; ese are the LOentselcovenantese are the sel
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 34/2048, generated 8
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

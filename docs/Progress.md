@@ -4,12 +4,72 @@ The control is veriepicc/Elijah at `8fdcf9be524ff8a5139bae72c1f1161e79f909fc`.
 The original source, training text, binary files and Unlicense remain in their
 original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
-## Native recipe
+## Resume here
 
-The four-vCPU VMware trial reached all three saves. The full 15-vCPU
-pretraining job runs on a separate writable disk. Keep its outputs apart
-from the shipped checkpoint. Record the final loss and verify the saved
-weights before moving to YaRN.
+On 21 December 2026, standalone commit
+`4c855bd3a98e59d4cdc2262b937ffce31bd86b7f` passed the scripted chat
+and native three-stage trial on VMware and the physical W541. Both
+produced identical checkpoints, tokenizer and greedy replies.
+[The report](Baseline.md) includes raw logs, command lines, timings,
+hashes and failures. The original model scored 0/25 on the VMware
+evaluation. The W541 still needs the separate held-out run. No
+replacement model has been selected.
+
+## Full recipe in progress
+
+Check the running VM before launching another job. On the Windows training
+host, the separate session lives under `%LOCALAPPDATA%\Apostate\P1\Recipe`.
+The VMware configuration is `Train.vmx`. The read-only reference build
+and the W541 installation are separate from these working disks.
+
+```powershell
+$job = Join-Path $env:LOCALAPPDATA 'Apostate\P1\Recipe'
+& 'C:\Program Files (x86)\VMware\VMware Workstation\vmrun.exe' -T ws list
+Get-Content -LiteralPath "$job\run.log" -Tail 20
+```
+
+The job started with `vmrun.exe -T ws start Train.vmx nogui` using BIOS,
+15 vCPUs, 4,096 MiB, the same base disk as the trial and a fresh 384 MiB
+FAT32 data disk. A separate test floppy selects entry 1. The disposable
+guest's Home startup script mounts the data disk at E: and runs `LAB.HC`
+from its root. The script loads the original `SFT.HC` and runs stage 1
+only. A guest task copies the tail of the terminal to COM1. The log has
+overlapping lines. Use the last complete step, not the line count.
+
+The unchanged command was `ElijahTrain(215, 60, 15, 0.015, 128);`.
+The trainer reported 1,513,113 corpus tokens. Zero-based step 0 had loss
+6.9645. At step 65 the loss was 4.2288, the average rate was 561 tokens/s
+and 506,880 targets had been processed. This is a progress sample.
+Check the live log for later steps. Two intermediate copies are in
+`P1\step025` and `P1\step050`. The latter's `elijah.bin` has SHA-256
+`04f1b30f7cedc64f868d3083e22370973294feae4be7aa457e614a49de27d986`.
+Its BPE matches the original. Neither file can restore the full training
+state.
+
+1. Wait for `step  214/215`, the final save and `Pretrain returned`.
+   Confirm the output on disk. Do not restart an active run or edit a
+   mounted disk. Only after the guest has finished, power off that test
+   VM and archive its data disk, tokenizer, weights and serial log.
+2. With the VM off, copy the data disk to a fresh test VM or mount it as
+   a standalone disk using the [VM instructions](../APOSTATE.md). The
+   training files are at `E:/` in this job. Keep the command file from
+   running stage 1 again. In a fresh task, change to the training folder
+   and load `#include "SFT.HC";`. Check the saved filename. If the volume
+   distinguishes case, copy the verified base bytes to `ELIJAH.BIN` for
+   the second command in [TRAINING.md](../TRAINING.md). Confirm six
+   workers and 2,048 positions. Archive `elijah_yarn.bin`.
+3. In a fresh task, load the same trainer and run the third command with
+   15 workers. Record the actual sample count, losses, clocks, peak
+   memory, token totals and both file hashes. Reload the result in a
+   separate folder, run chat and score it against the shipped pair.
+4. Keep the baseline intact. Test retrieval and the longer supervised
+   examples at the same model size before considering larger models.
+   Leave the distribution unchanged until the owner authorizes Phase 2.
+
+For the ThinkPad, use the standalone test folder only. The original
+`RESULT.DD` and `TRIAL.DD` are still there. Use a new folder for another
+trial. Ask before a reboot or reinstall. The next session should verify
+the current boot state first.
 
 ## Source review
 

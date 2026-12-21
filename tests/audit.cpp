@@ -20,7 +20,7 @@ void check(bool ok,const std::string &message)
   if (!ok) throw std::runtime_error(message);
 }
 
-Bytes read(const fs::path &path)
+Bytes read(const fs::path &path,std::uint64_t expected=0)
 {
   std::ifstream in(path,std::ios::binary);
   check(bool(in),"Cannot read "+path.string());
@@ -28,6 +28,7 @@ Bytes read(const fs::path &path)
   std::uint64_t id=14695981039346656037ULL;
   for (unsigned char c:s) id=(id^c)*1099511628211ULL;
   std::cout<<path<<"  "<<s.size()<<" bytes  fnv64="<<std::hex<<id<<std::dec<<'\n';
+  check(!expected || id==expected,"Unexpected bytes in "+path.string());
   return s;
 }
 
@@ -40,9 +41,9 @@ template<class T> T field(const Bytes &s,size_t offset)
   return value;
 }
 
-Bytes weights(const fs::path &path)
+Bytes weights(const fs::path &path,std::uint64_t expected=0)
 {
-  auto s=read(path);
+  auto s=read(path,expected);
   const std::array<std::uint64_t,7> header{0x484A494C45,1024,7,128,4,2,384};
   check(s.size()==56+1509696*8 && !std::memcmp(header.data(),s.data(),56),"Bad checkpoint layout");
   for (size_t i=56;i<s.size();i+=8)
@@ -86,16 +87,35 @@ struct Bpe {
   }
 };
 
+// Replay the sample selection in RunSftBatchWorker, independently of training.
+std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int cores)
+{
+  std::uint64_t total=0;
+  for (int i=0;i<cores;i++) {
+    std::uint64_t x=424242+i*999983;
+    for (int t=0;t<steps;t++)
+      for (int j=i;j<batch;j+=cores) {
+        x^=x>>12;
+        x^=x<<25;
+        x^=x>>27;
+        total+=lengths[(x*2685821657736338717ULL)%lengths.size()]-1;
+      }
+  }
+  return total;
+}
+
 int main(int argc,char **argv)
 try {
   check(argc<=2,"Usage: audit [native-trial-directory]");
-  auto tok=read("weights/elijah_bpe.bin");
+  auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
-  weights("weights/elijah_sft_2048.bin");
-  auto bible=read("data/BIBLE.TXT"),qa=read("data/QNA.TXT");
+  weights("weights/elijah_sft_2048.bin",0x9ba5e0cb0028adc6ULL);
+  auto bible=read("data/BIBLE.TXT",0x9873834eb32df872ULL);
+  auto qa=read("data/QNA.TXT",0x558ee48891ff8abfULL);
   check(bible.size()==4164671 && qa.size()==58091,"Unexpected corpus size");
   const auto tokens=bpe.count(bible);
   size_t pairs=0,skipped=0,longest=0;
+  std::vector<size_t> lengths;
   for (size_t pos=0;pos<qa.size();) {
     auto end=qa.find("\nSystem:",pos);
     end=end==std::string::npos ? qa.size() : end+1;
@@ -106,11 +126,14 @@ try {
     auto len=bpe.count(sample);
     longest=std::max(longest,len);
     if (len<2 || len>128 || sample.size()>=4096) ++skipped;
+    else lengths.push_back(len);
     ++pairs;
     pos=end;
   }
   std::cout<<tokens<<" corpus tokens, "<<pairs<<" pairs, "<<skipped<<" excluded, longest "<<longest<<'\n';
   check(tokens==1513113 && pairs==337 && !skipped,"Different training input");
+  std::cout<<"Expected SFT targets: trial "<<sampled(lengths,1,2,2)
+           <<", full recipe "<<sampled(lengths,150,30,15)<<'\n';
   for (auto sample:{"DocPhoto","MAlloc","I64","->","!=","::/Misc/Bible.TXT.Z","~/Sight.BMP","<|end|>"})
     std::cout<<sample<<"  "<<bpe.count(sample)<<" tokens\n";
   if (argc==2) {

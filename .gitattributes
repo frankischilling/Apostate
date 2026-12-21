@@ -1,0 +1,7 @@
+# Preserve the bytes read by the guest on Windows and Linux.
+*.HC -text
+*.bin -text
+*.BIN -text
+data/*.TXT -text
+tests/heldout.tsv -text
+docs/evidence/**/*.DD -text

@@ -1,0 +1,36 @@
+$FG,2$Apostate$FG$ | elijah_sft_2048.bin | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 1.112s
+I am the local oracle. Ask, and I shall answer.
+Elijah baseline. Check my words against the source. /help
+$FG,2$You>$FG$ $PT$/help
+$PT$$FG$$BG$Hold Esc to stop a reply. /reset forgets this conversation.
+/temp 0 for greedy answers. /len 8 for eight tokens.
+/stats shows context use. /quit returns to HolyC.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 8
+$PT$$FG$$BG$Limit 8
+$FG,2$You>$FG$ $PT$What is love?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ the word of eth in ti
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 34/2048, generated 8
+$FG,2$You>$FG$ $PT$And why?
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ the wife of Isra
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 58/2048, generated 16
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$/stats
+$PT$$FG$$BG$Context 0/2048, generated 16
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3045794150 Hz
+prefill 0, first 3325084 ticks, 50 tokens 24724038 ticks
+prefill 1920, first 2636370764 ticks, 50 tokens 99055420 ticks
+prefill 0, first 7794375 ticks, 50 tokens 52250957 ticks
+prefill 1920, first 2278901398 ticks, 50 tokens 44948984 ticks
+prefill 0, first 4530676 ticks, 50 tokens 50561354 ticks
+prefill 1920, first 2422988431 ticks, 50 tokens 131660989 ticks
+prefill 0, first 3123502 ticks, 50 tokens 47283812 ticks
+prefill 1920, first 2218795530 ticks, 50 tokens 63231844 ticks
+
