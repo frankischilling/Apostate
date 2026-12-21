@@ -44,7 +44,9 @@ VMware also scored 0/25 in full precision. The short training update
 produced identical weights on both systems. We kept Elijah as the default.
 [Doubling the training schedule](docs/Recall.md) improved recall of
 the examples but gave no gain on the test questions.
-The [next experiment](docs/Wide.md) doubles the number of conversations.
+[Doubling the conversations](docs/Breadth.md) to 192 also left the
+scores unchanged in VMware. Wide missed every question on its own,
+even on a separate set about the new lessons.
 The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
