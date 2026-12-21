@@ -96,6 +96,9 @@ the rubric. An exact quotation can still miss the question.
 
 ## Repeat the timing check
 
+[The combined driver](Device2.md) runs this check alongside the questions
+and two short training segments in a single boot.
+
 The earlier [CPU help run](Live.md#checks-and-limits) reported two
 very different tick rates in the same session. The kernel's
 `Kernel/KMisc.UCPP` updates `cnts.time_stamp_freq` in `TimeCal`.

@@ -46,7 +46,8 @@ the examples but gave no gain on the test questions.
 The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
-* [VMware and ThinkPad measurements](docs/Workers.md)
+* [VMware and ThinkPad measurements](docs/Workers.md) and the
+  [three-model test](docs/Device2.md)
 * [Installed help](docs/Help.md), [HolyC exercises](docs/Exercises.md), [array examples](docs/Tracing.md)
   and [Bible study](docs/Scripture.md)
 * [Pause and resume fine-tuning](docs/Restart.md)

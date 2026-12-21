@@ -6,6 +6,14 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [combined driver](Device2.md) at
+`f3fb3e3920b3b457eabdd624fefade7659793614` produced all 25 outputs
+in the four-CPU VMware guest. The paired folder on the W541 is
+`C:/AP192`. All 71 inputs matched before boot. Preserve this folder
+and prior runs. Ask before each physical reboot.
+
+## Training duration
+
 [Twice](Duration.md) finished on VMware. Trainer `7ea889590f59aacc7d3c27c8bf17a69dadbf2567`
 ran 192 updates over 207,395 targets. Use `tests/QUEST.HC` and
 `tests/RECALL.HC` at `64abc1c219ecc786131f874eb4921965265a3775`.
@@ -15,8 +23,7 @@ original BPE, format 2 and FNV64 `922EDDFF0B520255`. Training recall
 rose to 126/128 with Q8 and the usual penalty. All three models scored
 0/75 alone and 24/75 with local features. Keep Elijah as the default.
 
-Next, compare the latest app and clocks on the physical W541. Ask
-before rebooting. For the next training run, expand the source and
+For the next training run, expand the source and
 problem families. Keep all three question sets out of the training
 and retrieval inputs. Repeating the first data again is unlikely to help.
 
@@ -188,6 +195,8 @@ reviewed code, test drivers and results from the second guest.
 `Ask03` hold Elijah, Seed and Twice. `Recall01` has Seed's recall
 test. `Ask03` contains the Twice recall test. `ClockIn` and `Clock01`
 contain the inputs and reports from the combined clock run.
+`AP192` and `ap192-inputs.sha256` identify the 71 verified inputs.
+`Dev192` holds the combined VMware results.
 See [the test commands](Recall.md) before starting another run.
 
 ## Source review

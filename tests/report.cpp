@@ -119,6 +119,12 @@ void report(const char *path,bool timed)
               && hz>0 && rows<8 && length==(rows%2 ? 1920 : 0) && comma==','
               && label=="first" && first>0 && unit=="ticks," && count==50
               && tokens=="tokens" && ticks>0 && end=="ticks");
+      if (timed && first<1000) {
+        // A full prompt took only two ticks in one VMware warmup.
+        // Keep the warning visible and reject a suspect scored pass.
+        if (rows>=2) throw std::runtime_error("Implausible first-sample counter");
+        std::cerr<<path<<": discarded warmup measured only "<<first<<" ticks\n";
+      }
       auto &s=samples[rows++%2];
       s.latency.push_back(1000.0*first/hz);
       s.rate.push_back(50.0*hz/ticks);

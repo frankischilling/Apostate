@@ -1,0 +1,19 @@
+Clock check Elijah, F64 file 9BA5E0CB0028ADC6, BPE 438C6D9DA6454555.
+Before 2186385460 ticks in 0.744643 seconds
+Elijah 1.5M, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3317374596 Hz
+Setup 126978416 ticks, resident task heap change 5651664 bytes
+prefill 0, first 1159618 ticks, 50 tokens 12118068 ticks
+prefill 1920, first 775593573 ticks, 50 tokens 31393028 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 1873268 ticks, 50 tokens 15492084 ticks
+prefill 1920, first 801231975 ticks, 50 tokens 28543638 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 1249240 ticks, 50 tokens 12891661 ticks
+prefill 1920, first 759210672 ticks, 50 tokens 26432539 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2808047 ticks, 50 tokens 12936734 ticks
+prefill 1920, first 830493667 ticks, 50 tokens 25931130 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+During 3487358461 ticks in 1.182762 seconds
+After 2191602909 ticks in 0.744434 seconds
+

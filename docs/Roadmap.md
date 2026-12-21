@@ -49,7 +49,9 @@ when both machines use the same files.
    optimizer limits and the memory needed for long contexts. Keep the
    smallest model that ties on quality and usability.
 
-[Progress](Progress.md) records the next runnable step and outstanding tests.
+[The combined test](Device2.md) checks all three checkpoints and two
+training saves in one boot. [Progress](Progress.md) records the next
+runnable step and outstanding tests.
 A selection stays provisional until the same commit and files pass on the
 W541. Distribution work requires separate approval.
 

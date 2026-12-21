@@ -113,4 +113,5 @@ hashes remain unchanged. The new version 2 inference pair occupies
 
 The W541 has run [Elijah](Replay.md) and [Seed](Seed.md#physical-w541)
 with earlier versions of the app. There is no physical result for
-Twice in this comparison.
+Twice in this comparison. See [the combined test](Device2.md) for the
+next application run and its separate hardware status.
