@@ -6,6 +6,22 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+[Twice](Duration.md) finished on VMware. Trainer `7ea889590f59aacc7d3c27c8bf17a69dadbf2567`
+ran 192 updates over 207,395 targets. Use `tests/QUEST.HC` and
+`tests/RECALL.HC` at `64abc1c219ecc786131f874eb4921965265a3775`.
+The [clock check](Recall.md#repeat-the-timing-check) and host tools
+are at `ad6edd8ae410738c0bf12685480634b5b97440ee`. Twice uses the
+original BPE, format 2 and FNV64 `922EDDFF0B520255`. Training recall
+rose to 126/128 with Q8 and the usual penalty. All three models scored
+0/75 alone and 24/75 with local features. Keep Elijah as the default.
+
+Next, compare the latest app and clocks on the physical W541. Ask
+before rebooting. For the next training run, expand the source and
+problem families. Keep all three question sets out of the training
+and retrieval inputs. Repeating the first data again is unlikely to help.
+
+## Earlier VMware checks
+
 [The array tests](Tracing.md) at
 `7a4d17ec27057225d0d9c7fd10d9a394b87078a9` passed 19 checks on VMware.
 The original model scored zero on both sets. Local features scored
@@ -25,10 +41,6 @@ Both model-only scores remained zero. The [live help test](Live.md)
 had clock readings that disagreed. Check the guest clock before
 comparing speeds. The W541 still needs the new reader and a comparison
 of its live CPU estimate with the desktop display.
-
-Next, measure how often the first instruction run answers unfamiliar
-questions with unsupported claims. Keep both question sets out of
-training and retrieval. Reserve new families for blind testing.
 
 ## First instruction run
 
@@ -170,6 +182,13 @@ holds the initial transfer run. `Live02` holds both sets with live help.
 boots for `audit --resume`. `Regress1` holds the repeated one-step checks.
 `Trace03` holds the array and score transcripts. `Proof01` holds the
 reviewed code, test drivers and results from the second guest.
+
+`TwiceDone` contains the two complete saves and original disk.
+`TwicePair` holds the new version 2 pair. `Ask01`, `Ask02` and
+`Ask03` hold Elijah, Seed and Twice. `Recall01` has Seed's recall
+test. `Ask03` contains the Twice recall test. `ClockIn` and `Clock01`
+contain the inputs and reports from the combined clock run.
+See [the test commands](Recall.md) before starting another run.
 
 ## Source review
 

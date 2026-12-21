@@ -114,6 +114,9 @@ counts and stopped the workers on quit. The [comparison](Replay.md)
 used four CPUs. Chat still defaults to all available CPUs. Measure
 responsiveness alongside other applications before changing that.
 
+[The later clock test](Recall.md#repeat-the-timing-check) checks the counter
+against the guest timer before converting ticks into seconds.
+
 ## Repeat the comparison
 
 Run [the device driver](../APOSTATE.md) in a fresh folder. Each CPU count

@@ -208,7 +208,9 @@ the original model-only evaluation. It does not retrain the model.
 To repeat the first Apostate fine-tune, see [the instruction run](docs/Seed.md).
 It includes the exact checkpoint, [training text](docs/Instructions.md),
 settings and a separate test on four CPUs. Its answers still fail the
-model-only test. Keep the original files.
+model-only test. Keep the original files. The [longer run](docs/Duration.md)
+also failed to answer new questions on its own. See [how to repeat
+the comparison](docs/Recall.md) with three sets and a clock check.
 
 For your own conversations with multiline code, follow the [longer
 training guide](docs/LongSamples.md). It uses a separate trainer and

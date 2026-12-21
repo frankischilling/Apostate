@@ -21,10 +21,10 @@ for follow-ups, editing and tests.
 The original model scored **0/25** on the frozen questions on VMware
 and the physical ThinkPad W541. With local features on, both passed
 **4/25**, all Bible questions. [Read the answers and scores](docs/Paired.md).
-On VMware, the [reader and HolyC exercises](docs/Tracing.md) passed **15/25**
-on that set and **5/25** on a second set. Both sets guided the
-changes. The model still gives irrelevant advice and invents commands.
-Check them against the installed source.
+The [latest VMware comparison](docs/Duration.md) used three sets of
+25 questions. With the current app, all three models passed **15/25**,
+**5/25** and **4/25**. Each scored **0/75** alone. The first two sets
+guided the changes. Check commands against the installed source.
 
 Both machines completed a [short native training run](docs/Baseline.md)
 and produced identical files. To try the result inside UnholyOS, load
@@ -41,6 +41,8 @@ The [first Apostate fine-tune](docs/Seed.md) used 96 new conversations.
 In Q8 it scored 0/25 alone and 4/25 with lookup on both machines.
 VMware also scored 0/25 in full precision. The short training update
 produced identical weights on both systems. We kept Elijah as the default.
+[Doubling the training schedule](docs/Recall.md) improved recall of
+the examples but gave no gain on the test questions.
 The [7M and 15M designs](docs/Sizes.md) are memory estimates. Neither has trained yet.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)

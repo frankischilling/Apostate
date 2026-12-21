@@ -64,7 +64,7 @@ sha256sum learn/TRAIN.TSV
 ```
 
 The checker verifies family ranges, repeated opening questions, normalized
-test prompts, the twelve complete functions and the token counts using
+prompts from [three evaluation sets](Duration.md), the twelve complete functions and the token counts using
 the original BPE. It caught an evaluation prompt inserted into a test
 copy. It cannot spot every paraphrase. Review related questions together
 before adding examples. Keep all variants of a problem in the same split.
