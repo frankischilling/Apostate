@@ -215,6 +215,7 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
   exclude("tests/heldout.tsv",0xbb7820ae9edca4bfULL);
   exclude("tests/transfer.tsv",0xbb99e8c37e06de43ULL);
   exclude("tests/novel.tsv",0x94a42579899ae0b7ULL);
+  exclude("tests/related.tsv",0x12b73c16aab86e97ULL);
   auto map=read("learn/FAMILIES.TSV");
   if (wide) {
     const auto extra=read("learn/MOREMAP.TSV");
