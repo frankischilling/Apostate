@@ -55,20 +55,32 @@ two-update conversation trainer check also matched the previous
 code byte for byte. The local `Yarn7M/Train.vmx` folder has the
 tested trainer and a 1 GiB app disk. After pretraining finishes,
 verify the final weights and copy them there as `PRE.BIN`. The
-staged command saves the first of 20 context-extension updates.
+staged command saves at updates 1, 5, 10, 15 and 20.
 The local `Advance-Pretrain7M.ps1` runner waits for the final
-pretraining save, checks the weights and BPE, then starts that first
-segment. Its log records whether it reached the handoff.
+pretraining save, checks the weights and BPE, then starts context
+extension. Its log records whether it reached the handoff.
 
 The [original Q&A fine-tuning patch](SftRestart.md) passed a 7M
 cross-boot comparison. The usual call, uninterrupted segment and
 resumed segment saved identical weights. A separate 4 GiB guest
 saved one 30-sample update with eight workers. The local
-`Sft7M/Train.vmx` is staged with the same trainer and waits for the
-final context-extension weights as `YARN.BIN`. It saves at update
-25 of 150. Use the finished Q&A model as the 7M control before
+`Sft7M/Train.vmx` is staged with the same trainer and saves every
+25 updates. The local `Advance-Yarn7M.ps1` runner waits for update 20,
+checks its files, copies the weights as `YARN.BIN` and starts that
+fine-tune. Use the finished Q&A model as the 7M control before
 testing Apostate's longer lessons. Compare both on the frozen
 question sets with and without local features.
+
+The local `Advance-Sft7M.ps1` runner checks the 150-update save
+against the 345,618-target replay and stages it in
+`FinalEval7M/Train.vmx`. That 4 GiB guest runs the three mixed
+question sets, the three reasoning sets and the answer-order test
+from a separate app disk.
+
+The [answer-order test](ChoiceProbe.md) gives the shipped Q8 model
+2/12 questions correct in both orders and the provisional 7M model
+1/12. Use it to see which answer preferences change between F64 and
+Q8 when comparing the trained candidates.
 
 The [Scripture search check](ScriptureSearch.md) passed 25/25 focused
 turns with local features and 0/25 with the model alone. It verified
