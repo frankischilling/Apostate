@@ -176,9 +176,16 @@ static void tokens(const Bpe &bpe,const Bytes &cost,const Bytes &log)
   std::cout<<"Matched "<<n<<" tokens in multiline sample and reproduced the original limit\n";
 }
 
-// Replay the sample selection in RunSftBatchWorker, independently of training.
+struct MixedSampling {
+  std::array<std::vector<size_t>,4> groups;
+  std::vector<size_t> skill;
+  bool balanced=false;
+};
+
+// Replay the sample selection in the guest, independently of training.
 std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int cores,
-                      std::array<std::uint64_t,16> *rng=nullptr)
+                      std::array<std::uint64_t,16> *rng=nullptr,
+                      const MixedSampling *mix=nullptr,std::array<size_t,4> *draws=nullptr)
 {
   std::uint64_t total=0;
   for (int i=0;i<cores;i++) {
@@ -188,7 +195,14 @@ std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int
         x^=x>>12;
         x^=x<<25;
         x^=x>>27;
-        total+=lengths[(x*2685821657736338717ULL)%lengths.size()]-1;
+        const auto draw=x*2685821657736338717ULL;
+        size_t row=draw%lengths.size();
+        if (mix && mix->balanced) {
+          const auto &group=mix->groups[(t+j)%4];
+          row=group[draw%group.size()];
+        }
+        if (mix && draws) ++draws->at(mix->skill[row]);
+        total+=lengths[row]-1;
       }
     if (rng) rng->at(i)=x;
   }
@@ -232,7 +246,8 @@ static std::string words(const std::string &s)
 }
 
 static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
-                                   std::vector<std::vector<int>> *sequences=nullptr,bool wide=false,bool mixed=false)
+                                   std::vector<std::vector<int>> *sequences=nullptr,bool wide=false,bool mixed=false,
+                                   std::vector<std::string> *domains=nullptr)
 {
   const auto data=read(path),all=" "+words(data)+" ",listings=read("learn/CHECKS.HC");
   const auto more=wide?read("learn/MORE.HC"):Bytes{};
@@ -298,6 +313,7 @@ static std::vector<size_t> lessons(const Bpe &bpe,const fs::path &path,
     } else check(group=="test" || group=="exclude","Unknown partition");
   }
   check(domain.size()==count,"Incomplete training map");
+  if (domains) *domains=domain;
   std::istringstream rows(data);
   std::map<std::string,size_t> seen;
   std::vector<size_t> lengths;
@@ -427,12 +443,12 @@ static void recall(const Bpe &bpe,const fs::path &path,bool wide)
 }
 
 // Check the saved schedule and replay each worker's sample draws.
-static void verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
+static std::array<size_t,4> verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
                       const Bytes &prefix,int completed,int steps,int batch,int cores,
                       std::uint64_t dataset=0x969898779514ad4fULL,
                       std::uint64_t version=0x01325446535041ULL,
                       std::uint64_t initial=0x7092892d3fe18bb6ULL,
-                      bool larger=false)
+                      bool larger=false,const MixedSampling *mix=nullptr)
 {
   const auto s=read(dir/(prefix+".RST"));
   auto u=[&](size_t word) { return field<std::uint64_t>(s,8*word); };
@@ -451,13 +467,56 @@ static void verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
   for (size_t i=0;i<settings.size();i++)
     check(u(9+i)==settings[i],"Different optimizer parameters");
   std::array<std::uint64_t,16> rng{};
-  const auto total=sampled(lengths,completed,batch,cores,&rng);
+  std::array<size_t,4> draws{};
+  const auto total=sampled(lengths,completed,batch,cores,&rng,mix,&draws);
   check(u(14)==std::uint64_t(completed) && u(15)==total,"Wrong step or target count");
   for (size_t i=0;i<rng.size();i++) check(u(18+i)==rng[i],"Different worker state");
   check(u(16) && u(17) && u(16)!=u(17),"Missing or repeated model identifier");
   weights(dir/(prefix+".BIN"),u(16),larger);
   weights(dir/(prefix+".MOM"),u(17),larger);
   std::cout<<prefix<<" matched "<<completed<<" updates, "<<total<<" targets and "<<cores<<" streams\n";
+  return draws;
+}
+
+static void compareMix(const std::vector<size_t> &positions,const std::vector<size_t> &replies,
+                       const std::vector<std::string> &domains,const fs::path &uniform,
+                       const fs::path &balanced)
+{
+  check(!fs::equivalent(uniform,balanced),"Expected two independent runs");
+  const std::array<std::string,4> names{"os","holyc","kjv","general"};
+  MixedSampling mix;
+  for (size_t i=0;i<domains.size();i++) {
+    const auto skill=std::find(names.begin(),names.end(),domains[i]);
+    check(skill!=names.end(),"Missing skill");
+    const auto index=size_t(skill-names.begin());
+    mix.groups[index].push_back(i);
+    mix.skill.push_back(index);
+  }
+  check(mix.groups[0].size()==48 && mix.groups[1].size()==48 &&
+        mix.groups[2].size()==48 && mix.groups[3].size()==240,"Wrong mixture sizes");
+  constexpr auto dataset=0xe6a975ce8f6a2f13ULL,initial=0x9ba5e0cb0028adc6ULL;
+  for (const auto &dir:{uniform,balanced}) {
+    mix.balanced=dir==balanced;
+    const auto version=mix.balanced?0x03325446535041ULL:0x02325446535041ULL;
+    const auto first=verifyRun(replies,dir,"MID",96,192,15,8,dataset,version,initial,false,&mix);
+    const auto all=verifyRun(replies,dir,"FIN",192,192,15,8,dataset,version,initial,false,&mix);
+    const auto log=read(dir/"TRAIN.LOG");
+    std::array<size_t,4> second{};
+    for (size_t i=0;i<all.size();i++) second[i]=all[i]-first[i];
+    for (const auto &segment:{first,second}) {
+      std::ostringstream line;
+      line<<"Segment draws OS "<<segment[0]<<", HolyC "<<segment[1]<<", KJV "<<segment[2]
+          <<", general "<<segment[3]<<'.';
+      check(log.find(line.str())!=log.npos,"The guest reported different draws");
+    }
+    if (mix.balanced)
+      check(all==std::array<size_t,4>{720,720,720,720},"Unequal skill exposure");
+    std::cout<<(mix.balanced?"Balanced":"Uniform")<<" sampled "
+             <<sampled(positions,192,15,8,nullptr,&mix)<<" positions. Draws by skill";
+    for (auto n:all) std::cout<<' '<<n;
+    std::cout<<'\n';
+  }
+  check(read(uniform/"FIN.BIN")!=read(balanced/"FIN.BIN"),"The final weights are identical");
 }
 
 // Validate the fixed PAUSE.HC and CONTINUE.HC experiment on two boots.
@@ -611,6 +670,7 @@ try {
   const bool reply=argc==4 && std::string(argv[1])=="--reply";
   const bool chat_start=argc==4 && std::string(argv[1])=="--chat-start";
   const bool mixed=argc==4 && std::string(argv[1])=="--mix";
+  const bool mixComparison=argc==5 && std::string(argv[1])=="--mix-compare";
   const bool device=argc==3 && std::string(argv[1])=="--device";
   const bool extended=argc==3 && std::string(argv[1])=="--extended";
   const bool more=argc==3 && std::string(argv[1])=="--recall-wide";
@@ -634,18 +694,19 @@ try {
     compareWeights(reference,candidate);
     return 0;
   }
-  check(argc<=2 || large || wide || reply || chat_start || mixed || device || extended || answers || resume || baseSftResume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || large || wide || reply || chat_start || mixed || mixComparison || device || extended || answers || resume || baseSftResume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | (--pair | --pair-7m) weights tokenizer | (--compare | --compare-7m) reference candidate | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | (--resume | --pretrain-resume | --sft-resume) first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --mix-compare MIX.TSV uniform balanced | --device directory | --extended directory | --recall directory | --recall-wide directory | (--resume | --pretrain-resume | --sft-resume) first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
   if (baseSftResume) {
     sftRestart(bpe,argv[2],argv[3]);
     return 0;
   }
-  if (reply || chat_start || mixed) {
+  if (reply || chat_start || mixed || mixComparison) {
     std::vector<std::vector<int>> sequences;
-    lessons(bpe,argv[2],&sequences,true,mixed);
+    std::vector<std::string> domains;
+    const auto positions=lessons(bpe,argv[2],&sequences,true,mixed || mixComparison,&domains);
     std::vector<size_t> lengths;
     for (const auto &ids:sequences) {
       bool in_reply=false;
@@ -658,6 +719,10 @@ try {
       }
       check(length>1 && !in_reply,"Invalid reply framing");
       lengths.push_back(length);
+    }
+    if (mixComparison) {
+      compareMix(positions,lengths,domains,argv[3],argv[4]);
+      return 0;
     }
     const auto dataset=fnv64(read(argv[2]));
     constexpr auto version=0x02325446535041ULL;

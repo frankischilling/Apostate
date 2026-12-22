@@ -73,6 +73,8 @@ With the correct preceding tokens, the candidate repeated [85 of the
 259 Wide replies](evidence/VMware/Mix/Candidate/RECALL.DD) in Q8 with
 penalty 1.12. Chat-start repeated 217. The test covers the original
 Wide lessons and gives no estimate of recall on the 192 added cases.
+The [balanced sampling trial](BalancedLessons.md) checks how much of
+that loss comes from drawing fewer examples in three of the four skills.
 
 The [clock check](evidence/VMware/Mix/Candidate/TIME.DD) measured
 1.052 ms to first sample and 6,160 tokens/s without prefill. With
