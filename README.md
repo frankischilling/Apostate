@@ -70,7 +70,9 @@ updates from 117.1 to 35.2 guest seconds through the save. The [15M layout](docs
 remains an estimate.
 The [larger-model memory checks](docs/MemoryProfiles.md#train-the-7m-shape-for-one-long-context-update)
 saved 7M checkpoints at 2,048 tokens in both RAM profiles and opened
-the same 7M pair in both guests.
+the same 7M pair in both guests. The [75-turn replay](docs/MemoryProfiles.md#score-the-one-update-checkpoint)
+of that one-update checkpoint scored 0/75 model-only and 37/75 with
+local features.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
 * [VMware and ThinkPad measurements](docs/Workers.md) and the

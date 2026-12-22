@@ -73,3 +73,4 @@ docs/evidence/VMware/Count/*.DD whitespace=-blank-at-eol
 docs/evidence/VMware/MemoryProfiles/**/*.DD whitespace=-blank-at-eol
 docs/evidence/VMware/MemoryProfiles/**/*.LOG whitespace=cr-at-eol
 docs/evidence/VMware/PretrainRestart/*.LOG whitespace=cr-at-eol
+docs/evidence/VMware/Model7MTrial/*.DD whitespace=-blank-at-eol
