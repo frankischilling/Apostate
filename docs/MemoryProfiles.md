@@ -170,3 +170,34 @@ This was the result of one update from the initial weights. The
 | --- | --- | --- |
 | 4 GiB | [CHAT7M.DD](evidence/VMware/MemoryProfiles/7M-4GiB/CHAT7M.DD) | [BENCH.DD](evidence/VMware/MemoryProfiles/7M-4GiB/BENCH.DD) |
 | 8 GiB | [CHAT7M.DD](evidence/VMware/MemoryProfiles/7M-8GiB/CHAT7M.DD) | [BENCH.DD](evidence/VMware/MemoryProfiles/7M-8GiB/BENCH.DD) |
+
+### Score the one-update checkpoint
+
+The same 7M weights ran through all 75 frozen turns in a fresh 4 GiB
+guest with four vCPUs at Apostate `3e9c93d1115d7c0e157ff5c320036bfcd982b5b5`
+and the 7M shape patch. The test used temperature zero, an 80-token
+reply limit and a fresh conversation per row. All reports identified
+the checkpoint as `D90B2B5616C8C7B5`.
+
+| Set | Model alone | With local features |
+| --- | ---: | ---: |
+| [First](../tests/heldout.tsv) | [0/25](evidence/VMware/Model7MTrial/ALONE.DD) | [23/25](evidence/VMware/Model7MTrial/LOCAL.DD) |
+| [Second](../tests/transfer.tsv) | [0/25](evidence/VMware/Model7MTrial/RAW.DD) | [10/25](evidence/VMware/Model7MTrial/HELP.DD) |
+| [Third](../tests/novel.tsv) | [0/25](evidence/VMware/Model7MTrial/PLAIN.DD) | [4/25](evidence/VMware/Model7MTrial/EXTRA.DD) |
+| Total | 0/75 | 37/75 |
+
+The assisted score ties the [shipped model with the same features](Conversation.md#count-items-across-follow-ups).
+The local reader printed the requested KJV passages and the local
+calculator answered 37 and 39 on the box-count follow-up. On an
+unhandled travel question the checkpoint returned fragments of
+Bible words. This was one training update from the seed. Keep the
+shipped 1.5M model as the default.
+
+To repeat, add `tests/QUEST.HC`, `tests/PAIRTEST.HC`,
+`tests/COMPARE.HC` and the three question files to the 7M standalone
+folder. Bind the verified checkpoint with the original BPE in
+version 1 mode, then run `ExeFile("QUEST.HC");` in a fresh task.
+Expect six transcripts and [CAND.DD](evidence/VMware/Model7MTrial/CAND.DD).
+The four raw benchmark traces matched those from the earlier 4 GiB
+and 8 GiB checks. The host also ran pretraining, so use these
+reports for answer and trace checks.

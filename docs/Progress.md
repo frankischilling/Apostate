@@ -37,6 +37,9 @@ matched the short control checkpoint byte for byte.
 
 Both RAM profiles opened the same provisional 7M pair in standalone
 chat. The KJV reader worked and the model's river reply was garbled.
+The [75-turn replay](MemoryProfiles.md#score-the-one-update-checkpoint)
+scored 0/75 with the model alone and 37/75 with local features,
+the same assisted score as the shipped pair.
 Full pretraining restarted on Windows VMware in
 `Pretrain7M/Train.vmx` with 8 GiB and 15 vCPUs. It uses the original
 Bible, BPE, seed and 215-update schedule with the compact Terry
@@ -53,6 +56,9 @@ code byte for byte. The local `Yarn7M/Train.vmx` folder has the
 tested trainer and a 1 GiB app disk. After pretraining finishes,
 verify the final weights and copy them there as `PRE.BIN`. The
 staged command saves the first of 20 context-extension updates.
+The local `Advance-Pretrain7M.ps1` runner waits for the final
+pretraining save, checks the weights and BPE, then starts that first
+segment. Its log records whether it reached the handoff.
 
 The [Scripture search check](ScriptureSearch.md) passed 25/25 focused
 turns with local features and 0/25 with the model alone. It verified
