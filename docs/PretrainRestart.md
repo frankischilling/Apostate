@@ -146,3 +146,6 @@ The host checks the schedule, input fingerprints, target count,
 optimizer settings and worker random streams. It reads all F64
 weights and momentum values and compares the three final files
 byte for byte.
+
+For the next stage of Elijah's recipe, use the
+[original Q&A restart patch](SftRestart.md).

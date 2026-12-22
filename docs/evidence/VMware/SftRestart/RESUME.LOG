@@ -1,0 +1,51 @@
+Choose an unused name with one to eight letters or digits.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+
+Names'
+$FG,2$TRAIN.HC loaded (mp_cnt=4).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+$FG,2$SFT.HC loaded (mp_cnt=4).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+Choose an unused name with one to eight letters or digits.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+
+loaded (mp_cnt=4).$FG$
+Run: ElijahSft(steps, batch, ncores, lr);
+Choose an unused name with one to eight letters or digits.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+Check the fine-tuning settings, inputs and saved files.
+$FG,1$SFT encoded 337 samples (from 337 pairs) | cores=2 | batch=3$FG$
+Restored 1 updates and 238 targets.
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS SFT (2 cores | batch=3 | samples=337)$FG$
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS SFT (2 cores | batch=3 | samples=337)$FG$
+sft step    2/3 | loss 6.7826 | lr 0.00090 | 11 tok/s | 41.8s
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS SFT (2 cores | batch=3 | samples=337)$FG$
+sft step    2/3 | loss 6.7826 | lr 0.00090 | 11 tok/s | 41.8s
+Saved NEXT.BIN through update 3, 702 targets.
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS SFT (2 cores | batch=3 | samples=337)$FG$
+sft step    2/3 | loss 6.7826 | lr 0.00090 | 11 tok/s | 41.8s
+Saved NEXT.BIN through update 3, 702 targets.
+Rejected the bad requests and resumed fine-tuning.
+Saved CHECK.DD
+Sampled trainer task heap peak 544239744 bytes.
+P1 training done.

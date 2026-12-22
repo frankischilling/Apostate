@@ -38,7 +38,8 @@ Each invocation starts fresh momentum, schedule and worker random streams.
 A saved file can initialize a new run. It cannot restore the next update
 of a partially completed run. Preserve an interrupted session before
 trying to recover it. For a new run with initialized weights, see the
-[optional pretraining and context-extension restart patch](PretrainRestart.md).
+[optional pretraining and context-extension restart patch](PretrainRestart.md)
+or the [original Q&A restart patch](SftRestart.md).
 
 ## Check a checkpoint and its log
 

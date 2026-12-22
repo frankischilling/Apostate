@@ -1,0 +1,6 @@
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS SFT (2 cores | batch=3 | samples=337)$FG$
+sft step    0/3 | loss 7.0050 | lr 0.00030 | 12 tok/s | 20.7s
+sft step    2/3 | loss 6.7826 | lr 0.00090 | 11 tok/s | 62.6s
+Saved WHOLE.BIN through update 3, 702 targets.
+Saved the three fine-tuning runs.
+
