@@ -68,6 +68,9 @@ the Terry workspace was reduced. Its model replies still failed the
 smoke test. The [SSE2 trainer trial](docs/TrainingSpeed.md) cut two 7M
 updates from 117.1 to 35.2 guest seconds through the save. The [15M layout](docs/Sizes.md)
 remains an estimate.
+The [larger-model memory checks](docs/MemoryProfiles.md#train-the-7m-shape-for-one-long-context-update)
+saved 7M checkpoints at 2,048 tokens in both RAM profiles and opened
+the same 7M pair in both guests.
 
 * [Roadmap](docs/Roadmap.md) and [current progress](docs/Progress.md)
 * [VMware and ThinkPad measurements](docs/Workers.md) and the

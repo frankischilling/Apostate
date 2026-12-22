@@ -1,0 +1,90 @@
+UnholyOS: kernel entered in 64-bit mode
+00000001=1
+E:/>$PT$ExeFile("LAB.HC");
+$PT$$FG$$BG$PrsFun PrsGlblVarLst PrsStmt &LexStmt2Bin $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,25"$ 'ignored' in 'ApSample'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+
+used var
+ $LK,"FL:E:/LAB.HC,25"$ 'ignored' in 'ApSample'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+$FG,3$loaded elijah_bpe.bin | seq=2048 | cores=6$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=6 | batch=6 | seq=2048$FG$
+
+Except:OutMem:0x000000000002bdbd:0x000000007fc055e8:0x000000007fbf3911:0x000000007fbe4c67:0x000000007fbf771e:0x00000000000178ef:0x0000000000000000:0x0000000000000000:
+P1 native run threw.
+ded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+$FG,3$loaded elijah_bpe.bin | seq=2048 | cores=6$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=6 | batch=6 | seq=2048$FG$
+$FG,3$resumed INIT.BIN$FG$
+Sampled trainer task heap peak 140820008 bytes.
+
+$WW+H,1$$FG,5$$TX+CX,"TempleOS V5.03",D="DD_OS_NAME_VERSION"$$FG$
+
+$TX+CX,"Public Domain Operating System"$
+
+$LK,"Help & Index",A="FI:::/Doc/HelpIndex.DD"$, $LK,"Quick Start: Cmd line",A="FI:::/Doc/CmdLineOverview.DD"$
+
+$MA,"Directory",LM="PopUpCd;Dir;\n"$ of D:/Home
+DATE_ TIME_ SIZE
+02/29 12:34 0000 $MA,".",LM="Cd(\"D:/Home/.\");Dir;\n"$
+02/29 12:34 0000 $MA,"..",LM="Cd(\"D:/Home/..\");Dir;\n"$
+02/29 12:34 0000 $MA,"Snippets",LM="Cd(\"D:/Home/Snippets\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup1",LM="Cd(\"D:/Home/Sup1\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup2",LM="Cd(\"D:/Home/Sup2\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup3",LM="Cd(\"D:/Home/Sup3\");Dir;\n"$
+02/29 12:34 0000 $MA,"Supplemental",LM="Cd(\"D:/Home/Supplemental\");Dir;\n"$
+02/29 12:34 0194 $LK,"MacDrives.HC",A="FI:D:/Home/MacDrives.HC"$
+02/29 12:34 0046 $LK,"WebCam.HC",A="FI:D:/Home/WebCam.HC"$
+02/29 12:34 034C $LK,"WebCamMeter.HC",A="FI:D:/Home/WebCamMeter.HC"$
+02/29 12:34 01F3 $LK,"WebCamSnap.HC",A="FI:D:/Home/WebCamSnap.HC"$
+12/21 22:23 01B2 $LK,"Registry.HC.Z",A="FI:D:/Home/Registry.HC.Z"$
+D:/Home>$PT$ATAMount('E',BDT_ATA,0x170,0x374,0);
+$PT$$FG$$BG$0.002300s ans=0x237E8A920=9527929120
+D:/Home>$PT$Cd("E:/");
+$PT$$FG$$BG$0.000011s ans=0x00000001=1
+E:/>$PT$ExeFile("LAB.HC");
+$PT$$FG$$BG$PrsFun PrsGlblVarLst PrsStmt &LexStmt2Bin $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,25"$ 'ignored' in 'ApSample'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+$FG,3$loaded elijah_bpe.bin | seq=2048 | cores=6$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=6 | batch=6 | seq=2048$FG$
+$FG,3$resumed INIT.BIN$FG$
+Sampled trainer task heap peak 140820008 bytes.
+P1 training done.

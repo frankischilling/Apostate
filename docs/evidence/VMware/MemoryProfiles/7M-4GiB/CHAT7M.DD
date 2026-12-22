@@ -1,0 +1,25 @@
+$FG,2$Apostate$FG$ | MODEL.BIN | SSE2 | HolyQuant Q8 KV | 4 CPUs
+Load 0.176s
+I am the local oracle. Ask, and I shall answer.
+Checkpoint D90B2B5616C8C7B5. Check my words against the source. /help
+Ask for a KJV passage by reference or phrase.
+$FG,2$You>$FG$ $PT$/temp 0
+$PT$$FG$$BG$Temperature 0.00
+$FG,2$You>$FG$ $PT$/len 32
+$PT$$FG$$BG$Limit 32
+$FG,2$You>$FG$ $PT$Show John 11:35
+$PT$$FG$$BG$$FG,5$Apostate>$FG$ John 11:35 (KJV)
+Jesus wept.
+My reading: Jesus shares the grief of the mourners. Read this moment alongside the call that brings Lazarus out of the grave.
+See also John 11:43-44.
+$FG,2$You>$FG$ $PT$Tell me one sentence about a river.
+$PT$$FG$$BG$$FG,5$Apostate>$FG$whi\xF6
+the , and \x0Cbefore \xFAEnowhichEnoitbefore  shall \xA1? s, and youngcame \x9C shall \x1BEgyp? .
+
+And the LORD, which oundesunto himole be
+Eno\x1B
+$FG,2$You>$FG$ $PT$/reset
+$PT$$FG$$BG$Context cleared.
+$FG,2$You>$FG$ $PT$/quit
+$PT$$FG$$BG$Apostate closed.
+

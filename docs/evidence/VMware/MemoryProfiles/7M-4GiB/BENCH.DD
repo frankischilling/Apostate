@@ -1,0 +1,15 @@
+Elijah with 7345472 weights, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 24362351086 Hz
+Setup 656331776 ticks, resident task heap change 18093184 bytes
+prefill 0, first 6165886 ticks, 50 tokens 65939458 ticks
+prefill 1920, first 3567875801 ticks, 50 tokens 117017874 ticks
+Token traces C1AB8FFC5E6219CE 807E7B0BBC4741C8
+prefill 0, first 10898429 ticks, 50 tokens 73738935 ticks
+prefill 1920, first 3789825306 ticks, 50 tokens 190266094 ticks
+Token traces C1AB8FFC5E6219CE 807E7B0BBC4741C8
+prefill 0, first 12184848 ticks, 50 tokens 83755336 ticks
+prefill 1920, first 3651436650 ticks, 50 tokens 164368580 ticks
+Token traces C1AB8FFC5E6219CE 807E7B0BBC4741C8
+prefill 0, first 12944398 ticks, 50 tokens 81415614 ticks
+prefill 1920, first 3563152059 ticks, 50 tokens 100344466 ticks
+Token traces C1AB8FFC5E6219CE 807E7B0BBC4741C8
+
