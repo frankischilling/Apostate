@@ -82,6 +82,16 @@ on a copy of that disk. It saved all 11 reports. The host counted
 every conversation and matched the four earlier benchmark traces.
 The answer-order report also matched its earlier run byte for byte.
 
+The [balanced instruction comparison](BalancedLessons.md) uses the
+same 384 lessons in both 1.5M runs. A four-update check matched the
+balanced restart byte for byte. The uniform control saved all 192
+updates in `MixUniform15`. The local `Advance-Mix15.ps1` runner
+collects its files, starts `MixBalanced15`, then checks both sets of
+restart records and stages the weights in `MixEval15`. Its log and
+the per-guest `run.log` files are under `%LOCALAPPDATA%\Apostate\VMware`.
+The paired results will determine whether to try the sampler with the
+finished 7M Q&A checkpoint.
+
 The [answer-order test](ChoiceProbe.md) gives the shipped Q8 model
 2/12 questions correct in both orders and the provisional 7M model
 1/12. Use it to see which answer preferences change between F64 and

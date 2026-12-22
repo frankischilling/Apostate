@@ -62,6 +62,8 @@ repeat its lessons. [Starting from Elijah's chat weights](docs/ChatStart.md)
 improved recall again, but neither checkpoint handled fresh reasoning
 questions. [Another 192 lessons](docs/MixedLessons.md) made the model
 recall fewer original replies and gave no gain on new questions.
+The [balanced sampling trial](docs/BalancedLessons.md) uses the same
+384 lessons and gives each of the four skills equal exposure.
 The default remains Elijah.
 A [short 7M rehearsal](docs/Workspace.md) fit in the 4 GiB guest after
 the Terry workspace was reduced. Its model replies still failed the

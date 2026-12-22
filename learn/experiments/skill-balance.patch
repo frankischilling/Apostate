@@ -1,0 +1,98 @@
+--- a/learn/LONG.HC
++++ b/learn/LONG.HC
+@@ -9,4 +9,34 @@
+ ApSet *ap_batch_set=NULL;
+ 
++// The experiment uses the verified MIX.TSV order from the three family maps.
++Bool ap_balance_mix=FALSE,ap_count_mix=FALSE;
++I64 ap_mix_step;
++I64 ap_mix_draws[ELIJAH_MAX_CORES][4];
++
++I64 ApMixSkill(I64 row)
++{
++  if (row>=192) return 3;
++  return (row%96)/24;
++}
++
++I64 ApMixDraw(U64 draw,I64 skill)
++{
++  I64 i;
++  if (skill<3) i=draw%48;
++  else i=draw%240;
++  if (i>=48) return 192+i-48;
++  return skill*24+i+72*(i/24);
++}
++
++U0 ApMixReport(I64 cores)
++{
++  I64 i,k,n[4];
++  MemSet(n,0,sizeof(n));
++  for (i=0;i<cores;i++)
++    for (k=0;k<4;k++) n[k]+=ap_mix_draws[i][k];
++  "Segment draws OS %d, HolyC %d, KJV %d, general %d.\n",
++    n[0],n[1],n[2],n[3];
++}
++
+ U0 ApTrainBatch(SftWorkerArg *w)
+ {
+@@ -14,5 +44,5 @@
+   I32 targets[AP_FT_LIMIT];
+   Bool answer;
+-  U64 count=ap_batch_set->count,index;
++  U64 count=ap_batch_set->count,index,draw;
+   ApExample *row;
+   ElijahZeroTrainModel(w->grad);
+@@ -20,5 +50,8 @@
+   w->count=w->toks_done=0;
+   for (j=w->tid;j<w->batch;j+=w->num_threads) {
+-    index=XorShift64(&w->rng)%count;
++    draw=XorShift64(&w->rng);
++    if (ap_balance_mix) index=ApMixDraw(draw,(ap_mix_step+j)&3);
++    else index=draw%count;
++    if (ap_count_mix) ap_mix_draws[w->tid][ApMixSkill(index)]++;
+     row=&ap_batch_set->rows[index];
+     answer=FALSE;
+@@ -132,4 +165,5 @@
+   g_acc_scale=1.0/ToF64(batch);
+   ap_batch_set=s;
++  if (ap_count_mix) MemSet(ap_mix_draws,0,sizeof(ap_mix_draws));
+   ok=ApTrainStart(cores);
+   "Fine-tune %d samples, longest %d tokens, batch %d on %d CPUs.\n",
+@@ -137,4 +171,5 @@
+   start=tS;
+   for (step=first;ok && step<stop;step++) {
++    ap_mix_step=step;
+     g_sft_mode=1;
+     for (c=1;c<cores;c++) g_sft_go[c]=1;
+@@ -198,4 +233,5 @@
+   }
+   "Saved %s, FNV64 %X.\n",output,id;
++  if (ap_count_mix) ApMixReport(cores);
+   return total;
+ }
+@@ -206,4 +242,5 @@
+   ApSet s;
+   I64 size=0,line=0,total=0;
++  U64 dataset,version=0;
+   U8 *data;
+   BpeTok *tok;
+@@ -216,6 +253,11 @@
+   data=FileRead(examples,&size);
+   if (data && BpeLoad(tok,bpe)>=0 && ApReadTurns(&s,tok,data,size,&line)) {
+-    if (run && !ApRestore(run,ApCheckpoint(input),ApHash(data,size),steps,batch,cores,peak,
+-                          1,AP_FT_LIMIT-1))
++    dataset=ApHash(data,size);
++    ap_count_mix=dataset==0xE6A975CE8F6A2F13 && s.count==384;
++    if (ap_balance_mix) version=0x03325446535041;
++    if (ap_balance_mix && !ap_count_mix)
++      "Balanced sampling requires the verified 384-conversation MIX.TSV.\n";
++    else if (run && !ApRestore(run,ApCheckpoint(input),dataset,steps,batch,cores,peak,
++                               1,AP_FT_LIMIT-1,version))
+       "Check the run settings, inputs, completed step and saved files.\n";
+     else {
+@@ -223,4 +265,5 @@
+       total=ApFit(&s,input,output,steps,batch,cores,peak,run);
+     }
++    ap_count_mix=FALSE;
+   } else "Rejected the dataset near line %d. No update ran.\n",line;
+   Free(data);
