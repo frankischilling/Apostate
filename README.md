@@ -29,6 +29,8 @@ each focused set. The mixed questions guided development.
 The [ThinkPad replay](docs/Escape.md#thinkpad-one-command-results)
 matched the focused replies, including the declarations and passages
 from its own installation.
+The [4 GiB and 8 GiB VMware runs](docs/MemoryProfiles.md) matched the
+focused replies and inference traces on the same stock UnholyOS build.
 
 [Wide](docs/Breadth.md) passed **24/75 on both VMware and the ThinkPad
 W541** with local help. This run predates conversation notes. It

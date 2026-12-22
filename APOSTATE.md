@@ -151,6 +151,9 @@ the installed camera launcher on both turns.
 
 ## Prepare a standalone copy
 
+The shipped 1.5M model works in [4 GiB and 8 GiB VMware guests](docs/MemoryProfiles.md).
+Use the original Elijah pair for these standalone instructions.
+
 Use a fresh folder on a writable FAT32 volume. Put these files side by side.
 The relative includes depend on that layout.
 

@@ -153,3 +153,7 @@ recorded Enter after 8.360 seconds, by which point chat had closed.
 The interval includes the operator's reaction time. Typing under load
 remains unverified in this run. The media check depends on what the
 operator saw and heard.
+
+The [later VMware probe](MemoryProfiles.md#standalone-chat) kept the
+chat busy for a delayed Enter. It tracks numbered prompts even after
+older terminal text scrolls out of the saved report.
