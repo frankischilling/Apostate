@@ -119,3 +119,7 @@ ApSftSegment("SFT1",1,150,30,8,0.003,"INIT.BIN");
 This tests one update at the full recipe's batch size. The 150-update
 run still needs the finished context-extension weights. The host was
 also pretraining the 7M base during these checks.
+
+The staged eight-worker schedule makes 4,500 draws. Replaying those
+streams gives 345,618 targets. The original 15-worker schedule draws
+345,532. Those counts give the expected totals for each schedule.
