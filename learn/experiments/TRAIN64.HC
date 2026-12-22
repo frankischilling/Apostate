@@ -3,12 +3,16 @@
 
 // Enable inside an experimental training task. The reference is the default.
 Bool ap_train64=FALSE;
+Bool ap_train64_fell_back=FALSE;
 
 I64 ApTrain64Open(I64 width,I64 rows,I64 outputs)
 {
-  if (!ap_train64 || width<4 || (width&3) || rows<1 || outputs<1 ||
-      ElijahSIMDLevel()<ELIJAH_SSE2) return -1;
-  return HQSSEBegin;
+  I64 mode=-1;
+  if (!ap_train64) return mode;
+  if (width>=4 && !(width&3) && rows>0 && outputs>0 && ElijahSIMDLevel()>=ELIJAH_SSE2)
+    mode=HQSSEBegin;
+  if (mode<0) ap_train64_fell_back=TRUE;
+  return mode;
 }
 
 asm {

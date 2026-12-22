@@ -454,6 +454,61 @@ static void restart(const std::vector<size_t> &lengths,const fs::path &first,con
   std::cout<<"Matched weights, momentum and restart record byte for byte\n";
 }
 
+static void pretrainRestart(const fs::path &first,const fs::path &second)
+{
+  constexpr int steps=3,batch=3,cores=2,seq=128;
+  constexpr auto version=0x0100004552505041ULL | (std::uint64_t(seq)<<40) | (1ULL<<52);
+  const auto initial=weights(first/"INIT.BIN",0,true);
+  check(initial==weights(second/"INIT.BIN",0,true),"Different initial model");
+  const std::array<std::uint64_t,3> ids{fnv64(initial),0x438c6d9da6454555ULL,0x9873834eb32df872ULL};
+  auto verify=[&](const fs::path &dir,const Bytes &prefix,int completed) {
+    const auto s=read(dir/(prefix+".RST"));
+    const auto word=[&](size_t i) { return field<std::uint64_t>(s,i*8); };
+    check(s.size()==280 && word(0)==version && word(34)==fnv64(s.substr(0,272)),
+          "Bad pretraining record, context length or math path");
+    for (size_t i=0;i<ids.size();i++)
+      check(word(i+1)==ids[i],"Different pretraining input");
+    check(word(4)==steps && word(5)==batch && word(6)==cores &&
+          word(7)==10 && word(8)==5,"Different pretraining schedule");
+    const std::array<std::uint64_t,5> settings{
+      0x3f8eb851eb851eb8ULL,0x3fee666666666668ULL,0x3fee666666666668ULL,
+      0x3f847ae147ae147cULL,0x3fc999999999999aULL};
+    for (size_t i=0;i<settings.size();i++)
+      check(word(9+i)==settings[i],"Different pretraining optimizer parameters");
+    check(word(14)==std::uint64_t(completed) && word(15)==std::uint64_t(completed*batch*seq),
+          "Different update or target count");
+    for (int i=0;i<16;i++) {
+      std::uint64_t rng=0;
+      if (i<cores) {
+        rng=1337+i*999983;
+        for (int step=0;step<completed;step++)
+          for (int j=i;j<batch;j+=cores) {
+            rng^=rng>>12;
+            rng^=rng<<25;
+            rng^=rng>>27;
+          }
+      }
+      check(word(18+i)==rng,"Different pretraining worker state");
+    }
+    check(word(16) && word(17) && word(16)!=ids[0],"Missing training update or momentum");
+    weights(dir/(prefix+".BIN"),word(16),true);
+    weights(dir/(prefix+".MOM"),word(17),true);
+  };
+  verify(first,"PART",1);
+  verify(first,"WHOLE",steps);
+  verify(second,"NEXT",steps);
+  for (Bytes ext:{".BIN",".MOM",".RST"}) {
+    check(read(first/("PART"+ext))==read(second/("PART"+ext)),"Changed pretraining input files");
+    check(read(first/("WHOLE"+ext))==read(second/("NEXT"+ext)),"Pretraining restart differs on "+ext);
+    check(!fs::exists(second/("NO"+ext)),"A rejected pretraining request left files");
+  }
+  const auto log=read(second/"CHECK.DD");
+  check(log.find("Saved NEXT.BIN through update 3, 1152 targets.")!=log.npos &&
+        log.find("Rejected the bad requests and resumed the original schedule.")!=log.npos,
+        "Missing pretraining restart checks");
+  std::cout<<"Matched 1,152 targets, both random streams, weights, momentum and restart record\n";
+}
+
 // Recreate both conversations without parsing the guest's TSV fixture.
 static void frames(const Bpe &bpe,const Bytes &data)
 {
@@ -520,6 +575,10 @@ try {
   const bool create=framed || (argc==5 && std::string(argv[1])=="--manifest");
   const bool large=argc==4 && std::string(argv[1])=="--pair-7m";
   const bool compareLarge=argc==4 && std::string(argv[1])=="--compare-7m";
+  if (argc==4 && std::string(argv[1])=="--pretrain-resume") {
+    pretrainRestart(argv[2],argv[3]);
+    return 0;
+  }
   if (compareLarge || (argc==4 && std::string(argv[1])=="--compare")) {
     const auto reference=weights(argv[2],0,compareLarge);
     const auto candidate=weights(argv[3],0,compareLarge);
@@ -528,7 +587,7 @@ try {
   }
   check(argc<=2 || large || wide || reply || chat_start || mixed || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | (--pair | --pair-7m) weights tokenizer | (--compare | --compare-7m) reference candidate | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | --resume first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | (--resume | --pretrain-resume) first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
   if (reply || chat_start || mixed) {

@@ -1,0 +1,9 @@
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS Training (2 cores | batch=3 | seq=128)$FG$
+Timing step 0: gradient 10.761 reduction 0.180 Terry 20.481 guest seconds.
+step    0/3 | loss 6.9658 | lr 0.00150 | 12 tok/s | 31.4s
+Timing step 1: gradient 9.376 reduction 0.096 Terry 30.282 guest seconds.
+Timing step 2: gradient 6.334 reduction 0.110 Terry 26.312 guest seconds.
+step    2/3 | loss 6.9614 | lr 0.00450 | 11 tok/s | 104.0s
+Saved WHOLE.BIN through update 3, 1152 targets.
+Saved the partial and uninterrupted runs.
+

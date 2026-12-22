@@ -1,5 +1,6 @@
 #ifndef AP_RESUME
 #define AP_RESUME
+#include "BIND.HC"
 
 // Keep the original F64 format for weights and Terry momentum. Write
 // the short record last so an interrupted save cannot start a new run.
@@ -23,7 +24,18 @@ class ApRun
   I64 stop;
   U8 *previous;
   U8 weights[16],momentum[16],record[16],old_weights[16],old_momentum[16];
+  Bool saved;
 };
+
+U64 ApCheckpoint(U8 *path)
+{
+  I64 size=0;
+  U64 id=0;
+  U8 *bytes=FileRead(path,&size);
+  if (ApFiniteModel(bytes,size)) id=ApHash(bytes,size);
+  Free(bytes);
+  return id;
+}
 
 Bool ApRunNames(U8 *prefix,U8 *weights,U8 *momentum,U8 *record)
 {
@@ -53,7 +65,8 @@ U0 ApSetOpt(TerryOpt *opt,I64 steps,F64 peak)
   opt->warmup_steps=MaxI64(10,steps/10);
 }
 
-Bool ApRestore(ApRun *run,U64 initial,U64 data,I64 steps,I64 batch,I64 cores,F64 peak)
+Bool ApRestore(ApRun *run,U64 initial,U64 data,I64 steps,I64 batch,I64 cores,F64 peak,
+               I64 min_targets,I64 max_targets,U64 version=0)
 {
   ApTrainPlan *plan=&run->state.plan;
   TerryOpt opt;
@@ -79,6 +92,7 @@ Bool ApRestore(ApRun *run,U64 initial,U64 data,I64 steps,I64 batch,I64 cores,F64
   plan->table_beta=opt.table_beta;
   plan->decay=opt.wd;
   plan->rms=opt.target_rms;
+  if (version) plan->version=version;
   if (!run->previous) return TRUE;
   if (!ApRunNames(run->previous,run->old_weights,run->old_momentum,path))
     return FALSE;
@@ -86,8 +100,8 @@ Bool ApRestore(ApRun *run,U64 initial,U64 data,I64 steps,I64 batch,I64 cores,F64
   ok=saved && size==sizeof(ApState) && saved->check==ApHash(saved,size-8) &&
      !MemCmp(&saved->plan,plan,sizeof(ApTrainPlan)) &&
      saved->completed>0 && saved->completed<run->stop &&
-     saved->targets>=batch*saved->completed &&
-     saved->targets<=batch*saved->completed*(AP_FT_LIMIT-1) &&
+     saved->targets>=batch*saved->completed*min_targets &&
+     saved->targets<=batch*saved->completed*max_targets &&
      saved->weights && saved->momentum;
   for (i=0;ok && i<cores;i++) if (!saved->rng[i]) ok=FALSE;
   if (ok && ApCheckpoint(run->old_weights)==saved->weights &&
@@ -101,7 +115,6 @@ Bool ApRestore(ApRun *run,U64 initial,U64 data,I64 steps,I64 batch,I64 cores,F64
 Bool ApSaveRun(ApRun *run,TerryOpt *opt,U64 weights,I64 targets)
 {
   ApState *s=&run->state;
-  I64 i;
   if (!weights || opt->step_count!=run->stop || FileFind(run->momentum) ||
       FileFind(run->record)) return FALSE;
   s->weights=weights;
@@ -110,8 +123,8 @@ Bool ApSaveRun(ApRun *run,TerryOpt *opt,U64 weights,I64 targets)
   if (!s->momentum) return FALSE;
   s->completed=opt->step_count;
   s->targets=targets;
-  for (i=0;i<s->plan.cores;i++) s->rng[i]=g_sft_args[i].rng;
   s->check=ApHash(s,sizeof(ApState)-8);
-  return ApCopyPairFile(run->record,s,sizeof(ApState));
+  run->saved=ApCopyPairFile(run->record,s,sizeof(ApState));
+  return run->saved;
 }
 #endif

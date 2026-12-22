@@ -3,8 +3,9 @@
 Apostate can save a training run between updates. On VMware the first
 update after a fresh boot produced the same weights, momentum, target
 count and worker states as the uninterrupted run. This works for the
-[conversation trainer](LongSamples.md). Elijah's original pretraining,
-YaRN and SFT files still hold weights only.
+[conversation trainer](LongSamples.md). Use the separate
+[pretraining patch](PretrainRestart.md) for pretraining or context
+extension. Elijah's original commands still save weights only.
 
 ## At the HolyC prompt
 

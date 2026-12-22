@@ -22,8 +22,9 @@ when both machines use the same files.
    hashes. [The full run](Recipe.md) and [chat comparison](Replay.md)
    establish the control before changing training.
    For exact restarts, save momentum, scheduler position and worker RNGs.
-   [The conversation trainer](Restart.md) matched the next uninterrupted
-   step on VMware. The original three stages still save weights alone.
+   Use the [conversation trainer](Restart.md) for fine-tuning and the
+   [pretraining patch](PretrainRestart.md) for initialized pretraining
+   and context extension. The original three commands save weights alone.
 4. **Check answers against the installed system.** Index shipped DolDoc,
    exported symbols and examples by OS fingerprint. Rank exact names before
    typo matches. The [guide check](Help.md#manual-titles-and-follow-ups)

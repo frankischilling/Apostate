@@ -37,7 +37,8 @@ only that stage's command from [TRAINING.md](../TRAINING.md).
 Each invocation starts fresh momentum, schedule and worker random streams.
 A saved file can initialize a new run. It cannot restore the next update
 of a partially completed run. Preserve an interrupted session before
-trying to recover it.
+trying to recover it. For a new run with initialized weights, see the
+[optional pretraining and context-extension restart patch](PretrainRestart.md).
 
 ## Check a checkpoint and its log
 
