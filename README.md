@@ -79,8 +79,9 @@ local features.
   [three-model test](docs/Device2.md)
 * [Installed help](docs/Help.md), [HolyC exercises](docs/Exercises.md), [array examples](docs/Tracing.md)
   and [Bible study](docs/Scripture.md)
-* [Pause and resume fine-tuning](docs/Restart.md) or
-  [pretraining](docs/PretrainRestart.md)
+* [Pause and resume pretraining](docs/PretrainRestart.md),
+  [the original fine-tune](docs/SftRestart.md), or
+  [conversation training](docs/Restart.md)
 * [Instruction data](docs/Instructions.md), [longer conversations](docs/LongSamples.md),
   [token costs](docs/TokenCost.md)
   and [checkpoint tests](docs/Models.md)

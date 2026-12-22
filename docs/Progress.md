@@ -60,6 +60,16 @@ The local `Advance-Pretrain7M.ps1` runner waits for the final
 pretraining save, checks the weights and BPE, then starts that first
 segment. Its log records whether it reached the handoff.
 
+The [original Q&A fine-tuning patch](SftRestart.md) passed a 7M
+cross-boot comparison. The usual call, uninterrupted segment and
+resumed segment saved identical weights. A separate 4 GiB guest
+saved one 30-sample update with eight workers. The local
+`Sft7M/Train.vmx` is staged with the same trainer and waits for the
+final context-extension weights as `YARN.BIN`. It saves at update
+25 of 150. Use the finished Q&A model as the 7M control before
+testing Apostate's longer lessons. Compare both on the frozen
+question sets with and without local features.
+
 The [Scripture search check](ScriptureSearch.md) passed 25/25 focused
 turns with local features and 0/25 with the model alone. It verified
 all quoted words, including phrases across verse breaks and ranges

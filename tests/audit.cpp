@@ -195,6 +195,29 @@ std::uint64_t sampled(const std::vector<size_t> &lengths,int steps,int batch,int
   return total;
 }
 
+static std::vector<size_t> originalQaLengths(const Bpe &bpe,const Bytes &qa)
+{
+  size_t pairs=0,skipped=0,longest=0;
+  std::vector<size_t> lengths;
+  for (size_t pos=0;pos<qa.size();) {
+    auto end=qa.find("\nSystem:",pos);
+    end=end==std::string::npos ? qa.size() : end+1;
+    auto sample=qa.substr(pos,end-pos);
+    check(sample.starts_with("System: Speak as God.\nUser: ") &&
+          sample.find("\nGod: ")!=std::string::npos &&
+          sample.find("<|end|>")!=std::string::npos,"Q&A template mismatch");
+    auto len=bpe.count(sample);
+    longest=std::max(longest,len);
+    if (len<2 || len>128 || sample.size()>=4096) ++skipped;
+    else lengths.push_back(len);
+    ++pairs;
+    pos=end;
+  }
+  std::cout<<pairs<<" pairs, "<<skipped<<" excluded, longest "<<longest<<'\n';
+  check(qa.size()==58091 && pairs==337 && !skipped,"Different Q&A input");
+  return lengths;
+}
+
 // Check the published instruction run separately from the original Q&A.
 static std::string words(const std::string &s)
 {
@@ -408,7 +431,8 @@ static void verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
                       const Bytes &prefix,int completed,int steps,int batch,int cores,
                       std::uint64_t dataset=0x969898779514ad4fULL,
                       std::uint64_t version=0x01325446535041ULL,
-                      std::uint64_t initial=0x7092892d3fe18bb6ULL)
+                      std::uint64_t initial=0x7092892d3fe18bb6ULL,
+                      bool larger=false)
 {
   const auto s=read(dir/(prefix+".RST"));
   auto u=[&](size_t word) { return field<std::uint64_t>(s,8*word); };
@@ -431,8 +455,8 @@ static void verifyRun(const std::vector<size_t> &lengths,const fs::path &dir,
   check(u(14)==std::uint64_t(completed) && u(15)==total,"Wrong step or target count");
   for (size_t i=0;i<rng.size();i++) check(u(18+i)==rng[i],"Different worker state");
   check(u(16) && u(17) && u(16)!=u(17),"Missing or repeated model identifier");
-  weights(dir/(prefix+".BIN"),u(16));
-  weights(dir/(prefix+".MOM"),u(17));
+  weights(dir/(prefix+".BIN"),u(16),larger);
+  weights(dir/(prefix+".MOM"),u(17),larger);
   std::cout<<prefix<<" matched "<<completed<<" updates, "<<total<<" targets and "<<cores<<" streams\n";
 }
 
@@ -509,6 +533,30 @@ static void pretrainRestart(const fs::path &first,const fs::path &second)
   std::cout<<"Matched 1,152 targets, both random streams, weights, momentum and restart record\n";
 }
 
+static void sftRestart(const Bpe &bpe,const fs::path &first,const fs::path &second)
+{
+  constexpr auto dataset=0x558ee48891ff8abfULL;
+  constexpr auto version=0x0100004151535041ULL | (128ULL<<40) | (1ULL<<52);
+  const auto lengths=originalQaLengths(bpe,read("data/QNA.TXT",dataset));
+  const auto initial=weights(first/"INIT.BIN",0,true);
+  check(initial==weights(second/"INIT.BIN",0,true),"Different initial model");
+  const auto id=fnv64(initial);
+  verifyRun(lengths,first,"PART",1,3,3,2,dataset,version,id,true);
+  verifyRun(lengths,first,"WHOLE",3,3,3,2,dataset,version,id,true);
+  verifyRun(lengths,second,"NEXT",3,3,3,2,dataset,version,id,true);
+  check(read(first/"REF.BIN")==read(first/"WHOLE.BIN"),"Different uninterrupted weights");
+  for (Bytes ext:{".BIN",".MOM",".RST"}) {
+    check(read(first/("PART"+ext))==read(second/("PART"+ext)),"Changed fine-tuning input files");
+    check(read(first/("WHOLE"+ext))==read(second/("NEXT"+ext)),"Fine-tuning restart differs on "+ext);
+    check(!fs::exists(second/("NO"+ext)),"A rejected fine-tuning request left files");
+  }
+  const auto log=read(second/"CHECK.DD");
+  check(log.find("Saved NEXT.BIN through update 3,")!=log.npos &&
+        log.find("Rejected the bad requests and resumed fine-tuning.")!=log.npos,
+        "Missing fine-tuning restart checks");
+  std::cout<<"Matched the ordinary fine-tune and resumed weights, momentum and record\n";
+}
+
 // Recreate both conversations without parsing the guest's TSV fixture.
 static void frames(const Bpe &bpe,const Bytes &data)
 {
@@ -568,6 +616,7 @@ try {
   const bool more=argc==3 && std::string(argv[1])=="--recall-wide";
   const bool answers=more || (argc==3 && std::string(argv[1])=="--recall");
   const bool resume=argc==4 && std::string(argv[1])=="--resume";
+  const bool baseSftResume=argc==4 && std::string(argv[1])=="--sft-resume";
   const bool measure=argc==4 && std::string(argv[1])=="--tokens";
   const bool training=argc==3 && std::string(argv[1])=="--lessons";
   const bool verify=argc==3 && std::string(argv[1])=="--frames";
@@ -585,11 +634,15 @@ try {
     compareWeights(reference,candidate);
     return 0;
   }
-  check(argc<=2 || large || wide || reply || chat_start || mixed || device || extended || answers || resume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
+  check(argc<=2 || large || wide || reply || chat_start || mixed || device || extended || answers || resume || baseSftResume || training || measure || verify || create || (argc==4 && std::string(argv[1])=="--pair"),
         "Usage: audit [trial-directory | (--pair | --pair-7m) weights tokenizer | (--compare | --compare-7m) reference candidate | --tokens COST.TSV TOKENS.DD | "
-        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | (--resume | --pretrain-resume) first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
+        "--lessons TRAIN.TSV | --wide WIDE.TSV [directory] | (--reply | --chat-start) WIDE.TSV directory | --mix MIX.TSV directory | --device directory | --extended directory | --recall directory | --recall-wide directory | (--resume | --pretrain-resume | --sft-resume) first second | --frames FRAMES.BIN | (--manifest | --framed) weights tokenizer MODEL.AP]");
   auto tok=read("weights/elijah_bpe.bin",0x438c6d9da6454555ULL);
   Bpe bpe(tok);
+  if (baseSftResume) {
+    sftRestart(bpe,argv[2],argv[3]);
+    return 0;
+  }
   if (reply || chat_start || mixed) {
     std::vector<std::vector<int>> sequences;
     lessons(bpe,argv[2],&sequences,true,mixed);
@@ -666,26 +719,11 @@ try {
   weights("weights/elijah_sft_2048.bin",0x9ba5e0cb0028adc6ULL);
   auto bible=read("data/BIBLE.TXT",0x9873834eb32df872ULL);
   auto qa=read("data/QNA.TXT",0x558ee48891ff8abfULL);
-  check(bible.size()==4164671 && qa.size()==58091,"Unexpected corpus size");
+  check(bible.size()==4164671,"Unexpected corpus size");
   const auto tokens=bpe.count(bible);
-  size_t pairs=0,skipped=0,longest=0;
-  std::vector<size_t> lengths;
-  for (size_t pos=0;pos<qa.size();) {
-    auto end=qa.find("\nSystem:",pos);
-    end=end==std::string::npos ? qa.size() : end+1;
-    auto sample=qa.substr(pos,end-pos);
-    check(sample.starts_with("System: Speak as God.\nUser: ") &&
-          sample.find("\nGod: ")!=std::string::npos &&
-          sample.find("<|end|>")!=std::string::npos,"Q&A template mismatch");
-    auto len=bpe.count(sample);
-    longest=std::max(longest,len);
-    if (len<2 || len>128 || sample.size()>=4096) ++skipped;
-    else lengths.push_back(len);
-    ++pairs;
-    pos=end;
-  }
-  std::cout<<tokens<<" corpus tokens, "<<pairs<<" pairs, "<<skipped<<" excluded, longest "<<longest<<'\n';
-  check(tokens==1513113 && pairs==337 && !skipped,"Different training input");
+  std::cout<<tokens<<" corpus tokens, ";
+  const auto lengths=originalQaLengths(bpe,qa);
+  check(tokens==1513113,"Different Bible training input");
   std::cout<<"Expected SFT targets: trial "<<sampled(lengths,1,2,2)
            <<", full recipe "<<sampled(lengths,150,30,15)<<'\n';
   for (auto sample:{"DocPhoto","MAlloc","I64","->","!=","::/Misc/Bible.TXT.Z","~/Sight.BMP","<|end|>"})

@@ -290,6 +290,8 @@ The [SSE2 training experiment](docs/TrainingSpeed.md) shows how to
 test faster matrix loops in a separate copy of the native trainer.
 For an initialized model, the [pretraining restart patch](docs/PretrainRestart.md)
 can save consecutive blocks of a pretraining or context-extension schedule.
+The [original fine-tuning patch](docs/SftRestart.md) does the same for
+Elijah's Q&A stage.
 
 For your own conversations with multiline code, follow the [longer
 training guide](docs/LongSamples.md). It uses a separate trainer and

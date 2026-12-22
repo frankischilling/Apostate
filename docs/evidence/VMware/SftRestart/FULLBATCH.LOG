@@ -1,0 +1,18 @@
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+$FG,1$SFT encoded 337 samples (from 337 pairs) | cores=8 | batch=30$FG$
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS SFT (8 cores | batch=30 | samples=337)$FG$
+sft step    0/150 | loss 7.0041 | lr 0.00020 | 127 tok/s | 18.4s
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS SFT (8 cores | batch=30 | samples=337)$FG$
+sft step    0/150 | loss 7.0041 | lr 0.00020 | 127 tok/s | 18.4s
+Saved SFT1.BIN through update 1, 2349 targets.
+Saved the first full-batch fine-tuning update.
+Sampled trainer task heap peak 1285442584 bytes.
+P1 training done.
