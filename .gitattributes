@@ -71,3 +71,4 @@ docs/evidence/VMware/TrainingSpeed/*.LOG whitespace=cr-at-eol
 docs/evidence/W541/ScriptureSearch/*.DD whitespace=-blank-at-eol
 docs/evidence/VMware/Count/*.DD whitespace=-blank-at-eol
 docs/evidence/VMware/MemoryProfiles/**/*.DD whitespace=-blank-at-eol
+docs/evidence/VMware/MemoryProfiles/**/*.LOG whitespace=cr-at-eol

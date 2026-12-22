@@ -1,0 +1,70 @@
+--- a/train/TRAINMOD.HC
++++ b/train/TRAINMOD.HC
+@@ -77,6 +77,17 @@
+         i++;
+       }
+     }
++  }
++}
++
++// The saved gate and up values can rebuild SwiGLU for any one layer.
++U0 TrainSwiGLU(F64 *out, F64 *gate, F64 *up, I64 n) {
++  I64 i;
++  F64 g, silu;
++  for (i = 0; i < n; i++) {
++    g = gate[i];
++    silu = g * Sigmoid(g);
++    out[i] = silu * up[i];
+   }
+ }
+ 
+@@ -197,7 +208,6 @@
+   F64 *l_xb_ffn[ELIJAH_LAYERS];
+   F64 *l_gate[ELIJAH_LAYERS];
+   F64 *l_up[ELIJAH_LAYERS];
+-  F64 *l_swiglu[ELIJAH_LAYERS];
+   F64 *final_in;
+ };
+ 
+@@ -298,7 +308,6 @@
+     a->l_xb_ffn[i] = AllocF64(T * m->dim);
+     a->l_gate[i] = AllocF64(T * m->mlp_hid);
+     a->l_up[i] = AllocF64(T * m->mlp_hid);
+-    a->l_swiglu[i] = AllocF64(T * m->mlp_hid);
+   }
+   return a;
+ }
+@@ -322,7 +331,7 @@
+     Free(a->l_q[i]); Free(a->l_k[i]); Free(a->l_v[i]);
+     Free(a->l_att_out[i]);
+     Free(a->l_x_mid[i]); Free(a->l_xb_ffn[i]);
+-    Free(a->l_gate[i]); Free(a->l_up[i]); Free(a->l_swiglu[i]);
++    Free(a->l_gate[i]); Free(a->l_up[i]);
+   }
+   Free(a);
+ }
+@@ -536,12 +545,8 @@
+     RmsNormFwd(a->l_xb_ffn[l], a->x, ly->rms_ffn, T, D);
+     TrainLinearFwd(a->l_gate[l], a->l_xb_ffn[l], ly->w_gate, T, D, MH);
+     TrainLinearFwd(a->l_up[l], a->l_xb_ffn[l], ly->w_up, T, D, MH);
+-    for (i = 0; i < T * MH; i++) {
+-      g = a->l_gate[l][i];
+-      silu = g * Sigmoid(g);
+-      a->l_swiglu[l][i] = silu * a->l_up[l][i];
+-    }
+-    TrainLinearFwd(a->mlp_out, a->l_swiglu[l], ly->w_down, T, MH, D);
++    TrainSwiGLU(a->swiglu, a->l_gate[l], a->l_up[l], T * MH);
++    TrainLinearFwd(a->mlp_out, a->swiglu, ly->w_down, T, MH, D);
+     for (i = 0; i < T * D; i++) a->x[i] += a->mlp_out[i];
+   }
+ 
+@@ -586,7 +591,8 @@
+     gly = &grad->l[l];
+ 
+     ZeroF64(a->dswiglu, T * MH);
+-    TrainLinearBwd(a->dswiglu, gly->w_down, a->dx, a->l_swiglu[l], ly->w_down, T, MH, D);
++    TrainSwiGLU(a->swiglu, a->l_gate[l], a->l_up[l], T * MH);
++    TrainLinearBwd(a->dswiglu, gly->w_down, a->dx, a->swiglu, ly->w_down, T, MH, D);
+     for (i = 0; i < T * MH; i++) {
+       g = a->l_gate[l][i];
+       sig = Sigmoid(g);

@@ -87,3 +87,86 @@ as arguments. It skips the first sample of each prompt length.
 g++ -std=c++20 -O2 -Wall -Wextra -Werror -pedantic tests/report.cpp -o /tmp/report
 /tmp/report 4GiB/BENCH.DD 8GiB/BENCH.DD
 ```
+
+## Train the 7M shape for one long-context update
+
+The 7,345,472-parameter trainer ran a 2,048-token update in each
+guest size. Both used the original BPE, the same initialized
+`INIT.BIN`, the compact Terry workspace and optional SSE2 math.
+The [workspace trial](Workspace.md#repeat) gives the seed and the
+[SSE2 instructions](TrainingSpeed.md#repeat-the-comparisons) give the
+patch order. Use an empty app disk in each trial.
+
+| Guest RAM and vCPUs | Workers and batch | Targets | Time through save | Sampled trainer task heap |
+| --- | ---: | ---: | ---: | ---: |
+| [4 GiB, four vCPUs](evidence/VMware/MemoryProfiles/Training/Context4.LOG) | 2 / 2 | 4,096 | 125.4 s | 2,377,806,688 bytes |
+| [8 GiB, eight vCPUs](evidence/VMware/MemoryProfiles/Training/Context8.LOG) | 4 / 4 | 8,192 | 152.3 s | 4,442,027,472 bytes |
+| [8 GiB, eight vCPUs](evidence/VMware/MemoryProfiles/Training/SixWorkers.LOG) | 6 / 6 | 0 | Out of memory before the first update | — |
+
+The original training banner still says 1.5M. The host verified all
+7,345,472 F64 weights in the successful checkpoints. The two trials
+sampled different training batches. The 4 GiB trial shared the
+host with two short verification runs. The heap figures track the
+trainer task once a second and exclude the rest of the guest.
+
+| Checkpoint | SHA-256 |
+| --- | --- |
+| Shared `INIT.BIN` | `e43faa4442287e86e566048010057e6fa4c1a217bdb861a350170eba9063ea82` |
+| 4 GiB `OUT.BIN` | `5ea1f07d2343046845509601bc834fd512f731100e0ca17d389fb92774ccee64` |
+| 8 GiB `OUT.BIN` | `3f70c24d4193038f92afc1a02e6ddcccc37f59b5664f93925ca3134a71f51296` |
+
+From the folder with the patched trainer, original BPE, Bible and
+`INIT.BIN`, load `TRAIN.HC` in a fresh task. Enable SSE2 with
+`ap_train64=TRUE;` after checking it as described in the training
+instructions. Run the command for the matching guest size.
+
+```c
+ElijahTrain(1,2,2,0.002,2048,"INIT.BIN","BIBLE.TXT","OUT.BIN","elijah_bpe.bin");
+ElijahTrain(1,4,4,0.002,2048,"INIT.BIN","BIBLE.TXT","OUT.BIN","elijah_bpe.bin");
+```
+
+### Reuse the SwiGLU buffer
+
+The [optional patch](../learn/experiments/swiglu-workspace.patch)
+reuses one buffer per worker for the SwiGLU output. The gate and up
+values already saved for each layer let the backward pass rebuild
+its input. At 7M and 2,048 tokens this removes 108 MiB of requested
+storage per worker before allocator rounding.
+
+With a 4 GiB guest, four workers, four sequences of 128 tokens and
+the same SSE2 path, the [control](evidence/VMware/MemoryProfiles/Training/SwiCtrl.LOG)
+sampled 844,397,328 bytes of trainer heap. The
+[shared buffer run](evidence/VMware/MemoryProfiles/Training/SwiShared.LOG)
+sampled 806,614,736 bytes. Both saves were byte-for-byte identical
+with SHA-256
+`4026d853e528ebd11456da85fe0d89c1e5598a13575244d5e311f8dae86247db`.
+Both verification VMs shared the host with the long-context 4 GiB
+run. This comparison checks the saved weights and heap.
+
+Apply the workspace patch after the other experiment patches.
+Repeat `ElijahTrain(1,4,4,0.015,128,"INIT.BIN","BIBLE.TXT","OUT.BIN","elijah_bpe.bin");`
+in a fresh task and compare the saved files on the host.
+
+## Open the same 7M checkpoint on both guests
+
+Both four-vCPU guests opened the saved 8 GiB checkpoint with the
+original BPE and the matching [7M shape](Workspace.md#run-the-7m-shape).
+It has FNV64 `D90B2B5616C8C7B5` and occupies 58,763,832 bytes.
+The binder read the pair back before opening chat. Use a fresh task
+after binding so the app reads the finished manifest.
+
+With SSE2 and Q8 KV, each guest reported 18,093,184 bytes of
+additional resident task heap after setup. Both inference tests
+produced the same four short and long token traces. The guest
+reported implausible TSC rates in these two runs. Keep the raw
+counters for a repeat with [clock calibration](Workers.md).
+
+Both chat runs printed the same KJV passage, the same garbled
+reply about a river, and the same responses to reset and quit.
+This was the result of one update from the initial weights. The
+1.5M pair remains the default while the longer run trains.
+
+| Guest RAM | Standalone transcript | Inference samples |
+| --- | --- | --- |
+| 4 GiB | [CHAT7M.DD](evidence/VMware/MemoryProfiles/7M-4GiB/CHAT7M.DD) | [BENCH.DD](evidence/VMware/MemoryProfiles/7M-4GiB/BENCH.DD) |
+| 8 GiB | [CHAT7M.DD](evidence/VMware/MemoryProfiles/7M-8GiB/CHAT7M.DD) | [BENCH.DD](evidence/VMware/MemoryProfiles/7M-8GiB/BENCH.DD) |

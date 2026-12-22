@@ -1,0 +1,62 @@
+UnholyOS: kernel entered in 64-bit mode
+00000001=1
+E:/>$PT$ExeFile("LAB.HC");
+$PT$$FG$$BG$PrsFun PrsGlblVarLst PrsStmt &LexStmt2Bin $FG,4$$BK,1$WARNING:$FG$$BK,0$ Unused var
+ $LK,"FL:E:/LAB.HC,25"$ 'ignored' in 'ApSample'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+
+used var
+ $LK,"FL:E:/LAB.HC,25"$ 'ignored' in 'ApSample'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+$FG,3$loaded elijah_bpe.bin | seq=2048 | cores=4$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=4 | batch=4 | seq=2048$FG$
+
+,25"$ 'ignored' in 'ApSample'
+$FG,2$TRAIN.HC loaded (mp_cnt=8).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+F64 1x4x1: SSE2, max difference 1.864828e-17, pass
+F64 3x5x3: scalar fallback, max difference 0.00000000e0, pass
+F64 5x8x7: SSE2, max difference 2.220446e-16, pass
+F64 7x128x384: SSE2, max difference 7.105427e-15, pass
+F64 4x256x768: SSE2, max difference 1.154632e-14, pass
+F64 3x384x128: SSE2, max difference 1.421085e-14, pass
+F64 3x768x256: SSE2, max difference 2.842171e-14, pass
+F64 kernel checks passed.
+$FG,3$loaded elijah_bpe.bin | seq=2048 | cores=4$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=4 | batch=4 | seq=2048$FG$
+$FG,3$resumed INIT.BIN$FG$
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS Training (4 cores | batch=4 | seq=2048)$FG$
+Timing step 0: gradient 142.872 reduction 0.067 Terry 8.363 guest seconds.
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS Training (4 cores | batch=4 | seq=2048)$FG$
+Timing step 0: gradient 142.872 reduction 0.067 Terry 8.363 guest seconds.
+step    0/1 | loss 6.9788 | lr 0.00020 | 54 tok/s | 151.3s
+$FG,2$saved OUT.BIN (152.3s total)$FG$
+Sampled trainer task heap peak 4442027472 bytes.
+P1 training done.
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS Training (4 cores | batch=4 | seq=2048)$FG$
+Timing step 0: gradient 142.872 reduction 0.067 Terry 8.363 guest seconds.
+step    0/1 | loss 6.9788 | lr 0.00020 | 54 tok/s | 151.3s
+$FG,2$saved OUT.BIN (152.3s total)$FG$
+Sampled trainer task heap peak 4442027472 bytes.
+164.861593s ans=0x0000000A=10
+E:/>$PT$

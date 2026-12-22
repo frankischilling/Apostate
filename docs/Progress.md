@@ -27,11 +27,23 @@ checkpoints gave different model-only replies and both failed the
 held-out tasks. SSE2 remains optional and the shipped model stays the
 default.
 
-The old 7M pretraining disk and partial checkpoints were wiped. The
-7M trainer can restart from the [documented workspace seed](Workspace.md#repeat).
-In the rebuilt 8 GiB guest, the first 2,048-position training trial
-raised `OutMem` before its first update with six workers. Use a
-fresh disk and fewer workers to establish the memory budget.
+The earlier 7M pretraining disk and partial checkpoints were wiped.
+The rebuilt trainer reproduced the [workspace seed](Workspace.md#repeat).
+It [saved and verified long-context checkpoints](MemoryProfiles.md#train-the-7m-shape-for-one-long-context-update)
+with two workers at 4 GiB and four workers at 8 GiB. Six workers
+ran out of memory at 8 GiB with the original activation layout. The
+optional shared SwiGLU buffer reduced sampled heap by 36 MiB and
+matched the short control checkpoint byte for byte.
+
+Both RAM profiles opened the same provisional 7M pair in standalone
+chat. The KJV reader worked and the model's river reply was garbled.
+Full pretraining restarted on Windows VMware in
+`Pretrain7M/Train.vmx` with 8 GiB and 15 vCPUs. It uses the original
+Bible, BPE, seed and 215-update schedule with the compact Terry
+workspace and SSE2. The application disk contains the exact command
+in `RUNTRAIN.HC`. Wait for step 214 and the final `OUT.BIN`
+save in `run.log` before extracting the weights for the context
+extension. Keep the 1.5M pair as the standalone default.
 
 The [Scripture search check](ScriptureSearch.md) passed 25/25 focused
 turns with local features and 0/25 with the model alone. It verified
