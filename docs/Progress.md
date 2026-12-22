@@ -45,6 +45,15 @@ in `RUNTRAIN.HC`. Wait for step 214 and the final `OUT.BIN`
 save in `run.log` before extracting the weights for the context
 extension. Keep the 1.5M pair as the standalone default.
 
+The [pretraining restart test](PretrainRestart.md#what-ran-on-vmware)
+matched the uninterrupted 7M weights, momentum and worker states
+after a fresh VMware boot. The test used 128 positions. The
+two-update conversation trainer check also matched the previous
+code byte for byte. The local `Yarn7M/Train.vmx` folder has the
+tested trainer and a 1 GiB app disk. After pretraining finishes,
+verify the final weights and copy them there as `PRE.BIN`. The
+staged command saves the first of 20 context-extension updates.
+
 The [Scripture search check](ScriptureSearch.md) passed 25/25 focused
 turns with local features and 0/25 with the model alone. It verified
 all quoted words, including phrases across verse breaks and ranges

@@ -77,7 +77,8 @@ the same 7M pair in both guests.
   [three-model test](docs/Device2.md)
 * [Installed help](docs/Help.md), [HolyC exercises](docs/Exercises.md), [array examples](docs/Tracing.md)
   and [Bible study](docs/Scripture.md)
-* [Pause and resume fine-tuning](docs/Restart.md)
+* [Pause and resume fine-tuning](docs/Restart.md) or
+  [pretraining](docs/PretrainRestart.md)
 * [Instruction data](docs/Instructions.md), [longer conversations](docs/LongSamples.md),
   [token costs](docs/TokenCost.md)
   and [checkpoint tests](docs/Models.md)

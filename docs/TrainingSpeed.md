@@ -117,6 +117,8 @@ The patch leaves SSE2 off by default and uses scalar math on CPUs
 without SSE2 or when the input width is outside the kernel's supported
 multiples of four. `ApSegment` requires the scalar
 path so resumed segments retain the recorded arithmetic.
+`ApPretrainSegment` can [save and restore](PretrainRestart.md) an SSE2
+run with the same backend.
 
 ```c
 ElijahTrain(2,60,15,0.015,128,"INIT.BIN","BIBLE.TXT","PRE.BIN");

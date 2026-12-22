@@ -1,0 +1,179 @@
+--- a/train/TRAIN.HC
++++ b/train/TRAIN.HC
+@@ -3,4 +3,5 @@
+ 
+ #include "TERRY.HC"
++#include "RESUME.HC"
+ 
+ class TrainWorkerArg {
+@@ -170,6 +171,9 @@
+ 
+ U0 ElijahTrain(I64 steps=215, I64 batch=60, I64 ncores=15, F64 peak_lr=0.015, I64 seq=128,
+-               U8 *init_path=NULL, U8 *corpus_path="BIBLE.TXT", U8 *out_path="elijah.bin", U8 *bpe_path="elijah_bpe.bin") {
++               U8 *init_path=NULL, U8 *corpus_path="BIBLE.TXT", U8 *out_path="elijah.bin", U8 *bpe_path="elijah_bpe.bin",
++               ApRun *run=NULL) {
+   I64 file_len = 0, num_tokens, i, c, step, total_toks = 0, cnt, n_par;
++  I64 first=0, stop=steps, backend=0;
++  U64 version;
+   U8 *text;
+   BpeTok *tok;
+@@ -179,8 +183,10 @@
+   F64 t0, sec, loss_sum, lr;
+ 
+-  if (ncores < 1) ncores = 1;
+-  if (ncores > mp_cnt) ncores = mp_cnt;
+-  if (ncores > ELIJAH_MAX_CORES) ncores = ELIJAH_MAX_CORES;
+-  if (ncores > batch) ncores = batch;
++  if (!run) {
++    if (ncores < 1) ncores = 1;
++    if (ncores > mp_cnt) ncores = mp_cnt;
++    if (ncores > ELIJAH_MAX_CORES) ncores = ELIJAH_MAX_CORES;
++    if (ncores > batch) ncores = batch;
++  }
+ 
+   text = FileRead(corpus_path, &file_len);
+@@ -192,4 +198,24 @@
+   }
+ 
++  if (run) {
++#ifdef AP_TRAIN64_HC
++    backend=ap_train64;
++    ap_train64_fell_back=FALSE;
++#endif
++    // The high bits identify the context length and math path.
++    version=0x0100004552505041 | (seq<<40) | (backend<<52);
++    if (seq<1 || seq>ELIJAH_SEQ || !init_path || !ApBpe(bpe_path) ||
++        !ApRestore(run,ApCheckpoint(init_path),ApHash(text,file_len),steps,batch,ncores,peak_lr,
++                   seq,seq,version)) {
++      "Check the pretraining settings, inputs and saved files.\n";
++      Free(text);
++      return;
++    }
++    if (run->previous) init_path=run->old_weights;
++    first=run->state.completed;
++    stop=run->stop;
++    total_toks=run->state.targets;
++  }
++
+   tok = CAlloc(sizeof(BpeTok));
+   if (init_path) {
+@@ -212,4 +238,9 @@
+     num_tokens, ToF64(file_len) / ToF64(num_tokens), ncores, batch, seq;
+   Free(text);
++  if (run && num_tokens<=seq+2) {
++    "The corpus is too short for this context.\n";
++    Free(tokens); BpeFree(tok); Free(tok);
++    return;
++  }
+ 
+   m = CAlloc(sizeof(ElijahTrainModel));
+@@ -228,5 +259,14 @@
+   }
+   ElijahAllocTrainModel(grad, seq);
+-  ElijahAllocTrainModel(mom, seq);
++  if (run && run->previous) {
++    if (ElijahLoadTrainModel(mom,run->old_momentum,seq)<0) {
++      "Could not reload momentum.\n";
++      ElijahFreeTrainModel(grad); Free(grad);
++      ElijahFreeTrainModel(m); Free(m); Free(mom);
++      Free(tokens); BpeFree(tok); Free(tok);
++      return;
++    }
++    "Restored %d updates and %d targets.\n",first,total_toks;
++  } else ElijahAllocTrainModel(mom, seq);
+ 
+   opt = CAlloc(sizeof(TerryOpt));
+@@ -239,5 +279,5 @@
+   opt->warmup_steps = steps / 10;
+   if (opt->warmup_steps < 10) opt->warmup_steps = 10;
+-  opt->step_count = 0;
++  opt->step_count = first;
+   opt->m = mom;
+   opt->ns_scratch = AllocF64(1024 * 1024);
+@@ -259,4 +299,5 @@
+     g_tr_args[i].tgts = MAlloc(seq * sizeof(I32));
+     g_tr_args[i].rng = 1337 + i * 999983;
++    if (run && run->previous) g_tr_args[i].rng=run->state.rng[i];
+     g_acc_srcs[i] = g_tr_args[i].grad;
+   }
+@@ -270,5 +311,5 @@
+   t0 = tS;
+ 
+-  for (step = 0; step < steps; step++) {
++  for (step = first; step < stop; step++) {
+     g_tr_mode = 1;
+     for (c = 1; c < ncores; c++) g_tr_go[c] = 1;
+@@ -295,4 +336,11 @@
+     }
+ 
++#ifdef AP_TRAIN64_HC
++    if (run && ap_train64_fell_back) {
++      "SSE2 fell back inside a worker. Choose scalar math for a new run.\n";
++      break;
++    }
++#endif
++    if (run && cnt!=batch) break;
+     lr = CosineLr(step, steps, peak_lr, peak_lr * 0.1, opt->warmup_steps);
+     TerryStepModelMP(opt, m, grad, lr, ncores);
+@@ -299,11 +347,11 @@
+     total_toks += batch * seq;
+ 
+-    if (step % 5 == 0 || step == steps - 1) {
++    if (step % 5 == 0 || step == stop - 1) {
+       sec = tS - t0;
+       if (sec < 0.001) sec = 0.001;
+       "step %4d/%d | loss %.4f | lr %.5f | %.0f tok/s | %.1fs\n",
+-        step, steps, loss_sum / ToF64(cnt), lr, ToF64(total_toks) / sec, sec;
+-    }
+-    if (step > 0 && step % 25 == 0) {
++        step, steps, loss_sum / ToF64(cnt), lr, ToF64(total_toks-first*batch*seq) / sec, sec;
++    }
++    if (!run && step > 0 && step % 25 == 0) {
+       ElijahSaveTrainModel(m, out_path);
+     }
+@@ -312,6 +360,8 @@
+ 
+   TrainStopPool();
+-  ElijahSaveTrainModel(m, out_path);
+-  "$$GREEN$$saved %s (%.1fs total)$$FG$$\n", out_path, tS - t0;
++  if (!run) {
++    ElijahSaveTrainModel(m, out_path);
++    "$$GREEN$$saved %s (%.1fs total)$$FG$$\n", out_path, tS - t0;
++  }
+ 
+   for (i = 0; i < ncores; i++) {
+@@ -323,4 +373,13 @@
+   }
+   for (i = 0; i < ELIJAH_LAYERS; i++) Free(g_opt_scr[i]);
++  if (run) {
++    if (step==stop && !FileFind(out_path) && !FileFind(run->momentum) && !FileFind(run->record)) {
++      for (i=0;i<ncores;i++) run->state.rng[i]=g_tr_args[i].rng;
++      ElijahSaveTrainModel(m,out_path);
++      if (ApSaveRun(run,opt,ApCheckpoint(out_path),total_toks))
++        "Saved %s through update %d, %d targets.\n",out_path,stop,total_toks;
++    }
++    if (!run->saved) "Pretraining stopped without a complete save.\n";
++  }
+   Free(opt->ns_scratch); Free(opt);
+   ElijahFreeTrainModel(mom); Free(mom);
+@@ -331,4 +390,20 @@
+ }
+ 
++Bool ApPretrainSegment(U8 *prefix,I64 stop,I64 steps,I64 batch,I64 cores,F64 peak,I64 seq,
++                       U8 *initial,U8 *previous=NULL,U8 *corpus="BIBLE.TXT",U8 *bpe="elijah_bpe.bin")
++{
++  ApRun run;
++  MemSet(&run,0,sizeof(ApRun));
++  if (!ApRunNames(prefix,run.weights,run.momentum,run.record) ||
++      FileFind(run.weights) || FileFind(run.momentum) || FileFind(run.record)) {
++    "Choose an unused name with one to eight letters or digits.\n";
++    return FALSE;
++  }
++  run.stop=stop;
++  run.previous=previous;
++  ElijahTrain(steps,batch,cores,peak,seq,initial,corpus,run.weights,bpe,&run);
++  return run.saved;
++}
++
+ "$$GREEN$$TRAIN.HC loaded (mp_cnt=%d).$$FG$$\n", mp_cnt;
+ "Run: ElijahTrain(steps, batch, ncores, lr, seq);\n";

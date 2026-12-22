@@ -1,0 +1,80 @@
+Choose an unused name with one to eight letters or digits.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+
+OptPass3 COCCompile PrsFun PrsGlblVarLst $FG,4$$BK,1$WARNING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,56"$ 'c' in 'ApRunNames'
+$FG,2$TRAIN.HC loaded (mp_cnt=4).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+Choose an unused name with one to eight letters or digits.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+
+NING:$FG$$BK,0$ Using 64-bit reg var.
+ $LK,"FL:E:/RESUME.HC,56"$ 'c' in 'ApRunNames'
+$FG,2$TRAIN.HC loaded (mp_cnt=4).$FG$
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+Choose an unused name with one to eight letters or digits.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+
+Run: ElijahTrain(steps, batch, ncores, lr, seq);
+Choose an unused name with one to eight letters or digits.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=2$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=2 | batch=3 | seq=128$FG$
+
+ed name with one to eight letters or digits.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+Check the pretraining settings, inputs and saved files.
+$FG,3$loaded elijah_bpe.bin | seq=128 | cores=2$FG$
+$FG,1$encoded 1513113 tokens (2.75x) | cores=2 | batch=3 | seq=128$FG$
+$FG,3$resumed PART.BIN$FG$
+Restored 1 updates and 384 targets.
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS Training (2 cores | batch=3 | seq=128)$FG$
+Timing step 1: gradient 7.915 reduction 0.095 Terry 30.063 guest seconds.
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS Training (2 cores | batch=3 | seq=128)$FG$
+Timing step 1: gradient 7.915 reduction 0.095 Terry 30.063 guest seconds.
+Timing step 2: gradient 6.814 reduction 0.107 Terry 21.121 guest seconds.
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS Training (2 cores | batch=3 | seq=128)$FG$
+Timing step 1: gradient 7.915 reduction 0.095 Terry 30.063 guest seconds.
+Timing step 2: gradient 6.814 reduction 0.107 Terry 21.121 guest seconds.
+step    2/3 | loss 6.9614 | lr 0.00450 | 12 tok/s | 66.2s
+
+$WW+H,1$$FG,3$ELIJAH-1.5M Native TempleOS Training (2 cores | batch=3 | seq=128)$FG$
+Timing step 1: gradient 7.915 reduction 0.095 Terry 30.063 guest seconds.
+Timing step 2: gradient 6.814 reduction 0.107 Terry 21.121 guest seconds.
+step    2/3 | loss 6.9614 | lr 0.00450 | 12 tok/s | 66.2s
+Saved NEXT.BIN through update 3, 1152 targets.
+Rejected the bad requests and resumed the original schedule.
+Saved CHECK.DD
+Sampled trainer task heap peak 559961360 bytes.
+P1 training done.

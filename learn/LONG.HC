@@ -65,16 +65,6 @@ U0 ApReduce(ElijahTrainModel *grad,I64 cores)
   for (i=1;i<=n;i++) while (g_sft_go[i]) PAUSE;
 }
 
-U64 ApCheckpoint(U8 *path)
-{
-  I64 size=0;
-  U64 id=0;
-  U8 *bytes=FileRead(path,&size);
-  if (ApFiniteModel(bytes,size)) id=ApHash(bytes,size);
-  Free(bytes);
-  return id;
-}
-
 #include "RESUME.HC"
 
 I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak,
@@ -165,7 +155,10 @@ I64 ApFit(ApSet *s,U8 *input,U8 *output,I64 steps,I64 batch,I64 cores,F64 peak,
   if (ok && !FileFind(output)) {
     ElijahSaveTrainModel(&m,output);
     id=ApCheckpoint(output);
-    if (run && !ApSaveRun(run,&opt,id,total)) id=0;
+    if (run) {
+      for (i=0;i<cores;i++) run->state.rng[i]=g_sft_args[i].rng;
+      if (!ApSaveRun(run,&opt,id,total)) id=0;
+    }
   }
   for (i=0;i<cores;i++) {
     w=&g_sft_args[i];
@@ -210,7 +203,8 @@ I64 ApTrainFile(U8 *examples,U8 *input,U8 *output,I64 steps,I64 batch,
   tok=CAlloc(sizeof(BpeTok));
   data=FileRead(examples,&size);
   if (data && BpeLoad(tok,bpe)>=0 && ApReadTurns(&s,tok,data,size,&line)) {
-    if (run && !ApRestore(run,ApCheckpoint(input),ApHash(data,size),steps,batch,cores,peak))
+    if (run && !ApRestore(run,ApCheckpoint(input),ApHash(data,size),steps,batch,cores,peak,
+                          1,AP_FT_LIMIT-1))
       "Check the run settings, inputs, completed step and saved files.\n";
     else {
       if (run && run->previous) input=run->old_weights;
