@@ -75,7 +75,12 @@ The local `Advance-Sft7M.ps1` runner checks the 150-update save
 against the 345,618-target replay and stages it in
 `FinalEval7M/Train.vmx`. That 4 GiB guest runs the three mixed
 question sets, the three reasoning sets and the answer-order test
-from a separate app disk.
+from a separate app disk, then archives the reports under `results`.
+The rehearsal used the one-update checkpoint `D90B2B5616C8C7B5`
+on a copy of that disk. It saved all 11 reports. The host counted
+225 chat turns across nine transcripts, verified the model ID in
+every conversation and matched the four earlier benchmark traces.
+The answer-order report also matched its earlier run byte for byte.
 
 The [answer-order test](ChoiceProbe.md) gives the shipped Q8 model
 2/12 questions correct in both orders and the provisional 7M model
