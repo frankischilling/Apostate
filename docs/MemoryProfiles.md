@@ -147,6 +147,20 @@ Apply the workspace patch after the other experiment patches.
 Repeat `ElijahTrain(1,4,4,0.015,128,"INIT.BIN","BIBLE.TXT","OUT.BIN","elijah_bpe.bin");`
 in a fresh task and compare the saved files on the host.
 
+We also tried rebuilding layer normalization inputs from their saved
+residuals and dropping unused buffers. The short 7M save matched
+the shared-SwiGLU weights byte for byte. Its sampled task heap was
+844,246,064 bytes, up from 806,614,736 bytes in the earlier
+shared-SwiGLU run.
+
+At 2,048 positions the 8 GiB guest set up six workers and then
+stalled before reporting an update. The 4 GiB guest ran out of
+memory while setting up its fourth worker. It reached gradient
+calculation with three workers. We stopped those trials without
+a checkpoint and left the normalization changes in the local lab.
+The verified settings for this context remain two workers in 4 GiB
+and four workers in 8 GiB.
+
 ## Open the same 7M checkpoint on both guests
 
 Both four-vCPU guests opened the saved 8 GiB checkpoint with the
