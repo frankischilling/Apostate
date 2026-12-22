@@ -6,6 +6,13 @@ original paths. See [the roadmap](Roadmap.md) for the acceptance tests.
 
 ## Resume here
 
+The [4 GiB and 8 GiB VMware runs](MemoryProfiles.md) used the rebuilt
+stock UnholyOS disk. The shipped model's focused replies and
+inference traces matched across both guests. The new desktop probe
+finished 128 prompts in both guests and accepted Enter during a
+reply in the 4 GiB run. The later Enter in the 8 GiB run arrived
+after chat closed. Reserve the ThinkPad for the finished build.
+
 The [count calculator](Conversation.md#count-items-across-follow-ups)
 passed 144 three-turn checks and ten boundary cases in VMware. The
 first mixed set now gives 37 items and then 39 when two are returned.
@@ -20,13 +27,11 @@ checkpoints gave different model-only replies and both failed the
 held-out tasks. SSE2 remains optional and the shipped model stays the
 default.
 
-The 215-update 7M pretraining run started in `Train7MFull01` from the
-verified workspace seed. Check `run.log` for step 214 and the final
-save before extracting `PRE.BIN` from the powered-down app disk. The
-trainer saves weights along the way. Those periodic saves can start
-a new run with fresh optimizer state. After the final save, verify the
-checkpoint and BPE, then measure a 2,048-position YaRN trial before
-running the full extension.
+The old 7M pretraining disk and partial checkpoints were wiped. The
+7M trainer can restart from the [documented workspace seed](Workspace.md#repeat).
+In the rebuilt 8 GiB guest, the first 2,048-position training trial
+raised `OutMem` before its first update with six workers. Use a
+fresh disk and fewer workers to establish the memory budget.
 
 The [Scripture search check](ScriptureSearch.md) passed 25/25 focused
 turns with local features and 0/25 with the model alone. It verified

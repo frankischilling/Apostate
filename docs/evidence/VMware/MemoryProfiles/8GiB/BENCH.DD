@@ -1,0 +1,36 @@
+$WW+H,1$$FG,5$$TX+CX,"TempleOS V5.03",D="DD_OS_NAME_VERSION"$$FG$
+
+$TX+CX,"Public Domain Operating System"$
+
+$LK,"Help & Index",A="FI:::/Doc/HelpIndex.DD"$, $LK,"Quick Start: Cmd line",A="FI:::/Doc/CmdLineOverview.DD"$
+
+$MA,"Directory",LM="PopUpCd;Dir;\n"$ of D:/Home
+DATE_ TIME_ SIZE
+02/29 12:34 0000 $MA,".",LM="Cd(\"D:/Home/.\");Dir;\n"$
+02/29 12:34 0000 $MA,"..",LM="Cd(\"D:/Home/..\");Dir;\n"$
+02/29 12:34 0000 $MA,"Snippets",LM="Cd(\"D:/Home/Snippets\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup1",LM="Cd(\"D:/Home/Sup1\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup2",LM="Cd(\"D:/Home/Sup2\");Dir;\n"$
+02/29 12:34 0000 $MA,"Sup3",LM="Cd(\"D:/Home/Sup3\");Dir;\n"$
+02/29 12:34 0000 $MA,"Supplemental",LM="Cd(\"D:/Home/Supplemental\");Dir;\n"$
+02/29 12:34 0194 $LK,"MacDrives.HC",A="FI:D:/Home/MacDrives.HC"$
+02/29 12:34 0046 $LK,"WebCam.HC",A="FI:D:/Home/WebCam.HC"$
+02/29 12:34 034C $LK,"WebCamMeter.HC",A="FI:D:/Home/WebCamMeter.HC"$
+02/29 12:34 01F3 $LK,"WebCamSnap.HC",A="FI:D:/Home/WebCamSnap.HC"$
+12/21 22:22 01D2 $LK,"Registry.HC.Z",A="FI:D:/Home/Registry.HC.Z"$
+D:/Home>$PT$Cd("E:/APCHECK");ExeFile("LABBENCH.HC");
+$PT$$FG$$BG$Elijah with 1509696 weights, SSE2, HolyQuant Q8 KV, 4 CPUs, TSC 3919421720 Hz
+Setup 306512803 ticks, resident task heap change 5651680 bytes
+prefill 0, first 3584680 ticks, 50 tokens 34079170 ticks
+prefill 1920, first 1464741813 ticks, 50 tokens 57847730 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2557916 ticks, 50 tokens 32990751 ticks
+prefill 1920, first 1392137376 ticks, 50 tokens 33069762 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2663644 ticks, 50 tokens 20973978 ticks
+prefill 1920, first 1221519059 ticks, 50 tokens 43014214 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+prefill 0, first 2811684 ticks, 50 tokens 35421871 ticks
+prefill 1920, first 1271401445 ticks, 50 tokens 42705040 ticks
+Token traces 2BC3B5ADB215FB19 1F532343A476CF4B
+
